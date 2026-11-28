@@ -666,8 +666,8 @@
 	)
 
 	(method (doVerb param1)
-		(switch param1
-			(4
+		(cond
+			((or (== param1 4) (and (not (gEgo has: 24)) (OneOf param1 1 8)))
 				(gCurRoom setScript: sGetBook)
 			)
 			(else
@@ -872,6 +872,9 @@
 				(if (gEgo has: 24)
 					(gMessager say: noun 8 9)
 				else
+					(gGame points: 0 183)
+					((ScriptID 21 0) doit: 793) ; addCluesCode
+					((ScriptID 21 0) doit: 272) ; addCluesCode
 					(gMessager say: noun 8 8)
 				)
 			)

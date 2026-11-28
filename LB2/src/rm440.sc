@@ -464,7 +464,10 @@
 						(TimeCheck $1008) ; has 1:00 am occurred?
 						(not (IsFlag 120))
 					)
-					(gEgo setScript: (ScriptID 441 3) self) ; sTalkWithCountess
+					(gWalkHandler delete: gCurRoom)
+					(gDirectionHandler delete: gCurRoom)
+					(southExitFeature init:)
+					(gEgo setScript: (ScriptID 441 3) 0) ; sTalkWithCountess
 					(self dispose:)
 				else
 					(gWalkHandler delete: gCurRoom)

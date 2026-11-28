@@ -30,19 +30,33 @@ def digest(path):
     return hashlib.md5(path.read_bytes()).hexdigest()
 
 
-def patch_files():
+def patch_files(allow_dirty=False):
     """Return the tracked patch files in LB2/, minus copies of Sierra's retail patches."""
     if not VANILLA.is_dir():
         sys.exit("LB2_vanilla/ is missing; it is needed to leave out Sierra's retail patches.")
+    if not allow_dirty:
+        dirty = subprocess.run(
+            ["git", "diff", "--name-only", "HEAD", "--", "LB2"], cwd=ROOT, capture_output=True, check=True, text=True
+        ).stdout.splitlines()
+        dirty_patches = [rel for rel in dirty if Path(rel).parent == Path("LB2") and PATCH_NAME.match(Path(rel).name)]
+        if dirty_patches:
+            sys.exit(
+                f"uncommitted patch changes in LB2/ ({', '.join(dirty_patches)}); "
+                f"commit first or pass --allow-dirty."
+            )
     vanilla = {p.name.lower(): digest(p) for p in VANILLA.iterdir() if p.is_file()}
     tracked = subprocess.run(
         ["git", "ls-files", "-z", "LB2"], cwd=ROOT, capture_output=True, check=True, text=True
     ).stdout.split("\0")
     files, skipped = [], []
     for rel in tracked:
+        if not rel:
+            continue
         path = ROOT / rel
         if path.parent != GAME or not PATCH_NAME.match(path.name):
             continue
+        if not path.is_file():
+            sys.exit(f"tracked patch {rel} is missing from disk.")
         if vanilla.get(path.name.lower()) == digest(path):
             skipped.append(path.name)
             continue
@@ -99,11 +113,12 @@ def main():
     parser.add_argument("version", nargs="?", help="build LB2/LB2-Redux-v<version>.zip")
     parser.add_argument("--mirror", type=Path, help="also sync the patch set into this folder")
     parser.add_argument("--prune", action="store_true", help="with --mirror, delete files outside the patch set")
+    parser.add_argument("--allow-dirty", action="store_true", help="package uncommitted working-tree patch changes")
     args = parser.parse_args()
     if not args.version and not args.mirror:
         parser.error("give a version, --mirror, or both")
 
-    files, skipped = patch_files()
+    files, skipped = patch_files(allow_dirty=args.allow_dirty)
     print(f"{len(files)} patch files; left out {len(skipped)} retail Sierra patches: {', '.join(skipped)}")
     if args.version:
         out = build_zip(files, args.version)

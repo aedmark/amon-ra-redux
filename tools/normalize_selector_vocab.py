@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Normalize vocab.997 for the compiler-facing Sluicebox source baseline.
+"""Normalize vocab.997 to sel_N placeholders (D-032) and provide 997.VOC I/O.
 
 Sluicebox uses contextual selector aliases that cannot all coexist in SCI's
-single global selector vocabulary.  Redux sources therefore use stable
-``sel_N`` names, except for four reserved object metadata selectors whose
-compiler spellings must be preserved.
+single global selector vocabulary.  This tool builds the baseline ``sel_N``
+vocabulary while preserving the four reserved object metadata selectors;
+D-039's readable selector names are then applied with ``tools/name_selectors.py``.
 """
 
 from __future__ import annotations

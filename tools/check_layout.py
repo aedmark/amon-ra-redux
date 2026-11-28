@@ -13,7 +13,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sci_archive import HEAP, SCRIPT, get, script_numbers  # noqa: E402
+from sci_archive import GAME, HEAP, SCRIPT, get, script_numbers  # noqa: E402
 
 MAGIC = 0x1234
 NO_CLASS = 0xFFFF
@@ -29,6 +29,8 @@ def objects(number):
     offset = 4 + 2 * word(hep, 2)
     while offset + 2 <= len(hep) and word(hep, offset) == MAGIC:
         size, prop_dict = word(hep, offset + 2), word(hep, offset + 4)
+        if size == 0:
+            raise ValueError(f"script {number}: zero-sized object at heap offset {offset:#x}")
         name_at = word(hep, offset + 16)
         try:
             name = hep[name_at : hep.index(b"\0", name_at)].decode("latin-1")
@@ -43,6 +45,21 @@ def objects(number):
 
 def main():
     found, classes = [], {}
+    problems = 0
+    loose_scr = set()
+    loose_hep = set()
+    for name in os.listdir(GAME):
+        stem, _, ext = name.partition(".")
+        if stem.isdigit():
+            if ext.upper() == "SCR":
+                loose_scr.add(int(stem))
+            elif ext.upper() == "HEP":
+                loose_hep.add(int(stem))
+    for number in sorted(loose_scr ^ loose_hep):
+        problems += 1
+        missing = "HEP" if number in loose_scr else "SCR"
+        print(f"script {number}: loose patch is missing its {missing} counterpart in LB2/")
+
     numbers = script_numbers()
     for number in numbers:
         try:
@@ -51,8 +68,13 @@ def main():
                 if record[4]:
                     classes[record[2]] = (number,) + record
         except KeyError:
-            continue  # listed in the map but no heap: not a loadable script
-    problems = 0
+            if number in loose_scr or number in loose_hep:
+                problems += 1
+                print(f"script {number}: loose patch could not be paired with both SCR and HEP")
+            continue  # archive map entry without a heap: not a loadable script
+        except (ValueError, struct.error) as exc:
+            problems += 1
+            print(f"script {number}: malformed script/heap ({exc})")
     for number, name, size, _, superclass, is_class, selectors in found:
         if superclass == NO_CLASS:
             continue

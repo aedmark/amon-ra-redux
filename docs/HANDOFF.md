@@ -12,27 +12,31 @@ Security: [SECURITY.md](SECURITY.md). Changes: [CHANGELOG.md](CHANGELOG.md). Old
 
 ## Current state
 
-_Last updated: 2026-11-08, session 66, on `master` (`8e18e27` plus this session's changes): the capture helpers are retired (D-051, D-052). Session 59 holds the last game change: patch-only distribution, PLAY-002/004/008/009, alpha v0.10._
+_Last updated: 2026-11-27, session 67, on `master` (`81be895` plus this session's changes): full code review, retired the 16 legacy Win32 helpers (D-053), fixed `tools/`, and shipped 16 save-compatible SCI bug fixes (D-054)._
 
-**Session owner:** none since session 66 (2026-11-08).
+**Session owner:** none since session 67 (2026-11-27).
 
 **In one paragraph:** Phases 1 to 4 are done; Phase 5's entry gate is the clean DOSBox-X playthrough in
-`PLAYTEST_CHECKLIST.md`. Alpha v0.10 is the current patch-only release (v0.09 was the first): `tools/package_patch.py` zips only Redux's
+`PLAYTEST_CHECKLIST.md`. Alpha v0.10 is the last packaged patch-only release (v0.09 was the first): `tools/package_patch.py` zips only Redux's
 patch files, which players extract over their own floppy v1.000 copy. Findings
 PLAY-001 to PLAY-037 are logged; most are fixed and confirmed, PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024
-await a retest, and PLAY-006 is open (Phase 5). Act 3 patrols (D-046) change Script 90's method tables and D-049 grows
-Scripts 31 to 37's heaps, so Act 3 to 6 saves from earlier builds may not restore.
+await a retest, and PLAY-006 is open (Phase 5). Session 67 retired 16 legacy Win32 helpers (D-053), fixed tooling
+defects, and rebuilt 16 scripts (`0`, `20`, `21`, `26`, `31`, `35`, `90`, `93`, `335`, `440`, `520`, `525`, `560`,
+`620`, `630`, `750`) with byte-identical heaps and method tables relative to v0.10 (D-054). Act 3 patrols (D-046)
+change Script 90's method tables and D-049 grows Scripts 31 to 37's heaps relative to pre-v0.07/v0.10 builds, so older
+Act 3 to 6 saves may not restore.
 
-**Verified** (on `master` at `5ab3399`; game files last changed in `fa0e1ed`, 2026-10-18; Linux, Wine 11.21,
+**Verified** (on `master` at `81be895` plus session 67 working-tree changes; Linux, Wine 11.21,
 DOSBox-X 2026.10.01, Python 3.14.9)
 
 Rows run this session say so; the rest are carried over with their date.
 
 | Check | Result |
 | --- | --- |
-| `python3 tools/check_docs.py` (2026-11-08, session 62) | **0 errors, 0 warnings**, 18 files |
-| `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-11-08, session 62) | passed, 31 entries |
-| `python3 tools/check_layout.py` (2026-11-08, session 62) | **0 mismatches**: 221 scripts, 2,362 objects, 114 classes |
+| `python3 tools/check_docs.py` (2026-11-27, session 67) | **0 errors, 0 warnings**, 19 files |
+| `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-11-27, session 67) | passed, 31 entries |
+| `python3 tools/check_layout.py` (2026-11-27, session 67) | **0 mismatches**: 221 scripts, 2,362 objects, 114 classes |
+| `python3 tools/uppercase_names.py --check` (2026-11-27, session 67) | clean |
 | Each fix: routine comparison against its committed build, headless startup, base archive MD5s (carried over; per session in the log) | only intended changes |
 | Maintainer-confirmed in DOSBox-X (carried over, through 2026-10-17) | PLAY-003, PLAY-018, PLAY-025 to PLAY-036, the podium's repeat LOOK and DO |
 | v0.10 package (carried over, 2026-10-17, session 59) | `LB2_vanilla/` plus the zip matches every `LB2/` game file and passes the headless smoke |
@@ -100,6 +104,102 @@ agent) gets a short entry too, written by whoever notices it. Past 10 entries, m
 **Left undone:**
 **Next session should start with:**
 ```
+
+### Session 67: 2026-11-27: Code Review and Retire Legacy Win32 Helpers
+
+**Contributor:** Antigravity and maintainer
+
+**Goal:** Run a code review of `tools/` and Redux's modified SCI scripts (`LB2/src/`), retire the 16 unused legacy
+Win32 C helpers (D-053), and produce a blueprint to fix the review findings.
+
+**Done:**
+- Audited all 12 Python scripts, 2 shell scripts, `dosbox-x.conf`, and 19 Win32 C helpers in `tools/`, plus 57
+  Redux-modified SCI scripts in `LB2/src/`.
+- Retired the 16 unused/hazardous legacy C helpers (`auto_decompile.c`, `click_ok.c`, `click_yes.c`, `compile_all.c`,
+  `compile_by_name.c`, `compile_script.c`, `compile_target.c`, `double_click_script.c`, `dump_output_pane.c`,
+  `find_listviews.c`, `open_first_script.c`, `show_scripts.c`, `test_click_item.c`, `test_compile.c`, `test_lb.c`,
+  `trigger_compile.c`), leaving `compile_any.c`, `list_scripts.c`, and `list_windows.c`. Moved the 16 untracked `.exe`
+  binaries to the session scratch folder.
+- Recorded D-053 in `docs/DECISIONS.md`, expanded `docs/archive/RETIRED_TOOLS.md`, updated `docs/archive/README.md`,
+  and moved session 57 to `docs/archive/SESSION_LOG_2026_10.md`.
+- Wrote a five-batch fix blueprint covering all review findings and executed Batch 1 (`tools/` fixes):
+  - `make_test_copy.sh`: preserves Sierra's untracked retail `.SCR`/`.HEP` patches from `LB2_vanilla/` when given
+    `[git-rev]`, excludes `LB2/archive/` and release zips, and validates the target copy name.
+  - `make_podium_view.py`: encodes rows top-down to match `LB2/335.V56` pixel-for-pixel.
+  - `name_selectors.py` and `normalize_selector_vocab.py`: uses uppercase `997.VOC` (D-048), guards out-of-range
+    selector IDs, refuses silent renames of already-named selectors without `--vocab-only`, and updates the stale
+    docstring.
+  - `sci_archive.py` and `check_layout.py`: strips 26-byte loose view/pic patch headers (`0x80`), adds `VOC`, guards
+    `size == 0` heap entries, and flags unpaired loose `.SCR`/`.HEP` files.
+  - `compile.py`, `compile_any.c`, and `list_scripts.c`: anchors `compile.py` paths on repo root, resolves any numeric
+    script ID, fails fast on unknown scripts, rebuilds `compile_any.exe` when `compile_any.c` is newer; hardens Win32
+    window matching (`#32770` filter), remote-memory zeroing and return checks, `LVM_GETITEMRECT` failure handling,
+    script-window verification, async `PostMessageA(ID_COMPILE)`, and NULL checks. Rebuilt `compile_any.exe` and
+    `list_scripts.exe` with `i686-w64-mingw32-gcc -Wall -Wextra` (0 warnings).
+  - `package_patch.py` (guards dirty tracked patches unless `--allow-dirty`), `dialogue.py` (`--dry-run`, 16-bit
+    offset checks, shared-offset guard), `check_docs.py` (preserves newlines when stripping HTML comments), and
+    `manual.py` (fixes falsy non-list `evidence` check and keeps `watch` running on `ManualError`).
+
+- Executed Batch 2 (save-compatible SCI fixes; all 9 `.HEP` files byte-identical to `HEAD`):
+  - `rm620.sc`, `rm525.sc`, `rm630.sc`: removed direct `(SetFlag 155)`, `(SetFlag 165)`, and `(SetFlag 171)`/`(SetFlag 134)`
+    calls that pre-empted `gGame points:` awards (restoring D-026's 38/48/51 and 54 maxima). Audited `rm420`, `rm435`,
+    and `rm500` and confirmed none pre-empts its `gGame points:` call.
+  - `addCluesCode.sc` (Script 21): guarded `dropCluesCode::doit` with `(= temp1 -1)` / `(if (>= temp1 0) ...)` so
+    dropping an absent clue (`1029`, duplicate `518`, `780`) no longer deletes slot 0 of its clue category.
+  - `rm750.sc`: switched Coroner fallback speech (`:461`) from `(gEgo has: 11)` to `(localproc_2)` for a surrendered
+    Dagger (D-025), and added `(return)` after `(self changeState: 4)` in `sSixToNine` state 2 to fix the vanilla
+    Question 6 fallthrough.
+  - `rm560.sc`: wired Look (`1`) and Magnifier (`8`) on `book` to `sGetBook` when item 24 is uncollected (matching
+    `bookcase`), and registered flag `183` plus clues `793` and `272` on Magnifier in `inBookOpen`.
+  - `rm520.sc`: `secretDoor::onMe` returns `0` when closed (`not cel`), stopping Hand on the closed panel from walking
+    Laura to `(280, 160)`.
+  - `rm440.sc`: `sOutTapestry` state 2 now clears `gWalkHandler`/`gDirectionHandler`, re-inits `southExitFeature`, and
+    passes caller `0` to `sTalkWithCountess` so state 3 does not cue after disposal.
+  - `rm335.sc`: added verb `8` (Magnifier) to `aHeimlich` `approachVerbs`.
+- Executed Batches 3 and 4 (all 7 `.HEP` files byte-identical to `HEAD`, and all 15 `MuseumRgn` objects retain
+  identical method-table offsets, counts, and selectors; D-054):
+  - `inNotebook.sc` (Script 20): widened People to `257..273` (`0..16`), fixed Places `513..520` to `17..24` (`- 496`),
+    gated O'Flaherty's O'Riley-folder reopen on Act 1 + `global178 == 5` using index `66` (`global362`), simplified
+    opening to always People (`(localproc_1 1)`), and locked `(gTheIconBar at: 7)` directly via signal bit `$0004`
+    while the modal loop is active.
+  - `aErnie.sc` (31), `aPippin.sc` (35), `RotundaRgn.sc` (93), `MuseumRgn.sc` (90): moved museum `global178` bits to
+    disjoint assignments (Ernie bit 1, Pippin bit 5, Countess bit 14, Ziggy bit 15); moved `aORiley` Countess murder
+    reaction (case `269`) from `global365` to `global362`; cleared `global180` on Ziggy's PLAY-021 Countess denial.
+  - `actBreak.sc` (26): cleared only the three Act 2 party-override bits at Act 2 -> Act 3 (`global310` bit 9,
+    `global303` bit 6, `global297` bits 11 and 15), keeping vanilla persistence across Acts 2 to 5; changed A-grade
+    check to `(>= local8 81)`.
+  - `MuseumRgn.sc` (90): added `CancelActorTimers` local procedure called in `MuseumRgn::dispose`, `aORiley::cue`, and
+    `aYvette::cue` to prevent dangling/duplicate `gTimers` entries; hid/stopped `aYvette` (`view: 828 hide:`) when
+    `moveTo: -2` fires in Room 510.
+  - `Main.sc` (0): switched Act 5 supply audit to silent `(gEgo get: -1 ...)` and reset `((gInventory at: 14) cel: 0)`
+    when refilling `global150`.
+- Executed Batch 5: appended D-054 (updating superseded status headers on D-003, D-011, D-049), synced
+  `ARCHITECTURE.md` and `docs/manual/amon-ra.manual.json`, and rebuilt `docs/manual/manual.html`.
+
+**Decisions:** D-053, D-054.
+
+**Verified:** `git grep` confirmed no active code or live-doc dependencies on the 16 retired helpers. Rebuilt
+`compile_any.exe` and `list_scripts.exe` with `-Wall -Wextra` (0 warnings). Verified `make_test_copy.sh` with `HEAD`
+(preserves `13.HEP`, `720.SCR`, `720.HEP` matching `LB2_vanilla/`; rejects invalid copy names), `make_podium_view.py`
+pixel match against `LB2/335.V56`, `sci_archive.get` on loose `61.V56`/`335.V56`/`997.VOC`, `compile.py` script
+resolution and fail-fast on unknown target, `dialogue.py --dry-run`, and `manual.py` validation.
+Maintainer-approved SCI Companion compiles: `rm230` no-op compile matched `HEAD` byte-for-byte; all 16 rebuilt scripts
+(`0`, `20`, `21`, `26`, `31`, `35`, `90`, `93`, `335`, `440`, `520`, `525`, `560`, `620`, `630`, `750`) compiled
+cleanly one at a time, with every `.HEP` byte-identical to `HEAD`, `MuseumRgn` method tables unchanged, and routine
+comparisons matching intended edits. Base archive MD5s unchanged (`RESOURCE.000` `2d591d9416607beeac48303c6f4fe212`,
+`RESOURCE.MAP` `330d4a87da2ea2520a316c9f25ab538e`). Headless DOSBox-X smoke on throwaway copies entered VGA mode and
+stayed running to timeout. `python3 tools/check_docs.py`: 0 errors, 0 warnings in 19 files.
+`python3 tools/manual.py check docs/manual/amon-ra.manual.json` and `manual.py build`: passed, 31 entries.
+`python3 tools/check_layout.py`: 0 mismatches (221 scripts, 2,362 objects, 114 classes).
+`python3 tools/uppercase_names.py --check`: clean.
+
+**Not verified:** Windowed DOSBox-X boot test (`./tools/run_dosbox.sh`) and runtime save-state checkpoints for
+Batches 2 to 4 (maintainer to test). `rm610.sc` `oilJar` `ns*` hitbox behavior in DOSBox-X left unedited until observed.
+
+**Left undone:** Maintainer runtime testing in DOSBox-X, committing session 67 changes, and cutting v0.11 when ready.
+
+**Next session should start with:** Maintainer windowed boot and save-state testing of the D-054 fixes, plus checking
+`rm610` `oilJar` hitbox behavior in DOSBox-X.
 
 ### Session 66: 2026-11-08: Retire the Clipboard Output Helpers
 
@@ -398,23 +498,3 @@ class. Headless boot of a test copy. Not yet seen in play.
 **Verified:** Routine-by-routine comparison: the new build differs from the committed one only in `rm610 init`, the two climb scripts, and one equivalent codegen change; the three rewritten routines match the archive build apart from codegen style and P1-02's removed save-icon lockout. Heap unchanged. Room 630's script and properties compared with the archive build: equivalent. Rebuilt `61.v56` decoded and checked row by row. Scripts 90 and 93 differ from their committed builds only by the `dropCluesCode` call; heaps unchanged. Script 90, 22, 370, 490, 500, 510, 600, and 650 builds differ from the committed ones only in the PLAY-036 changes plus equivalent codegen in room 500; Script 90's heap keeps every property value but its method-table offsets shift. Runtime retest of PLAY-037 pending.
 
 **Next session should start with:** The maintainer's retest of PLAY-037.
-
-### Session 57: 2026-10-15: Act 3 and 4 Findings
-
-**Contributor:** Claude Code and maintainer
-
-**Goal:** Research the maintainer's Act 3-4 findings, agree a plan, then fix them.
-
-**Done:**
-- PLAY-025 to PLAY-031 logged and fixed: room 550 lamp message, room 530 bulb (flag 184), room 520 player-initiated passage (D-044), the Countess's voice (D-045), room 510 Thinker messages, room 560 police-file book, and the room 562 intercom click areas.
-- Found and fixed a bug in the scratch renderer (SCI1.1 cel offsets are 16-bit with the key at byte 8), which had misplaced small sprites; PLAY-018's ankh area was re-sized from correct geometry.
-- New loose message files `510.msg`, `520.msg`, and `530.msg`, created from their exact archive copies.
-- Confirmed Olympia raising the Thinker's head is vanilla behavior.
-- Maintainer retest of PLAY-027 found the open panel unclickable (open cel is one blank pixel) and a soft lock on entry (pathfinding toward an unwalkable point); fixed with a doorway click area, an approach point, and straight moves. A second retest still soft-locked: the open panel's one-pixel cel lies on the straight path and blocked Laura; the panel and Laura's scripted walk now ignore actors (Laura also ignores control until room 666 normalizes her). PLAY-032: gave the room 454 footprint noun 3. The maintainer confirmed the passage works (2026-10-16).
-- Built `LB2/LB2-Redux-v0.06.zip` with the v0.05 layout, excluding saves and older zips: 952 files, 7,107,354 bytes; integrity test, vanilla archive MD5s, and every tracked `LB2` file plus the three new message files identical to the working tree. Moved `alpha-playtest.html` (storage key `v006`) and `ALPHA_PLAYTESTING.md` to v0.06 with checks for the new fixes, and cut CHANGELOG `0.06-alpha`.
-
-**Decisions:** D-044, D-045.
-
-**Verified:** Each rebuilt script compared routine by routine with its committed build shows only the intended changes; message files changed only in the listed records; headless startup; base archive MD5s unchanged; documentation checks. Runtime retest pending.
-
-**Next session should start with:** Publish v0.06 when the maintainer is ready; collect retests of PLAY-018, PLAY-025, PLAY-026, and PLAY-028 to PLAY-032.

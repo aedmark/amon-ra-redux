@@ -35,7 +35,7 @@
 							(if (== argc 2)
 								param2
 							else
-								(= global178 15) ; PLAY-008: bit 14 marks topics aPippin has answered
+								(= global178 6) ; PLAY-008: bit 5 marks topics aPippin has answered (matches proc27 bit 5)
 								(gCurRoom setInset: (ScriptID 20 0)) ; inNotebook
 							)
 						)

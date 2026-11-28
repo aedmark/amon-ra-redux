@@ -132,7 +132,7 @@
 							(if (== argc 2)
 								param2
 							else
-								(= global178 2) ; PLAY-008: bit 1 marks topics Countess has answered
+								(= global178 15) ; PLAY-008: bit 14 marks topics Countess has answered
 								(gCurRoom setInset: (ScriptID 20 0)) ; inNotebook
 							)
 						)
@@ -537,7 +537,7 @@
 							(if (== argc 2)
 								param2
 							else
-								(= global178 15) ; PLAY-008: bit 14 marks topics Pippin has answered
+								(= global178 6) ; PLAY-008: bit 5 marks topics Pippin has answered (matches proc27 bit 5)
 								(gCurRoom setInset: (ScriptID 20 0)) ; inNotebook
 							)
 						)
@@ -977,7 +977,7 @@
 						(if (== argc 2)
 							param2
 						else
-							(= global178 6) ; PLAY-008: bit 5 marks topics Ziggy has answered
+							(= global178 16) ; PLAY-008: bit 15 marks topics Ziggy has answered
 							(gCurRoom setInset: (ScriptID 20 0)) ; inNotebook
 						)
 					)
@@ -1011,6 +1011,7 @@
 					; Until Laura has asked the Countess about Ziggy, she has
 					; nothing to bluff with: Ziggy only denies knowing her, and
 					; the topic stays open (PLAY-021).
+					(= global180 0)
 					(gMessager say: noun 6 214 0 0 modNum)
 				)
 				((not (Message msgGET modNum noun 6 temp1 1))

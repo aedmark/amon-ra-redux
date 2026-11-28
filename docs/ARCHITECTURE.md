@@ -63,8 +63,9 @@ runs on a network.
 
 ### 1. Notebook (Script 20)
 - **Vanilla:** five steps per question: Ask icon, character, category tab, topic, confirm.
-- **Redux (P1-01, D-003):** Script 20's `inNotebook init` opens on the People tab or the last active tab; a
-  double-click in `NotebookItem doVerb` confirms the topic.
+- **Redux (P1-01, D-003, D-054):** Script 20's `inNotebook init` always opens on the People tab and sets signal bit
+  `$0004` directly on `(gTheIconBar at: 7)` so Control Panel/Save stays locked inside its modal `doit` loop (restored
+  on dispose); a double-click in `NotebookItem doVerb` confirms the topic.
 
 ### 2. Dialogue, identity, and museum actors (messages; Scripts 21, 90, 93, 335)
 - **Text only (P2-03, D-007):** CD voice tracks are omitted; restored murder dialogue is `.MSG` text. Talker hooks
@@ -78,12 +79,17 @@ runs on a network.
 - **Dagger hand-off (P2-07, D-015):** modules 1884, 1885, and 1887..1892 react to the real artifact. O'Riley's actors in
   Scripts 90 and 93 take it on verb 22 with `(gEgo put: 11)` and drop notebook clue 780 (PLAY-035).
 - **Party lines (D-042):** RotundaRgn's `PartyCase` plays case + 100 during Act 2 when it exists.
-- **Answered topics (PLAY-008, D-049):** museum and Act 1 Ask sites set `global178` (character bit + 1); Script 20 greys
-  topics whose bit is set in the asked grid (`global296`, one word per topic) and commits the chosen topic on its
-  next open, after the character's own first-time check.
-- **Identity acquisition (P2-01, D-009, D-033):** room 335's benefit register (Look, Hand, Magnifier) records Steve,
+- **Answered topics (PLAY-008, D-049, D-054):** museum and Act 1 Ask sites set `global178` (character bit + 1; disjoint
+  museum bits with Ernie 1, Pippin 5, Steve 13, Countess 14, Ziggy 15); Script 20 maps People `257..273` to `0..16`,
+  Places `513..520` to `17..24`, Things `769..803` to `25..59`, Misc `1025..1030` to `60..65`, deaths to `66..71`, and
+  the recovered Dagger to `72`, greying topics whose bit is set in `global296` and committing the chosen topic on its
+  next open. Room 250 clears the Act 1 grid via `proc27_2`; across Acts 2 to 5 the museum grid persists as in vanilla,
+  with `actBreak` clearing only the three Act 2 party-override bits (`global310` bit 9, `global303` bit 6, `global297`
+  bits 11 and 15) at Act 2 -> Act 3.
+- **Identity acquisition (P2-01, D-009, D-033, D-054):** room 335's benefit register (Look, Hand, Magnifier) records Steve,
   Heimlich, Yvette, Rameses, Countess, Olympia, and Tut; never Ziggy, Ernie, or Watney, whose clue 272 comes from his
-  police file in room 560. Script 21's `addCluesCode` stops on a duplicate instead of writing past the array. The
+  police file in room 560. Script 21's `addCluesCode` stops on a duplicate instead of writing past the array, and
+  `dropCluesCode` returns without shifting if the target clue is absent. The
   podium's footprint is part of Script 2335's barred polygon, its approach is `(186, 180)`, and room 335 rebinds that
   polygon to static points for old saves without allocating or writing through saved pointers (an attempt to do so
   conditionally caused Error 1). It consumes unsupported follow-up dispatches (D-035) and uses `sightAngle` -1 and
@@ -92,9 +98,11 @@ runs on a network.
 - **Conversation lock (P3-06, D-021):** Script 90's `sayAndHold` (selector 682) sets `inConversation` (681), stops the
   actor's mover, and passes `museumDialogueResume` as the message callback; `TravelToRoom` holds while locked and
   re-enters its state on dismissal. Script 22 keeps O'Riley past 10:15 in Acts 3 and 4.
-- **Act 3 patrols (D-046):** Watney (the man posing as Carrington) and, from 11:15, Olympia start Sierra's authored
+- **Act 3 patrols (D-046, D-054):** Watney (the man posing as Carrington) and, from 11:15, Olympia start Sierra's authored
   `wander` patrols; O'Riley patrols 430, 450, and 454 with 20 to 45 second pauses via `cue`/`wander` overrides;
-  Yvette strolls room 510 between eavesdropping scenes. Script 90's new methods shift later objects' method tables.
+  Yvette strolls room 510 between eavesdropping scenes and hides cleanly (`view 828`) if removed while Laura is there.
+  `CancelActorTimers` clears pending dynamic patrol timers on re-cue and in `MuseumRgn::dispose`. Script 90's D-046
+  methods shifted later objects' method tables relative to pre-v0.07 builds.
 
 ### 3. Save availability (Scripts 0, 17, 937, 525, 560, 565, 610)
 - **Vanilla:** the save icon is disabled in chase and corpse rooms.
@@ -121,16 +129,17 @@ runs on a network.
   in, enters. Room 666's lantern window and bat death are unchanged.
 
 ### 6. Item safety (Scripts 0, 15, 610)
-- **Act 5 supply audit (P3-01, D-005):** on first entering Act 5 (`global123` 5, flag 123 unset), Main restores
-  missing items 10 (wire cutters), 14 (snake oil), and 16 (cheese) and refills an empty `global150` to four; flag 123
-  makes it one-time.
+- **Act 5 supply audit (P3-01, D-005, D-054):** on first entering Act 5 (`global123` 5, flag 123 unset), Main silently
+  restores missing items 10 (wire cutters), 14 (snake oil), and 16 (cheese) via `(gEgo get: -1 ...)`, refills an empty
+  `global150` to four, and resets Snake Oil's inventory `cel` to 0; flag 123 makes it one-time.
 - **Snake oil (P3-02, D-016):** `global150` is the four-charge counter. Script 15 shows View 61 cel 0 with charges and
   the red-X cel 1 at zero (`61.V56`, encoded row by row: PLAY-034). Room 610's jar refills a non-full bottle in one
   action and holds three portions.
 
 ### 7. Evidence, inquest, and scoring (Scripts 26, 454, 560, 750)
-- **Police file (P4-01, D-022):** room 560's special volume (now its whole rectangle, PLAY-030) and the bookcase open
-  the inset; looking at the exposed file adds clues 793 and 272, as Take does.
+- **Police file (P4-01, D-022, D-054):** room 560's special volume (`27x28` full rectangle, PLAY-030) and the bookcase
+  both open the inset on Look, Hand, or Magnifier while item 24 is uncollected; looking at or using Magnifier on the
+  exposed file sets bit 183 and adds clues 793 and 272, as Take does.
 - **Evidence review (P4-02, D-023):** room 454's footprint close-up sets bit 179. After question 16, Script 750
   separately credits the Ankh (item 20), Pippin's notepad (21), and footprint plus Yvette's shoe (30) with points
   180..182, explaining that none proves guilt.

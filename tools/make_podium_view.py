@@ -103,9 +103,9 @@ def draw_podium() -> list[list[int]]:
 
 def encode_view(pixels: list[list[int]]) -> bytes:
     """Encode one loop/one cel using the SCI1.1 split-RLE view layout with embedded palette."""
-    # One literal command per scanline. SCI stores cel rows bottom-up.
+    # One literal command per scanline. SCI1.1 stores cel rows top-down.
     rle = bytes([WIDTH] * HEIGHT)
-    literals = bytes(pixel for row in reversed(pixels) for pixel in row)
+    literals = bytes(pixel for row in pixels for pixel in row)
     palette = base64.b64decode(PALETTE_B64)
 
     view_header_size = 18

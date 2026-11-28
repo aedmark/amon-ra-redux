@@ -204,10 +204,10 @@ def validate(data: dict[str, Any]) -> tuple[list[str], list[str]]:
             if not isinstance(tags, list) or not all(isinstance(item, str) for item in tags):
                 errors.append(f"{entry_location}.tags: must be an array of strings")
             evidence = entry.get("evidence", [])
-            if not evidence:
-                warnings.append(f"{entry_location}: has no evidence")
-            elif not isinstance(evidence, list):
+            if not isinstance(evidence, list):
                 errors.append(f"{entry_location}.evidence: must be an array")
+            elif not evidence:
+                warnings.append(f"{entry_location}: has no evidence")
             else:
                 for evidence_index, item in enumerate(evidence):
                     if isinstance(item, str) and item.strip():
@@ -479,7 +479,10 @@ def main() -> int:
             try:
                 modified = args.source.stat().st_mtime_ns
                 if modified != previous:
-                    run_build(args.source, args.output, args.overrides)
+                    try:
+                        run_build(args.source, args.output, args.overrides)
+                    except ManualError as exc:
+                        print(f"error: {exc}", file=sys.stderr)
                     previous = modified
                 time.sleep(0.5)
             except FileNotFoundError:

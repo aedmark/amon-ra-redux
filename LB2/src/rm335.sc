@@ -91,7 +91,7 @@
 				actions: doorActions
 				approachX: 137
 				approachY: 180
-				approachVerbs: 4 11 2 6
+				approachVerbs: 4 11 2 6 8
 			)
 		else
 			(frontDoor locked: (!= gAct 2))

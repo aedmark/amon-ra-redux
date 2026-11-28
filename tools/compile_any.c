@@ -3,8 +3,18 @@
 #include <stdio.h>
 #include <string.h>
 
+static int has_sc_ext(const char *s) {
+    size_t len = strlen(s);
+    return len >= 3 && strcasecmp(s + len - 3, ".sc") == 0;
+}
+
 BOOL CALLBACK EnumWindowsProc(HWND hwnd, LPARAM lParam) {
-    char title[256];
+    char cls[64] = {0};
+    GetClassNameA(hwnd, cls, sizeof(cls));
+    if (strcmp(cls, "#32770") == 0) {
+        return TRUE;
+    }
+    char title[256] = {0};
     GetWindowTextA(hwnd, title, sizeof(title));
     if (strstr(title, "SCICompanion")) {
         HWND *pHwnd = (HWND*)lParam;
@@ -19,11 +29,13 @@ HWND g_hwndList = NULL;
 HWND g_hwndLists[MAX_LIST_VIEWS];
 int g_hwndListCounts[MAX_LIST_VIEWS];
 int g_listViewCount = 0;
+
 BOOL CALLBACK EnumChildWindowsProc(HWND hwnd, LPARAM lParam) {
-    char className[256];
+    (void)lParam;
+    char className[256] = {0};
     GetClassNameA(hwnd, className, sizeof(className));
     if (strcmp(className, "SysListView32") == 0) {
-        int count = SendMessageA(hwnd, LVM_GETITEMCOUNT, 0, 0);
+        int count = (int)SendMessageA(hwnd, LVM_GETITEMCOUNT, 0, 0);
         // The resource explorer and script browser are both SysListView32
         // controls, and either one may be larger. Retain every candidate and
         // select the list that actually contains the requested source name.
@@ -36,38 +48,55 @@ BOOL CALLBACK EnumChildWindowsProc(HWND hwnd, LPARAM lParam) {
     return TRUE;
 }
 
-// Script editors are MDI children titled with the file name. Only an exact
-// title match is closed.
-HWND FindScriptWindow(HWND hwndMain, const char *target) {
+// Script editors are MDI children titled with the file name (or "<file> *" when dirty).
+// Exact match is required for --is-open and --close; allowDirty is used only when
+// verifying that double-clicking opened the requested script editor before compiling.
+static HWND FindScriptWindow(HWND hwndMain, const char *target, int allowDirty) {
     HWND mdi = FindWindowExA(hwndMain, NULL, "MDIClient", NULL);
     if (!mdi) return NULL;
+    size_t tlen = strlen(target);
     for (HWND child = GetWindow(mdi, GW_CHILD); child; child = GetWindow(child, GW_HWNDNEXT)) {
         char title[256] = {0};
         GetWindowTextA(child, title, sizeof(title));
         if (strcasecmp(title, target) == 0) return child;
+        if (allowDirty && strncasecmp(title, target, tlen) == 0 &&
+            (title[tlen] == '*' || (title[tlen] == ' ' && title[tlen + 1] == '*'))) {
+            return child;
+        }
     }
     return NULL;
 }
 
 int main(int argc, char **argv) {
-    // --is-open <script>: exit 0 if its editor window is open, 2 if not.
+    // --is-open <script>: exit 0 if its unmodified editor window is open, 2 if not.
     // --close <script>: close its unmodified editor window, if open.
     const char *mode = NULL;
-    if (argc >= 3 && (strcmp(argv[1], "--is-open") == 0 || strcmp(argv[1], "--close") == 0)) {
+    if (argc >= 2 && (strcmp(argv[1], "--is-open") == 0 || strcmp(argv[1], "--close") == 0)) {
+        if (argc != 3) {
+            printf("Usage: %s [--is-open|--close] <script_name> (e.g. rm500 or rm500.sc)\n", argv[0]);
+            return 1;
+        }
         mode = argv[1];
         argv++;
         argc--;
     }
     if (argc < 2) {
-        printf("Usage: %s [--is-open|--close] <script_name> (e.g. Button.sc or MyFeature or rm500)\n", argv[0]);
+        printf("Usage: %s [--is-open|--close] <script_name> (e.g. rm500 or rm500.sc)\n", argv[0]);
         return 1;
     }
 
-    char target[256];
+    char target[256] = {0};
     strncpy(target, argv[1], sizeof(target) - 5);
     target[sizeof(target) - 5] = 0;
-    if (strstr(target, ".sc") == NULL) {
+    if (!has_sc_ext(target)) {
         strcat(target, ".sc");
+    }
+
+    char targetNoExt[256] = {0};
+    strncpy(targetNoExt, target, sizeof(targetNoExt) - 1);
+    targetNoExt[sizeof(targetNoExt) - 1] = 0;
+    if (has_sc_ext(targetNoExt)) {
+        targetNoExt[strlen(targetNoExt) - 3] = 0;
     }
 
     HWND hwndMain = NULL;
@@ -78,7 +107,7 @@ int main(int argc, char **argv) {
     }
 
     if (mode) {
-        HWND child = FindScriptWindow(hwndMain, target);
+        HWND child = FindScriptWindow(hwndMain, target, 0);
         if (strcmp(mode, "--is-open") == 0) return child ? 0 : 2;
         if (child) {
             SendMessageA(child, WM_CLOSE, 0, 0);
@@ -99,7 +128,11 @@ int main(int argc, char **argv) {
 
     DWORD pid = 0;
     GetWindowThreadProcessId(hwndMain, &pid);
-    HANDLE hProc = OpenProcess(PROCESS_ALL_ACCESS, FALSE, pid);
+    if (!pid) {
+        printf("Could not resolve SCICompanion process ID.\n");
+        return 1;
+    }
+    HANDLE hProc = OpenProcess(PROCESS_VM_OPERATION | PROCESS_VM_READ | PROCESS_VM_WRITE, FALSE, pid);
     if (!hProc) {
         printf("OpenProcess failed.\n");
         return 1;
@@ -112,6 +145,7 @@ int main(int argc, char **argv) {
         return 1;
     }
     char *remoteText = (char*)remoteMem + sizeof(LVITEMA);
+    static const char zeroBuf[256] = {0};
 
     int targetIndex = -1;
     for (int listIndex = 0; listIndex < g_listViewCount && targetIndex == -1; listIndex++) {
@@ -124,17 +158,18 @@ int main(int argc, char **argv) {
             item.pszText = remoteText;
             item.cchTextMax = 256;
 
-            WriteProcessMemory(hProc, remoteMem, &item, sizeof(LVITEMA), NULL);
-            SendMessageA(candidate, LVM_GETITEMA, 0, (LPARAM)remoteMem);
+            if (!WriteProcessMemory(hProc, remoteMem, &item, sizeof(LVITEMA), NULL) ||
+                !WriteProcessMemory(hProc, remoteText, zeroBuf, 1, NULL)) {
+                continue;
+            }
+            if (!SendMessageA(candidate, LVM_GETITEMA, 0, (LPARAM)remoteMem)) {
+                continue;
+            }
 
             char buf[256] = {0};
-            ReadProcessMemory(hProc, remoteText, buf, sizeof(buf) - 1, NULL);
-
-            char targetNoExt[256];
-            strncpy(targetNoExt, target, sizeof(targetNoExt) - 1);
-            targetNoExt[sizeof(targetNoExt) - 1] = 0;
-            char *dot = strstr(targetNoExt, ".sc");
-            if (dot) *dot = 0;
+            if (!ReadProcessMemory(hProc, remoteText, buf, sizeof(buf) - 1, NULL)) {
+                continue;
+            }
 
             if (strcasecmp(buf, target) == 0 || strcasecmp(buf, targetNoExt) == 0) {
                 g_hwndList = candidate;
@@ -159,11 +194,17 @@ int main(int argc, char **argv) {
 
     // Get item rect
     RECT rc = { LVIR_BOUNDS, 0, 0, 0 };
-    WriteProcessMemory(hProc, remoteMem, &rc, sizeof(RECT), NULL);
-    SendMessageA(g_hwndList, LVM_GETITEMRECT, targetIndex, (LPARAM)remoteMem);
-    ReadProcessMemory(hProc, remoteMem, &rc, sizeof(RECT), NULL);
+    BOOL gotRect = WriteProcessMemory(hProc, remoteMem, &rc, sizeof(RECT), NULL) &&
+                   SendMessageA(g_hwndList, LVM_GETITEMRECT, targetIndex, (LPARAM)remoteMem) &&
+                   ReadProcessMemory(hProc, remoteMem, &rc, sizeof(RECT), NULL);
 
     VirtualFreeEx(hProc, remoteMem, 0, MEM_RELEASE);
+
+    if (!gotRect) {
+        printf("LVM_GETITEMRECT failed for item %d.\n", targetIndex);
+        CloseHandle(hProc);
+        return 1;
+    }
 
     int x = rc.left + 15;
     int y = rc.top + 8;
@@ -174,15 +215,30 @@ int main(int argc, char **argv) {
     SendMessageA(g_hwndList, WM_LBUTTONUP, 0, lp);
     SendMessageA(g_hwndList, WM_LBUTTONDBLCLK, MK_LBUTTON, lp);
     SendMessageA(g_hwndList, WM_LBUTTONUP, 0, lp);
-    Sleep(1500);
 
-    char title[256];
+    HWND scriptWin = NULL;
+    for (int wait = 0; wait < 25; wait++) {
+        Sleep(100);
+        scriptWin = FindScriptWindow(hwndMain, target, 1);
+        if (scriptWin) break;
+    }
+    if (!scriptWin) {
+        printf("Script editor window for '%s' did not open.\n", target);
+        CloseHandle(hProc);
+        return 1;
+    }
+
+    char title[256] = {0};
     GetWindowTextA(hwndMain, title, sizeof(title));
     printf("Window title after opening: '%s'\n", title);
 
-    // Trigger ID_COMPILE (32838)
-    printf("Sending ID_COMPILE (32838)...\n");
-    SendMessageA(hwndMain, WM_COMMAND, 32838, 0);
+    // Post ID_COMPILE (32838) asynchronously so modal popups do not block popup handling below.
+    printf("Posting ID_COMPILE (32838)...\n");
+    if (!PostMessageA(hwndMain, WM_COMMAND, 32838, 0)) {
+        printf("PostMessageA(ID_COMPILE) failed.\n");
+        CloseHandle(hProc);
+        return 1;
+    }
     Sleep(2000);
 
     // Check for popup dialog and dismiss if present
@@ -202,6 +258,6 @@ int main(int argc, char **argv) {
     }
 
     CloseHandle(hProc);
-    printf("Compilation completed for '%s'!\n", target);
+    printf("Compilation triggered for '%s'.\n", target);
     return 0;
 }

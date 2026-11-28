@@ -15,8 +15,8 @@ import struct
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VANILLA = os.path.join(ROOT, "LB2_vanilla")
 GAME = os.path.join(ROOT, "LB2")
-VIEW, PIC, SCRIPT, PALETTE, MESSAGE, HEAP = 0x80, 0x81, 0x82, 0x8B, 0x8F, 0x91
-EXTENSIONS = {VIEW: "V56", PIC: "P56", SCRIPT: "SCR", PALETTE: "PAL", MESSAGE: "MSG", HEAP: "HEP"}
+VIEW, PIC, SCRIPT, VOC, PALETTE, MESSAGE, HEAP = 0x80, 0x81, 0x82, 0x86, 0x8B, 0x8F, 0x91
+EXTENSIONS = {VIEW: "V56", PIC: "P56", SCRIPT: "SCR", VOC: "VOC", PALETTE: "PAL", MESSAGE: "MSG", HEAP: "HEP"}
 
 _index = None
 _volume = None
@@ -42,13 +42,27 @@ def _load():
             _index[(kind, number)] = offset & 0x0FFFFFFF
 
 
+def _strip_patch_header(raw):
+    """Strip an SCI1.1 loose patch header (2 bytes, plus 24 extra bytes when byte 1 is 0x80)."""
+    if len(raw) < 2:
+        raise ValueError("truncated loose patch file")
+    extra = 24 if raw[1] == 0x80 else raw[1]
+    if len(raw) < 2 + extra:
+        raise ValueError(f"truncated loose patch header (expected {2 + extra} bytes, got {len(raw)})")
+    return raw[2 + extra :]
+
+
 def get(kind, number, loose=True):
-    """Return a resource's bytes: the loose patch if present (header stripped), else the archive copy."""
+    """Return a resource's bytes: loose LB2/ patch if present (header stripped), else RESOURCE.000.
+
+    Note: loose=False reads directly from LB2_vanilla/RESOURCE.000 and does not apply Sierra's 23
+    loose retail patches in LB2_vanilla/.
+    """
     if loose:
         path = os.path.join(GAME, f"{number}.{EXTENSIONS.get(kind, 'X')}")
         if os.path.exists(path):
             with open(path, "rb") as f:
-                return f.read()[2:]
+                return _strip_patch_header(f.read())
     _load()
     offset = _index[(kind, number)]
     _, _, packed, unpacked, method = struct.unpack_from("<BHHHH", _volume, offset)

@@ -523,6 +523,9 @@
 	; The fully open cel is a single blank pixel, so the doorway the panel
 	; uncovers (its closed bounds) is the click area in both states.
 	(method (onMe param1 param2 &tmp temp0 temp1)
+		(if (not cel)
+			(return 0)
+		)
 		(if (IsObject param1)
 			(= temp0 (param1 x:))
 			(= temp1 (param1 y:))

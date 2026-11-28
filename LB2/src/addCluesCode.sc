@@ -76,19 +76,22 @@
 				(= local0 @global263)
 			)
 		)
+		(= temp1 -1)
 		(for ((= temp0 0)) (< temp0 local1) ((++ temp0))
 			(if (== (mod (Memory memPEEK (+ local0 (* 2 temp0))) 4096) param1)
 				(= temp1 temp0)
 				(= temp0 local1)
 			)
 		)
-		(for ((= temp0 temp1)) (< temp0 local1) ((++ temp0))
-			(Memory
-				memPOKE
-				(+ local0 (* 2 temp0))
-				(Memory memPEEK (+ local0 (* 2 temp0) 2))
+		(if (>= temp1 0)
+			(for ((= temp0 temp1)) (< temp0 local1) ((++ temp0))
+				(Memory
+					memPOKE
+					(+ local0 (* 2 temp0))
+					(Memory memPEEK (+ local0 (* 2 temp0) 2))
+				)
 			)
+			(Memory memPOKE (+ local0 (* 2 (- local1 1))) 0)
 		)
-		(Memory memPOKE (+ local0 (* 2 (- local1 1))) 0)
 	)
 )

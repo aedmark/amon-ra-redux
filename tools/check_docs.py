@@ -49,7 +49,7 @@ errors, warnings = [], []
 
 def read(path):
     text = path.read_text(encoding="utf-8")
-    return re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    return re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"), text, flags=re.S)
 
 
 def where(path, text, pos):

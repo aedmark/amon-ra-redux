@@ -57,6 +57,14 @@
 	)
 )
 
+(procedure (CancelActorTimers param1 &tmp temp0 temp1)
+	(for ((= temp0 (- (gTimers size:) 1))) (>= temp0 0) ((-- temp0))
+		(if (== ((= temp1 (gTimers at: temp0)) client:) param1)
+			(temp1 dispose: delete:)
+		)
+	)
+)
+
 (class MuseumRgn of Rgn
 	(properties
 		name {MuseumRgn}
@@ -102,6 +110,8 @@
 	)
 
 	(method (dispose)
+		(CancelActorTimers aORiley)
+		(CancelActorTimers aYvette)
 		(if (gTimers contains: wanderTimer)
 			(wanderTimer dispose: delete:)
 		)
@@ -1108,7 +1118,7 @@
 						(if (== argc 2)
 							param2
 						else
-							(= global178 2) ; PLAY-008: bit 1 marks topics aCountess has answered
+							(= global178 15) ; PLAY-008: bit 14 marks topics aCountess has answered
 							(gCurRoom setInset: (ScriptID 20 0)) ; inNotebook
 						)
 					)
@@ -1638,11 +1648,11 @@
 				(269
 					(cond
 						((or (IsFlag 69) (IsFlag 165) (IsFlag 166))
-							(if (proc27_0 4 global365)
+							(if (proc27_0 4 global362)
 								(self sayAndHold: noun 6 1 0 0 modNum)
 							else
 								(self sayAndHold: noun 6 70 0 0 modNum)
-								(proc27_1 4 @global365)
+								(proc27_1 4 @global362)
 							)
 						)
 						((proc27_0 4 global308)
@@ -1702,6 +1712,7 @@
 	; which clears wandering, so a pending pause is ignored until the room
 	; restarts the patrol with (cue: 0). Outside Act 3 he returns to 430.
 	(method (cue param1)
+		(CancelActorTimers self)
 		(cond
 			((!= gAct 3)
 				(if (and wandering (not script) (!= room 430))
@@ -2165,10 +2176,14 @@
 	; next scene at her door (count 10), at 12:45, or after Act 3 she leaves
 	; the floor, as Sierra's schedule has her do.
 	(method (cue param1 &tmp temp0 temp1)
+		(CancelActorTimers self)
 		(cond
 			((!= room 510) 0)
 			((or (!= gAct 3) (>= global111 10) (TimeCheck $c304)) ; has 12:45 am occurred?
 				(self moveTo: -2)
+				(if (== gCurRoomNum 510)
+					(self setMotion: 0 view: 828 hide:)
+				)
 			)
 			(else
 				(if
@@ -2229,7 +2244,7 @@
 						(if (== argc 2)
 							param2
 						else
-							(= global178 6) ; PLAY-008: bit 5 marks topics aZiggy has answered
+							(= global178 16) ; PLAY-008: bit 15 marks topics aZiggy has answered
 							(gCurRoom setInset: (ScriptID 20 0)) ; inNotebook
 						)
 					)
@@ -2262,6 +2277,7 @@
 					)
 					; As in RotundaRgn: no bluff before Laura has asked the
 					; Countess about Ziggy (PLAY-021).
+					(= global180 0)
 					(self sayAndHold: noun 6 214 0 0 modNum)
 				)
 				((and (== temp0 258) (not (IsFlag 134)))

@@ -45,7 +45,7 @@ Use Sierra SCI 1.1's native loose-file priority loader rather than repacking `RE
 - **Consequences:** Patches are version-controllable and diffable per script; deleting them restores vanilla
   (apart from Sierra's own retail patches, which players keep).
 
-## D-003 Interrogation Streamlining: Double-Click and Context Pre-selection  (2026-10-07, status: accepted)
+## D-003 Interrogation Streamlining: Double-Click and Context Pre-selection  (2026-10-07, status: accepted; last-active-tab memory superseded by D-054)
 
 Shorten the five-click Ask loop without changing the notebook's topics.
 
@@ -132,7 +132,7 @@ Adjust item acquisition lockouts, schedule gating, and confrontation scripting t
   4. **Countess Relocation Schedule (`LB2/src/triggerAndClock.sc`):** At 1:45 (`145`), preserved Countess destination at Room 440 until confrontation is completed (`if (proc0_2 120)`), moving her to 520 at 2:00 (`200`) if missed.
 - **Consequences:** Resolves P2-02. Restores the dramatic pocket watch confrontation and dialogue in the Armor Room whether Laura hides behind the tapestry or enters directly carrying the watch.
 
-## D-011 Unused Dialogue & Murder Reaction Restoration  (2026-10-07, status: accepted)
+## D-011 Unused Dialogue & Murder Reaction Restoration  (2026-10-07, status: accepted; direct score-flag writes in rm525/rm620/rm630 superseded by D-054)
 
 Establish a dual-tier flag synchronization architecture and restore missing NPC interrogation branches for discovered homicides.
 
@@ -677,7 +677,7 @@ Track every file in `LB2/` under its uppercase name, matching the retail release
   exFAT; `uppercase_names.py --check` can. Older commits keep lowercase names; diffs
   across the rename need `git log --follow` or `-M`.
 
-## D-049 Grey Out Notebook Topics a Character Has Answered  (2026-10-17, status: accepted)
+## D-049 Grey Out Notebook Topics a Character Has Answered  (2026-10-17, status: accepted; Places index, Countess/Ziggy/Ernie/Pippin bits, O'Flaherty reopen index, and act-break clearing superseded by D-054)
 
 Show which topics the character being asked has already answered, using the game's own asked grid.
 
@@ -758,6 +758,79 @@ Delete the last three compiler-output capture helpers, and keep their history in
 - **Alternatives:** Keep them for a future need (rejected: the archive page names the commit to restore each one).
 - **Consequences:** No helper writes compiler output to disk. The archive page is the starting point if D-051's
   review trigger fires.
+
+## D-053 Retire the 16 Legacy Win32 GUI Helpers  (2026-11-27, status: accepted)
+
+Delete the 16 unused prototype Win32 helpers in `tools/` and keep only `compile_any.c`, `list_scripts.c`, and
+`list_windows.c`.
+
+- **Context:** A 2026-11-27 audit of the 19 remaining `tools/*.c` files found only `compile_any.c` invoked by
+  `tools/compile.py`, `list_scripts.c` documented as a manual diagnostic, and `list_windows.c` as a 17-line read-only
+  window lister. The other 16 were unused 2026-10-07 prototypes (plus `compile_by_name.c`, hardcoded to 29 items), and
+  several carried direct hazards: `compile_all.c` and `test_compile.c` posted `ID_COMPILEALL` (violating D-028),
+  `auto_decompile.c` automated mass decompilation over `LB2/src/`, `compile_target.c` still injected hardcoded
+  `hook.dll` (missed in D-051) and selected all scripts on a miss, five helpers passed local stack pointers to
+  cross-process `SysListView32` messages without `VirtualAllocEx`, and two had unchecked `LB_GETTEXT` buffer copies.
+- **Decision:** Delete all 16 `.c` sources, move their untracked `.exe` binaries out of `tools/` to the session scratch
+  folder, and record their purpose and last commit (`81be895`) in `docs/archive/RETIRED_TOOLS.md`. Keep `compile_any.c`,
+  `list_scripts.c`, and `list_windows.c`.
+- **Alternatives:** Repair the unused helpers (rejected: nothing calls them, and several implement forbidden actions
+  under D-028 and D-051).
+- **Consequences:** `tools/` holds no binary or source that triggers Compile All, mass decompilation, or DLL injection.
+  Any prototype remains recoverable from commit `81be895`.
+- **Review trigger:** A new Wine GUI automation requirement not covered by `compile_any.c`, `list_scripts.c`, or
+  `list_windows.c`.
+
+## D-054 Code Review Corrections to Notebook, Asked Grid, Score Flags, and Patrol Timers  (2026-11-27, status: accepted)
+
+Fix the high-severity defects uncovered by the 2026-11-27 review without breaking v0.10 save compatibility.
+
+- **Context:** Auditing Redux's modified SCI scripts exposed several interacting bugs:
+  1. D-011's direct `SetFlag` writes on score flags (`155` in `rm620`, `165` in `rm525`, `171` and Pippin's `134` in
+     `rm630`) pre-empted `LB2::points` (`Main.sc`), silently cancelling 2 to 3 score points and making D-026's
+     38/48/51 (54 post-inquest) maxima unreachable.
+  2. D-049's `inNotebook.sc` omitted starting clue `273`, mapped Places `513..520` off by one (`16..23` instead of
+     `17..24`), mapped O'Flaherty's O'Riley-folder reopen onto Place `520` (`index 24`) without an Act 1/speaker guard,
+     collided Countess (`bit 1`) with Ernie's vanilla `proc27` bit `1` and Ziggy (`bit 5`) with Pippin's vanilla
+     `proc27` bit `5`, and assumed `proc27_2` ran at every act break (Sierra calls `proc27_2` only at Act 1 -> Act 2 in
+     `rm250.sc:121`). Separately, `aORiley` case `269` (Countess murder) shared `global365` with Ernie's murder, and
+     Ziggy's PLAY-021 Countess denial still let `inNotebook` grey Countess out.
+  3. `inNotebook`'s `local10` tab memory was dead code across `DisposeScript 20`, and `IconBar::disable` (D-004)
+     overrode `inNotebook`'s modal lockout of `icon8` (Control Panel/Save).
+  4. `aORiley::cue` and `aYvette::cue` (D-046) created unowned `Timer` instances in `gTimers` that outlived Script 90
+     when `MuseumRgn` unloaded at `actBreak` (and duplicated on patrol restarts), and `aYvette` `moveTo: -2` left her
+     visible if triggered while Laura was in Room 510.
+  5. `dropCluesCode` (`addCluesCode.sc`) deleted slot 0 of a clue category whenever the dropped clue was absent
+     (triggered at Act 1 break when O'Flaherty was skipped under D-020/D-030, deleting Misc clue `1026`).
+- **Decision:**
+  1. Remove the direct score-flag `SetFlag` calls in `rm525`, `rm620`, and `rm630`; rely on each room's physical
+     discovery flag (`69`, `22`, `12`) and `gGame points:` for the score flags (partially supersedes D-011).
+  2. Fix `inNotebook.sc`: map People `257..273` to `0..16`, Places `513..520` to `17..24`, and gate O'Flaherty's
+     O'Riley reopen on `(and (== gAct 1) (== global178 5) (== param1 260) (IsFlag 43))` using index `66` (`global362`,
+     unused in Act 1 and cleared by `rm250`'s `proc27_2`). Assign disjoint museum `global178` bits: Ernie bit `1`
+     (`2`), Pippin bit `5` (`6`), Steve bit `13` (`14`), Countess bit `14` (`15`), Ziggy bit `15` (`16`). Move
+     `aORiley` case `269` to `global362`, and clear `global180` on Ziggy's PLAY-021 denial. Do not call `proc27_2` in
+     `actBreak.sc`: keep vanilla persistence across Acts 2 to 5 (preserving repeat lines and Countess->Ziggy Act 2->3
+     continuity) and clear only the three Act 2 party-override bits at Act 2 -> Act 3 (`global310` bit 9, `global303`
+     bit 6, `global297` bits 11 and 15) (partially supersedes D-049).
+  3. Always open `inNotebook` on the People tab (partially supersedes D-003), and lock `icon8` inside `inNotebook`'s
+     modal loop by setting signal bit `$0004` directly on `(gTheIconBar at: 7)` in `inNotebook::init` (restored by
+     `enable: 7` in `dispose`), leaving `IconBar.sc` untouched.
+  4. Add local procedure `CancelActorTimers` in `MuseumRgn.sc` (called in `MuseumRgn::dispose`, `aORiley::cue`, and
+     `aYvette::cue`) and hide/stop `aYvette` (`view: 828 hide:`) when `moveTo: -2` runs in Room 510.
+  5. Guard `dropCluesCode` (`addCluesCode.sc`) with `(= temp1 -1)` / `(if (>= temp1 0) ...)`; fix silent `(gEgo get: -1 ...)`
+     and `Snake_Oil cel: 0` in `Main.sc`; fix `rm750.sc` Coroner speech `(localproc_2)` and vanilla Question 6
+     fallthrough; align `rm560.sc` `book` and `inBookOpen` Magnifier handling, `rm520.sc` closed `secretDoor::onMe`,
+     `rm440.sc` `sOutTapestry` handoff, and `rm335.sc` `aHeimlich` Magnifier approach.
+- **Alternatives:** Persist `local10` in unused `global182` (rejected by maintainer: prefers always opening on People);
+  call `proc27_2` at every act break with a new Countess->Ziggy flag (rejected: breaks vanilla repeat-line persistence
+  across museum acts); add named `Timer` objects to `MuseumRgn` (rejected: grows Script 90's heap and breaks Act 3 to 6
+  saves).
+- **Consequences:** All 16 rebuilt scripts (`0`, `20`, `21`, `26`, `31`, `35`, `90`, `93`, `335`, `440`, `520`, `525`,
+  `560`, `620`, `630`, `750`) keep byte-identical `.HEP` files and identical method-table offsets to v0.10, preserving
+  save compatibility.
+- **Review trigger:** A new Act 2 party-only line added in Phase 5 (must add its topic bit to `actBreak.sc`'s Act 2 ->
+  Act 3 clear list).
 
 ## Held tensions
 

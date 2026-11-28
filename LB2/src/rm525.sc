@@ -52,7 +52,6 @@
 		(self setRegions: 90)
 		(= local0 gDoVerbCode)
 		(= gDoVerbCode exitDoVerbCode)
-		(SetFlag 165)
 		(if (SetFlag 69)
 			(= picture 525)
 			(gGameMusic1 number: 6 loop: -1 flags: 1 play:)

@@ -57,7 +57,7 @@ def add_record(
     return bytes(mutable)
 
 
-def apply_manifest(message_path: Path, manifest_path: Path) -> tuple[int, int]:
+def apply_manifest(message_path: Path, manifest_path: Path, dry_run: bool = False) -> tuple[int, int]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if message_path.stem.isdigit() and int(message_path.stem) != manifest["module"]:
         raise ValueError(
@@ -96,8 +96,13 @@ def apply_manifest(message_path: Path, manifest_path: Path) -> tuple[int, int]:
         if old_bytes == new_bytes and (replacement_talker is None or talker_current == replacement_talker):
             continue
 
+        if any(i != record_index and r[5] == text_offset for i, r in enumerate(records)):
+            raise ValueError(f"tuple {key} shares text offset {text_offset:#x} with another record")
+
         delta = len(new_bytes) - len(old_bytes)
         payload = payload[:text_offset] + new_bytes + payload[text_end:]
+        if len(payload) - 6 > 0xFFFF:
+            raise ValueError("message payload exceeds SCI 1.1 16-bit size limit")
         mutable = bytearray(payload)
         if replacement_talker is not None:
             mutable[8 + record_index * record_length + 4] = replacement_talker
@@ -105,12 +110,16 @@ def apply_manifest(message_path: Path, manifest_path: Path) -> tuple[int, int]:
             offset_position = 8 + index * record_length + 5
             other_offset = struct.unpack_from("<H", mutable, offset_position)[0]
             if other_offset > text_offset:
-                struct.pack_into("<H", mutable, offset_position, other_offset + delta)
+                updated = other_offset + delta
+                if not (0 <= updated <= 0xFFFF):
+                    raise ValueError(f"updated text offset {updated} out of 16-bit range")
+                struct.pack_into("<H", mutable, offset_position, updated)
         struct.pack_into("<H", mutable, 4, len(mutable) - 6)
         payload = bytes(mutable)
         changed += 1
 
-    message_path.write_bytes(PATCH_PREFIX + payload)
+    if not dry_run:
+        message_path.write_bytes(PATCH_PREFIX + payload)
     return changed, len(manifest["entries"])
 
 
@@ -118,9 +127,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("message", type=Path)
     parser.add_argument("manifest", type=Path)
+    parser.add_argument("--dry-run", action="store_true", help="audit without writing changes to the message file")
     args = parser.parse_args()
-    changed, total = apply_manifest(args.message, args.manifest)
-    print(f"{args.message}: {changed} changed, {total - changed} already current")
+    changed, total = apply_manifest(args.message, args.manifest, dry_run=args.dry_run)
+    suffix = " (dry run)" if args.dry_run else ""
+    print(f"{args.message}: {changed} changed, {total - changed} already current{suffix}")
 
 
 if __name__ == "__main__":

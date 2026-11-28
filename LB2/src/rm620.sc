@@ -646,7 +646,6 @@
 				(gEgo get: 11)
 				((ScriptID 21 0) doit: 780) ; addCluesCode
 				(SetFlag 22)
-				(SetFlag 155)
 				(gGame points: 1 155)
 				((ScriptID 22 0) doit: 128) ; triggerAndClock
 				(= cycles 1)

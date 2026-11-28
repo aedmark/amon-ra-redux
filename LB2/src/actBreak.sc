@@ -49,6 +49,12 @@
 			)
 			(2
 				(= local8 (/ (* gScore 100) local4))
+				; Reopen the three Act 2 party-only topics whose Act 3+ answers differ (D-042):
+				; Yvette (bit 9) on Tut (global310), Rameses (bit 6) on Ziggy (global303),
+				; and Ziggy (bits 11, 15) on Pippin (global297).
+				(= global310 (& global310 $ffbf))
+				(= global303 (& global303 $fdff))
+				(= global297 (& global297 $ffee))
 				(= local0 355)
 			)
 			(3
@@ -87,7 +93,7 @@
 					(= local2 global134)
 					(++ global134)
 				)
-				((and (< 80 local8) (< local8 101))
+				((>= local8 81)
 					(= local1 6)
 					(= local2 global135)
 					(++ global135)

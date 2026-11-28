@@ -28,20 +28,22 @@
 )
 
 ; PLAY-008: notebook topics the character being asked has already answered are drawn in grey.
-; The asked grid is one word per topic from global296, one bit per character (proc27_0, proc27_1),
-; cleared at each act break except bits 10 and 11 (proc27_2). Characters set global178 to their bit + 1
-; just before opening the notebook. The chosen topic waits in global179 (grid index), global180 (bit + 1),
-; and global181 (act) until the notebook next opens, so each character's own first-time/repeat check
-; runs before the bit is set.
+; The asked grid is one word per topic from global296, one bit per character (proc27_0, proc27_1).
+; Room 250 clears the Act 1 grid via proc27_2; across Acts 2 to 5 the museum grid persists as in
+; vanilla, with actBreak clearing only Act 2 party-only override bits at Act 2 -> Act 3. Characters
+; set global178 to their bit + 1 just before opening the notebook. The chosen topic waits in
+; global179 (grid index), global180 (bit + 1), and global181 (act) until the notebook next opens,
+; so each character's own first-time/repeat check runs before the bit is set.
 (procedure (localproc_2 param1)
 	; Grid index for topic param1, or -1. A person's topic moves to the word the characters' own
 	; murder-reaction checks use once that death is known, so it reopens for everyone.
 	(cond
-		((and (<= 257 param1) (<= param1 272))
+		((and (<= 257 param1) (<= param1 273))
 			(cond
-				; Sgt. O'Flaherty's answer about O'Riley changes once Laura has read O'Riley's
-				; folder (flag 43), so the topic moves to the unused index 24 and reopens.
-				((and (== param1 260) (IsFlag 43)) (return 24))
+				; Act 1 only: Sgt. O'Flaherty's (global178 == 5) answer about O'Riley changes once
+				; Laura reads O'Riley's folder (flag 43). Index 66 (global362) is unused in Act 1
+				; and cleared by rm250's proc27_2 before Act 2.
+				((and (== gAct 1) (== global178 5) (== param1 260) (IsFlag 43)) (return 66))
 				((and (== param1 258) (IsFlag 134)) (return 68))
 				((and (== param1 259) (or (IsFlag 171) (IsFlag 12))) (return 67))
 				((and (== param1 264) (or (IsFlag 143) (IsFlag 72))) (return 70))
@@ -52,7 +54,7 @@
 			)
 		)
 		((and (<= 513 param1) (<= param1 520))
-			(return (- param1 497))
+			(return (- param1 496))
 		)
 		((and (<= 769 param1) (<= param1 803))
 			(if (and (== param1 780) (or (IsFlag 155) (IsFlag 22) (gEgo has: 11)))
@@ -117,7 +119,6 @@
 )
 
 (procedure (localproc_1 param1)
-	(= local10 param1)
 	(switch param1
 		(1
 			(peopleTab show: (if (> (peopleTab x:) 100) 1 else 0))
@@ -604,6 +605,8 @@
 		)
 		(gGame handsOff:)
 		(gTheIconBar disable: 7 enable: 2 0)
+		; Keep Control Panel/Save locked inside inNotebook's modal doit loop (IconBar::disable skips index 7 for D-004).
+		((gTheIconBar at: 7) signal: (| ((gTheIconBar at: 7) signal:) $0004))
 		(super init: &rest)
 		(= local8 0)
 		(= global136 0)
@@ -618,7 +621,7 @@
 		(placesTab init: stopUpd:)
 		(thingsTab init: stopUpd:)
 		(miscTab init: stopUpd:)
-		(localproc_1 (if local10 local10 else 1))
+		(localproc_1 1)
 		(gMouseDownHandler addToFront: self)
 		(gKeyDownHandler addToFront: self)
 		(gDirectionHandler addToFront: self)

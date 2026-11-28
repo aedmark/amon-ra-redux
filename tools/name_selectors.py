@@ -7,7 +7,7 @@ Sluicebox ``ra-dos-1.000`` publication by token alignment and resolved by hand w
 disagreed. Selector IDs never change, so compiled scripts must stay byte-identical.
 
 Usage: python3 tools/name_selectors.py <game_dir> [--vocab-only | --source-only]
-Rewrites <game_dir>/997.voc and every <game_dir>/src/*.sc in place.
+Rewrites <game_dir>/997.VOC and every <game_dir>/src/*.sc in place.
 """
 
 from __future__ import annotations
@@ -23,6 +23,15 @@ from normalize_selector_vocab import RESERVED, read_vocab, write_vocab  # noqa: 
 NAMES = Path(__file__).resolve().parent / "selector_names.json"
 
 
+def resolve_vocab_path(game: Path) -> Path:
+    """Prefer uppercase 997.VOC (D-048); accept lowercase if only that exists on a case-sensitive FS."""
+    upper = game / "997.VOC"
+    lower = game / "997.voc"
+    if upper.exists() or not lower.exists():
+        return upper
+    return lower
+
+
 def main(argv: list[str]) -> int:
     if not argv or argv[0].startswith("-"):
         print(__doc__)
@@ -32,16 +41,33 @@ def main(argv: list[str]) -> int:
     if len(set(table.values())) != len(table):
         raise SystemExit("selector_names.json maps one name to several IDs")
 
-    if "--source-only" not in argv:
-        names, prefix = read_vocab(game / "997.voc")
+    vocab_only = "--vocab-only" in argv
+    source_only = "--source-only" in argv
+    if not source_only:
+        vocab_in = resolve_vocab_path(game)
+        names, prefix = read_vocab(vocab_in)
+        max_sel = max(table) if table else -1
+        if max_sel >= len(names):
+            names.extend(f"sel_{i}" for i in range(len(names), max_sel + 1))
+        renamed_existing: list[tuple[int, str, str]] = []
         for selector, name in table.items():
             if selector in RESERVED and name != RESERVED[selector]:
                 raise SystemExit(f"selector {selector} must stay {RESERVED[selector]}")
+            old = names[selector]
+            if old != name and old != f"sel_{selector}":
+                renamed_existing.append((selector, old, name))
             names[selector] = name
-        write_vocab(game / "997.voc", names, prefix)
-        print(f"named {len(table)} selectors in {game / '997.voc'}")
+        if renamed_existing and not vocab_only:
+            details = ", ".join(f"{sel}: {old} -> {new}" for sel, old, new in renamed_existing)
+            raise SystemExit(
+                f"refusing to rename already-named selectors without --vocab-only "
+                f"(source rewrite only replaces sel_N): {details}"
+            )
+        vocab_out = game / "997.VOC"
+        write_vocab(vocab_out, names, prefix)
+        print(f"named {len(table)} selectors in {vocab_out}")
 
-    if "--vocab-only" not in argv:
+    if not vocab_only:
         pattern = re.compile(r"\bsel_(\d+)\b")
         missing: set[int] = set()
 

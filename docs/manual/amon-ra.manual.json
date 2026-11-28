@@ -468,9 +468,9 @@
           "how": {
             "lead": "Synchronizes discovery cutscene flags and interrogation switch dispatchers across MuseumRgn (Script 90), RotundaRgn (Script 93), aHeimlich (Script 32), and aRameses (Script 36):",
             "points": [
-              "Set narrative homicide flags (171 & 134 in rm630, 143 in rm435, 158 in rm420, 161 in rm500, 165 in rm525, 155 in rm620) upon corpse and clue discovery.",
+              "Rely on each room's physical discovery flags (12 in rm630, 72 in rm435, 67 in rm420, 68 in rm500, 69 in rm525, 22 in rm620) and let gGame points: own the score bits (134, 143, 155, 158, 161, 165, 171) so score awards are never cancelled.",
               "Update suspect interrogation case switches (topics 258, 259, 264, 266, 267, 780) with dual-tier fallback checks against physical discovery flags.",
-              "Wire missing topic 269 case in O'Riley (MuseumRgn) to activate authored dialogue sequence 70 for Countess Waldorf-Carlton's murder.",
+              "Wire missing topic 269 case in O'Riley (MuseumRgn) on dedicated global362 (index 66, disjoint from Ernie's global365) to activate authored dialogue sequence 70 for Countess Waldorf-Carlton's murder.",
               "Enable Ziggy's severed head exhibit display in room 490 via dual-tier flag 143/72 check.",
               "Retain SCI talker sync cue hooks in message resources without referencing legacy CD RESOURCE.AUD lumps, allowing new voice files to be dropped in seamlessly later."
             ]
@@ -890,8 +890,8 @@
           "how": {
             "lead": "Implements a guarded supply audit in Main's room-transition handler:",
             "points": [
-              "When global123 first equals 5, grant missing inventory indices 10 (Wire Cutters), 14 (Snake Oil), and 16 (Cheese).",
-              "If the snake-oil charge counter global150 is empty, restore its four usable charges.",
+              "When global123 first equals 5, silently grant missing inventory indices 10 (Wire Cutters), 14 (Snake Oil), and 16 (Cheese) via (gEgo get: -1 ...).",
+              "If the snake-oil charge counter global150 is empty, restore its four usable charges and reset Snake Oil's inventory cel to 0.",
               "Set unused flag 123 after the audit so later consumption remains permanent while existing Act 5 saves are repaired on their next room initialization."
             ]
           },
@@ -1119,8 +1119,8 @@
           "what": "Makes the existing Room 560 police-file path reveal Watney Little and the file's contents through a prominent environmental interaction rather than a tiny book hotspot.",
           "how": [
             "Correct the outline's resource assumptions: Script 560 owns the evidence path, where a special book in the room's bookcase opens the inset containing inventory item 24; Room 420 and Script 13 are not involved.",
-            "Expand the special volume's hotspot from 11x15 to 36x38 pixels and let Look, Hand, or Magnifier on the full bookcase open the same inset until the file is acquired.",
-            "When the exposed file is inspected, idempotently register Things clue 793 for its contents and People clue 272 for Watney; retain the original Take path as a second registration route and preserve its item and score effects."
+            "Expand the special volume's hotspot to a 27x28 full rectangle (PLAY-030) and let Look, Hand, or Magnifier on either the volume or the full bookcase open the same inset until the file is acquired.",
+            "When the exposed file is inspected with Look or Magnifier, set state bit 183 and idempotently register Things clue 793 for its contents and People clue 272 for Watney; retain the original Take path as a second registration route and preserve its item and score effects."
           ],
           "why": "Watney Little is essential to understanding the full conspiracy. Reusing Sierra's authored inset and canonical clue IDs makes the evidence fair to discover without adding contradictory dialogue or parallel state.",
           "evidence": [

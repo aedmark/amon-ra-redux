@@ -232,6 +232,7 @@
 						(if (!= local1 1)
 							(= local4 0)
 							(self changeState: 4)
+							(return)
 						else
 							(++ local0)
 						)
@@ -458,7 +459,7 @@
 					(local5
 						(= local3 4)
 					)
-					((gEgo has: 11)
+					((localproc_2)
 						(= local3 10)
 					)
 					(else
