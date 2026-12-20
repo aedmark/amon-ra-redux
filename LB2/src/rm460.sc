@@ -488,6 +488,13 @@
 
 	(method (doVerb param1)
 		(switch param1
+			(1
+				(if (IsFlag 102)
+					(gMessager say: 19 1 1)
+				else
+					(super doVerb: param1 &rest)
+				)
+			)
 			(4
 				(if (IsFlag 102)
 					(super doVerb: param1 &rest)

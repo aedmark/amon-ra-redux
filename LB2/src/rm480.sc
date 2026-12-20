@@ -847,6 +847,13 @@
 					)
 				)
 			)
+			(8
+				(if (gEgo has: 18)
+					(gMessager say: 7 8 1)
+				else
+					(super doVerb: param1 &rest)
+				)
+			)
 			(else
 				(super doVerb: param1 &rest)
 			)
