@@ -155,6 +155,7 @@
 				)
 			)
 			(5
+				(oRileyTimer dispose: delete:)
 				((ScriptID 94 1) setReal: (ScriptID 94 1) local0) ; pursuitTimer, pursuitTimer
 				(DisposeScript 2420)
 			)

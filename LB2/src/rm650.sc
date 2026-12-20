@@ -38,7 +38,7 @@
 	)
 
 	(method (init)
-		(LoadMany rsVIEW 652 654)
+		(LoadMany rsVIEW 652 654 814)
 		(gEgo init: normalize: 831 setScale: Scaler 140 0 190 -30)
 		(self setRegions: 90)
 		(switch gPrevRoomNum
@@ -118,6 +118,16 @@
 					(not (gEgo has: 17))
 				)
 				((ScriptID 90 2) goTo: 520 (if (== gAct 3) (ScriptID 90 2) else 0)) ; aOlympia
+			)
+			((and (== gAct 4) (gEgo has: 16))
+				((ScriptID 32 0) ; aHeimlich
+					init:
+					view: 814
+					room: gCurRoomNum
+					posn: 138 135
+					setScale: Scaler 140 0 190 -30
+					loop: 2
+				)
 			)
 		)
 	)

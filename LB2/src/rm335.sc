@@ -104,6 +104,9 @@
 	)
 
 	(method (doit)
+		(if (and (== gAct 2) (not inset) (not script))
+			(Palette palSET_INTENSITY 0 255 60)
+		)
 		(if (and (== gAct 2) (not (IsFlag 25)))
 			; RestoreGame can replace these with values from an old save.
 			(benefitPodium approachX: 186 approachY: 180 approachDist: 4 sightAngle: -1)

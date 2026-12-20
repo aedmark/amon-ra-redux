@@ -132,6 +132,10 @@ retire the non-diegetic Act 5 supply audit (D-055), and implement the approved A
   one-time Steve warning (`740.MSG (4, 27, 10)`). Left Rosetta Stone hieroglyphs as intentional design.
 - Updated `.gitignore` to track `LB2/720.SCR`, `LB2/720.HEP`, and `LB2/729.V56`.
 - Added `quit warning=false` under `[dosbox]` in `tools/dosbox-x.conf`.
+- Fixed four high-impact floppy bugs from the video audit (commit 2): `rm230.sc` `personT` Ask (`14 6 46`, Science
+  Editor coffee-break line); `230.MSG` `(12, 6, 44, 2, 7)` stale Egyptology copy-protection reference; `rm650.sc`
+  deterministic Act 4 Wolf Heimlich placement (`aHeimlich` when `gEgo has: 16`); `rm335.sc` Act 2 nighttime palette
+  intensity restore (`60`) in `doit`; and `rm420.sc` `(oRileyTimer dispose: delete:)` in Act 5 `newRoom`.
 - Moved session 58 to `docs/archive/SESSION_LOG_2026_10.md`.
 
 **Decisions:** D-055, D-056.
@@ -144,9 +148,14 @@ retire the non-diegetic Act 5 supply audit (D-055), and implement the approved A
 `python3 tools/check_layout.py`: 0 mismatches (221 scripts, 2,366 objects, 114 classes).
 `python3 tools/uppercase_names.py --check`: clean. Base archive MD5s unchanged. Headless DOSBox-X smoke tests passed
 (`EXIT=124`). `dosbox-x -conf tools/dosbox-x.conf -noautoexec` confirmed `dosbox quit warning` is `false`.
+Second batch: compiled `rm230`, `rm650`, `rm335`, and `rm420` one at a time via `tools/compile.py`; `230.HEP`, `650.HEP`,
+`335.HEP`, and `420.HEP` are each byte-identical to `HEAD`; `230.MSG` round-tripped via `load_records`;
+`check_layout.py` 0 mismatches; `uppercase_names.py --check` clean; archive MD5s unchanged; headless DOSBox-X smoke
+passed (`EXIT=124`).
 
 **Not verified:** Live DOSBox-X playtests of Rooms 520/525, 454, 720 (boot/slap coordinates, palette, sound), 740,
-and 775, and windowed DOSBox-X close behavior.
+775, 230 (reporters and Egyptology line), 650 (Act 4 Wolf position), 335 (Act 2 notebook close palette), and 420
+(leaving within 5 seconds in Act 5), and windowed DOSBox-X close behavior.
 
 **Next session should start with:** High-impact floppy bugs from the video audit (`rm230.sc` / `230.MSG` reporters and
 Egyptology line, `rm650.sc` Act 4 Wolf Heimlich, `rm335` notebook palette flip, Act 5 5-second chase timer break).

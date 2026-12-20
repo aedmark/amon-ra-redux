@@ -869,7 +869,7 @@
 	(method (doVerb param1)
 		(switch param1
 			(6
-				(gMessager say: 13 6 46)
+				(gMessager say: 14 6 46)
 			)
 			(else
 				(super doVerb: param1 &rest)
