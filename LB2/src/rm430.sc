@@ -83,7 +83,8 @@
 		(ceiling init:)
 		(westDoor init: stopUpd: doubleDoor: westDoor2)
 		(eastDoor
-			forceOpen: (if (IsFlag 99) 0 else 1)
+			forceOpen: (if (or (IsFlag 99) (IsFlag 45)) 0 else 1)
+			locked: (if (IsFlag 45) 1 else 0)
 			init:
 			stopUpd:
 			doubleDoor: eastDoor2
@@ -91,7 +92,7 @@
 		(westDoor2 init: stopUpd: approachVerbs: 4)
 		(eastDoor2
 			init:
-			cel: (if (IsFlag 99) 0 else 9)
+			cel: (if (or (IsFlag 99) (IsFlag 45)) 0 else 9)
 			stopUpd:
 			approachVerbs: 4
 		)

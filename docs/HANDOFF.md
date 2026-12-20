@@ -140,6 +140,12 @@ retire the non-diegetic Act 5 supply audit (D-055), and implement the approved A
   replacing Al Capone FBI notice; `270.MSG` Olympia dressed in white; `520.MSG` canonical Dr. Moribund snake oil name;
   `260.MSG` Biff `vice versa`; `rm480.sc`/`480.MSG` empty dinosaur bone Hand and Magnifier; `rm460.sc`/`460.MSG` fallen
   crane crate Look; and `448.MSG` Act 5 chair without Ernie reference.
+- Fixed interaction, door, and Magnifier bugs from the video audit (commit 4): `rm560.sc` moved `genericStars` init above
+  `desk` so Aldebaran claims clicks before `desk`; `rm440.sc` added `approachX: 199 approachY: 145 approachVerbs: 4` to
+  `bolt`; `rm430.sc` kept wired `eastDoor` closed and locked on re-entry when flag `45` is set (`forceOpen: 0`,
+  `locked: 1`, `eastDoor2 cel: 0`); `rm350.sc` removed the one-shot `SetFlag 70` guard in `sCantLeave` so the locked
+  museum doors message repeats; `sOHMeeting.sc` (`442`) unbolts and opens `rm440Door` before Wolf enters and clears
+  `caller: 0` in state 1; and `1883.MSG` added Dr. Ptahsheptut Smith's Magnifier line `(1, 8, 0, 1, talker=9)`.
 - Moved session 58 to `docs/archive/SESSION_LOG_2026_10.md`.
 
 **Decisions:** D-055, D-056.
@@ -159,13 +165,19 @@ passed (`EXIT=124`).
 Third batch: compiled `rm480` and `rm460`; `480.HEP` and `460.HEP` byte-identical to `HEAD`; all 7 `.MSG` files
 (`260`, `270`, `290`, `448`, `460`, `480`, `520`) round-tripped via `load_records`; headless DOSBox-X smoke passed
 (`EXIT=124`).
+Fourth batch: compiled `rm560`, `rm440`, `rm430`, `rm350`, and `sOHMeeting` (`442`) one at a time via `tools/compile.py`;
+`560.HEP`, `440.HEP`, `430.HEP`, `350.HEP`, and `442.HEP` are each byte-identical to `HEAD`; `1883.MSG` round-tripped
+via `load_records` (132 to 133 records, 10,736 to 10,830 bytes); `check_layout.py` 0 mismatches;
+`uppercase_names.py --check` clean; base archive MD5s unchanged; headless DOSBox-X smoke passed (`EXIT=124`).
 
 **Not verified:** Live DOSBox-X playtests of Rooms 520/525, 454, 720 (boot/slap coordinates, palette, sound), 740,
-775, 230 (reporters and Egyptology line), 650 (Act 4 Wolf position), 335 (Act 2 notebook close palette), and 420
-(leaving within 5 seconds in Act 5), and windowed DOSBox-X close behavior.
+775, 230 (reporters and Egyptology line), 650 (Act 4 Wolf position), 335 (Act 2 notebook close palette), 420
+(leaving within 5 seconds in Act 5), 560 (Aldebaran click), 440 (bolt approach), 430 (wired east door re-entry), 350
+(repeated locked-doors message), `sOHMeeting` (Wolf opening closed `rm440Door`), Dr. Tut Smith's Magnifier line in
+`1883.MSG`, and windowed DOSBox-X close behavior.
 
-**Next session should start with:** High-impact floppy bugs from the video audit (`rm230.sc` / `230.MSG` reporters and
-Egyptology line, `rm650.sc` Act 4 Wolf Heimlich, `rm335` notebook palette flip, Act 5 5-second chase timer break).
+**Next session should start with:** Remaining video-audit continuity, bug, and QoL batches (asking before `.MSG` wording
+edits or heap/method-table changes).
 
 ### Session 67: 2026-11-27: Code Review and Retire Legacy Win32 Helpers
 

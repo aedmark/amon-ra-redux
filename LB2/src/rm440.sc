@@ -101,7 +101,7 @@
 		)
 		(rm440Door init: doubleDoor: otherHalf stopUpd: approachVerbs: 4 1 8)
 		(otherHalf init: approachVerbs: 4 1 8)
-		(bolt init:)
+		(bolt init: approachX: 199 approachY: 145 approachVerbs: 4)
 		(if (IsFlag 41)
 			(rm440Door cel: 0)
 			(otherHalf cel: 0)

@@ -25,9 +25,19 @@
 	(method (changeState param1)
 		(switch (= state param1)
 			(0
-				(= cycles 1)
+				(if (== ((ScriptID 440 2) state:) 0) ; rm440Door
+					(if ((ScriptID 440 2) locked:) ; rm440Door
+						((ScriptID 440 2) locked: 0) ; rm440Door
+						((ScriptID 440 4) cel: 0 stopUpd:) ; bolt
+						(ClearFlag 41)
+					)
+					((ScriptID 440 2) caller: self open:) ; rm440Door
+				else
+					(= cycles 1)
+				)
 			)
 			(1
+				((ScriptID 440 2) caller: 0) ; rm440Door
 				((ScriptID 32 0) ; aHeimlich
 					init:
 					view: 814
@@ -72,9 +82,19 @@
 	(method (changeState param1)
 		(switch (= state param1)
 			(0
-				(= cycles 1)
+				(if (== ((ScriptID 440 2) state:) 0) ; rm440Door
+					(if ((ScriptID 440 2) locked:) ; rm440Door
+						((ScriptID 440 2) locked: 0) ; rm440Door
+						((ScriptID 440 4) cel: 0 stopUpd:) ; bolt
+						(ClearFlag 41)
+					)
+					((ScriptID 440 2) caller: self open:) ; rm440Door
+				else
+					(= cycles 1)
+				)
 			)
 			(1
+				((ScriptID 440 2) caller: 0) ; rm440Door
 				(gEgo setMotion: MoveTo 98 161 self)
 			)
 			(2

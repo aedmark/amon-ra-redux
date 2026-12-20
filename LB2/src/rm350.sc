@@ -515,9 +515,7 @@
 				(gEgo setMotion: MoveTo (gEgo x:) 180 self)
 			)
 			(1
-				(if (not (SetFlag 70))
-					(gMessager say: 12 1 2)
-				)
+				(gMessager say: 12 1 2)
 				(gGame handsOn:)
 				(self dispose:)
 			)
