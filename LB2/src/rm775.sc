@@ -115,14 +115,21 @@
 				(gMessager say: 1 0 1 0 self)
 			)
 			(7
+				(if (IsFlag 126)
+					(gMessager say: 1 0 3 0 self)
+				else
+					(= cycles 1)
+				)
+			)
+			(8
 				(gMessager say: 1 0 2 0 self)
 				(gGameMusic1 number: 334 flags: 1 loop: 1 play: self)
 			)
-			(8
+			(9
 				(= local0 1)
 			)
-			(9 0)
-			(10
+			(10 0)
+			(11
 				(togetherView hide:)
 				(= cycles 4)
 				(gCurRoom newRoom: 785)

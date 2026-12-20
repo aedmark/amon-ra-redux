@@ -36,12 +36,13 @@
 	)
 
 	(method (init &tmp temp0)
+		(ClearFlag 128)
 		(gCurRoom obstacles: (List new:))
 		((ScriptID 2720 0) doit: (gCurRoom obstacles:)) ; poly2720Code
 		(gEgo init: normalize: 831 setScale: 145)
 		(self setScript: sEnterWest)
-		(Load rsVIEW 722)
-		(LoadMany rsSOUND 48 721 722 723 736 17)
+		(LoadMany rsVIEW 440 722 729)
+		(LoadMany rsSOUND 48 80 721 722 723 736 17)
 		((= temp0 (Inv at: 15)) cel: 0)
 		(temp0 cursor: 84)
 		(super init:)
@@ -71,6 +72,9 @@
 		(light1 init:)
 		(light2 init:)
 		(furnaceGrate init:)
+		(if (and (not (gEgo has: 12)) (not (IsFlag 121)))
+			(boot init: approachVerbs: 1 4 8 stopUpd:)
+		)
 	)
 
 	(method (cue)
@@ -788,8 +792,6 @@
 			)
 			(27
 				(if local1
-					(gEgo put: 16)
-					((ScriptID 21 1) doit: 785) ; dropCluesCode
 					(gMessager say: 21 27)
 				)
 			)
@@ -861,7 +863,11 @@
 	)
 
 	(method (cue)
-		(gMessager say: 21 4 1)
+		(if (IsFlag 128)
+			(gMessager say: 21 4 10)
+		else
+			(gMessager say: 21 4 1)
+		)
 	)
 )
 
@@ -1000,7 +1006,12 @@
 				(gMessager say: 21 1 1)
 			)
 			(4
-				(gEgo setMotion: PolyPath 279 172 steve)
+				(if (not (IsFlag 128))
+					(SetFlag 128)
+					(gEgo setMotion: PolyPath 279 172 steve)
+				else
+					(gCurRoom setScript: sSlapAwaken)
+				)
 			)
 			(24
 				(gCurRoom setScript: sAwaken)
@@ -1234,5 +1245,122 @@
 		name {sFXLocked}
 		flags 5
 		number 48
+	)
+)
+
+(instance sGetBoot of Script
+	(properties
+		name {sGetBoot}
+	)
+
+	(method (changeState param1)
+		(switch (= state param1)
+			(0
+				(gGame handsOff:)
+				(boot dispose:)
+				(gEgo get: 12)
+				((ScriptID 21 0) doit: 781) ; addCluesCode
+				(gGame points: 1 150)
+				(gGame handsOn:)
+				(self dispose:)
+			)
+		)
+	)
+)
+
+(instance boot of View
+	(properties
+		name {boot}
+		x 228
+		y 178
+		approachX 215
+		approachY 178
+		view 440
+		priority 12
+		signal 16400
+	)
+
+	(method (doVerb param1)
+		(switch param1
+			(1
+				(gMessager say: 40 1 0 0 0 15)
+			)
+			(8
+				(gMessager say: 40 8 0 0 0 15)
+			)
+			(4
+				(gCurRoom setScript: sGetBoot)
+			)
+			(else
+				(super doVerb: param1 &rest)
+			)
+		)
+	)
+)
+
+(instance slapProp of View
+	(properties
+		name {slapProp}
+		x 275
+		y 145
+		view 729
+		priority 15
+		signal 16400
+	)
+)
+
+(instance sSlapAwaken of Script
+	(properties
+		name {sSlapAwaken}
+	)
+
+	(method (changeState param1)
+		(switch (= state param1)
+			(0
+				(gGame handsOff:)
+				(smellHere dispose:)
+				(SetFlag 126)
+				(gEgo setMotion: PolyPath 279 172 self)
+			)
+			(1
+				(gMessager say: 21 4 9 0 self)
+			)
+			(2
+				(gEgo view: 721 setLoop: 0 setCel: 0 setCycle: CT 2 1 self)
+			)
+			(3
+				(sFX number: 80 loop: 1 flags: 5 play:)
+				(slapProp init:)
+				(gEgo setCycle: End self)
+			)
+			(4
+				(= ticks 45)
+			)
+			(5
+				(slapProp dispose:)
+				(steve setCycle: Osc 1 self)
+			)
+			(6
+				(= ticks 60)
+			)
+			(7
+				(gEgo normalize: 831 loop: 0 setMotion: PolyPath 237 165 self)
+			)
+			(8
+				(gEgo setHeading: 90 self)
+			)
+			(9
+				(steve setLoop: 2 setCel: 0 cycleSpeed: 12 setCycle: End self)
+			)
+			(10
+				(gGame handsOn:)
+				(gTheIconBar disable: 0)
+				(= seconds (if (HaveMouse) 6 else 12))
+			)
+			(11
+				(gCurRoom setScript: sStepOnNail)
+				(self dispose:)
+			)
+		)
 	)
 )

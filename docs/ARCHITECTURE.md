@@ -128,10 +128,7 @@ runs on a network.
 - **Olympia's passage (D-044):** the skull in room 520 opens or closes the panel; Hand on the open panel, or walking
   in, enters. Room 666's lantern window and bat death are unchanged.
 
-### 6. Item safety (Scripts 0, 15, 610)
-- **Act 5 supply audit (P3-01, D-005, D-054):** on first entering Act 5 (`global123` 5, flag 123 unset), Main silently
-  restores missing items 10 (wire cutters), 14 (snake oil), and 16 (cheese) via `(gEgo get: -1 ...)`, refills an empty
-  `global150` to four, and resets Snake Oil's inventory `cel` to 0; flag 123 makes it one-time.
+### 6. Item safety (Scripts 15, 610)
 - **Snake oil (P3-02, D-016):** `global150` is the four-charge counter. Script 15 shows View 61 cel 0 with charges and
   the red-X cel 1 at zero (`61.V56`, encoded row by row: PLAY-034). Room 610's jar refills a non-full bottle in one
   action and holds three portions.

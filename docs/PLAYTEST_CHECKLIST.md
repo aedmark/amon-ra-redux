@@ -98,10 +98,8 @@ together afterward.
 
 ## Act 5
 
-- [ ] Entry repairs genuinely missing wire cutters, snake oil, and cheese exactly once without duplicating held items.
 - [ ] The snake-oil bottle shows its empty state, the laboratory jar refills it in one action, and the jar supplies only
   three successful refills while rejecting full-bottle and depleted-jar attempts.
-- [ ] Intended consumption does not cause the Act 5 safety audit to recreate an item later.
 - [ ] Save/load remains usable throughout chase, danger, corpse, and inset sequences.
 - [ ] The recovered dagger receives specific reactions and transfers out of inventory when surrendered to O'Riley.
 - [ ] Act 5 ends with the expected score, inventory, notebook state, and 100% grade on a complete run.

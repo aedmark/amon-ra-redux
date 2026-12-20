@@ -341,7 +341,7 @@
 				(= seconds 3)
 			)
 			(2
-				(if (!= gAct 5)
+				(if (!= client sHide)
 					(gGame handsOn:)
 				)
 				(self dispose:)
@@ -666,14 +666,14 @@
 		(switch param1
 			(4
 				(cond
-					(global115
-						(gCurRoom setScript: sHandleTheCase 0 0)
-					)
 					((and (== gAct 5) (not (IsFlag 90)))
 						(gCurRoom setScript: sHide)
 					)
 					((== gAct 5)
 						(gMessager say: 15 4 1)
+					)
+					(global115
+						(gCurRoom setScript: sHandleTheCase 0 0)
 					)
 					(else
 						(gCurRoom setScript: sHandleTheCase 0 1)

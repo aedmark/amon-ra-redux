@@ -878,27 +878,27 @@
       "entries": [
         {
           "id": "p3-01-dead-man-walking-prevention",
-          "title": "P3-01: Dead Man Walking Prevention (Act 5 Critical Items)",
-          "summary": "Guarantees items critical for Act 5 survival (Wire Cutters, Snake Oil, Cheese) cannot be permanently missed.",
+          "title": "P3-01: Dead Man Walking Prevention (Retired, D-055)",
+          "summary": "The non-diegetic Act 5 supply audit in Main.sc (D-005) was removed to preserve Sierra's intentional softlocks; unfair traps are handled individually.",
           "tags": [
             "softlock",
             "puzzles",
             "act-5",
             "p3"
           ],
-          "what": "Prevents unwinnable game states in Act 5 by repairing missing Wire Cutters, Snake Oil, and Cheese exactly once when the act begins or an older Act 5 save is resumed.",
+          "what": "Retired the one-time Main.sc supply audit (D-005) that previously handed Laura missing Wire Cutters, Snake Oil, and Cheese on Act 5 entry (superseded by D-055).",
           "how": {
-            "lead": "Implements a guarded supply audit in Main's room-transition handler:",
+            "lead": "Removed the guarded audit block from LB2::newRoom in LB2/src/Main.sc:",
             "points": [
-              "When global123 first equals 5, silently grant missing inventory indices 10 (Wire Cutters), 14 (Snake Oil), and 16 (Cheese) via (gEgo get: -1 ...).",
-              "If the snake-oil charge counter global150 is empty, restore its four usable charges and reset Snake Oil's inventory cel to 0.",
-              "Set unused flag 123 after the audit so later consumption remains permanent while existing Act 5 saves are repaired on their next room initialization."
+              "Deleted the flag-123 block that called (gEgo get: -1 ...) for items 10, 14, and 16 and reset global150 to 4.",
+              "Kept 0.HEP and method-table offsets unchanged so existing saves remain compatible.",
+              "Preserved P3-02 (D-016) snake oil empty-state feedback and single-action laboratory refills."
             ]
           },
-          "why": "Forcing players into an inescapable death in Act 5 due to an untelegraphed omission in Act 2 or 3 is the worst hallmark of retro adventure design.",
+          "why": "Silently granting items Laura never found undermines the creators' intentional softlock design. Genuine bugs and unfair floppy traps are fixed individually and diegetically instead.",
           "evidence": [
             {
-              "label": "Act 5 Supply Audit",
+              "label": "Main Script",
               "target": "LB2/0.SCR"
             }
           ],

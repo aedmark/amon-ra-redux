@@ -197,7 +197,7 @@
 			((== param1 456)
 				(super newRoom: param1)
 			)
-			((and (== gAct 4) (gEgo has: 31))
+			((and (== gAct 4) (gEgo has: 31) (!= param1 525))
 				(= param1 26)
 				(WrapMusic dispose:)
 				((ScriptID 22 0) doit: 31) ; triggerAndClock

@@ -40,6 +40,7 @@
 	)
 
 	(method (init)
+		(ClearFlag 127)
 		(gCurRoom obstacles: (List new:))
 		((ScriptID 2740 0) doit: (gCurRoom obstacles:)) ; poly2740Code
 		(gEgo init: normalize: 732 ignoreActors: 1 actions: egoActions)
@@ -994,8 +995,6 @@
 				)
 			)
 			(27
-				(gEgo put: 16)
-				((ScriptID 21 1) doit: 785) ; dropCluesCode
 				(gMessager say: 5 27)
 			)
 			(else
@@ -1105,7 +1104,12 @@
 				(++ local3)
 			)
 			(27
-				(gCurRoom setScript: sRatsEatCheese)
+				(if (not (IsFlag 127))
+					(SetFlag 127)
+					(gMessager say: 4 27 10)
+				else
+					(gCurRoom setScript: sRatsEatCheese)
+				)
 			)
 			(else
 				(super doVerb: param1)
@@ -1228,10 +1232,17 @@
 	(method (doVerb param1)
 		(switch param1
 			(27
-				(if local2
-					(super doVerb: param1)
-				else
-					(gCurRoom setScript: sRatsEatCheese)
+				(cond
+					(local2
+						(super doVerb: param1)
+					)
+					((not (IsFlag 127))
+						(SetFlag 127)
+						(gMessager say: 4 27 10)
+					)
+					(else
+						(gCurRoom setScript: sRatsEatCheese)
+					)
 				)
 			)
 			(else

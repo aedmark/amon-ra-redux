@@ -63,7 +63,7 @@ Enable Save and Restore functions across all screens and game phases.
   (Script 17), and remove the lockouts in Scripts 525, 560, 565, and 610 (P1-02).
 - **Consequences:** Saving works everywhere, including during danger sequences.
 
-## D-005 Softlock Prevention: Multi-Layer Item Safety  (2026-10-07, status: accepted)
+## D-005 Softlock Prevention: Multi-Layer Item Safety  (2026-10-07, status: superseded by D-055)
 
 Eliminate "Dead Man Walking" states for Act 5 critical items (Wire Cutters, Snake Oil, Cheese).
 
@@ -831,6 +831,60 @@ Fix the high-severity defects uncovered by the 2026-11-27 review without breakin
   save compatibility.
 - **Review trigger:** A new Act 2 party-only line added in Phase 5 (must add its topic bit to `actBreak.sc`'s Act 2 ->
   Act 3 clear list).
+
+## D-055 Remove Non-Diegetic Act 5 Supply Audit  (2026-12-20, status: accepted)
+
+Remove the silent Act 5 item handout in `Main.sc` (D-005) so Redux does not grant items Laura never found.
+
+- **Context:** During triage of the Act 5 softlocks cataloged from OneShortEye's videos, the maintainer reviewed how
+  P3-01 / D-005 works: on first entering Act 5 (`gAct == 5`, flag 123 unset), `Main::newRoom` silently grants missing
+  Wire Cutters (10), Snake Oil (14, restoring `global150` to 4 and cel 0), and Cheese (16). That non-diegetic handout
+  overrides Sierra's intentional softlock design.
+- **Decision:** Delete the `(if (and (== gAct 5) (not (IsFlag 123))) ...)` block from `LB2::newRoom` in
+  `LB2/src/Main.sc`, superseding D-005 and dropping P3-01. Leave missing Wire Cutters, Snake Oil, Cheese, and
+  Emergency Lantern as vanilla softlocks. Keep P3-02 / D-016 (empty snake oil cel and single-action laboratory refill
+  jar) intact, and handle genuine bugs or unfair floppy traps individually (with diegetic fallbacks where chosen).
+- **Alternatives:** Add Emergency Lantern (15) to the silent audit (rejected: expands a non-diegetic handout); replace
+  the audit with new hidden Act 5 pickups for all four items (rejected: undermines the creators' intended resource
+  requirements).
+- **Consequences:** Removing the block preserves `0.HEP` and method-table offsets, keeping existing saves compatible
+  (flag 123 is simply no longer written or checked). Players who enter Act 5 without Wire Cutters, Snake Oil, Cheese,
+  or the Emergency Lantern face the original softlocks. Follow-on softlock decisions (Countess grapes-before-salts,
+  open mummy coffin lockup, floppy Steve's Boot, Smelling Salts diegetic wake-up fallback, and Cheese waste guards)
+  proceed one at a time.
+- **Review trigger:** A playtest finding showing an unintended order-of-operations bug or floppy-only lockout for an
+  Act 5 item.
+
+## D-056 Act 4/5 Softlock Fixes and Diegetic Fallbacks  (2026-12-20, status: accepted)
+
+Fix order-of-operations bugs and unfair floppy traps found in OneShortEye's videos while preserving intentional softlocks.
+
+- **Context:** Triage of all seven unaddressed softlocks from OneShortEye's seven videos (speedrun, main essay,
+  random facts, and Let's Play Sessions 1 to 4). Following D-055, Redux preserves intentional softlocks (Wire Cutters,
+  Snake Oil, Cheese, Emergency Lantern, and Rosetta Stone hieroglyphs) while fixing order-of-operations bugs and unfair
+  floppy traps.
+- **Decision:**
+  1. `rm520.sc`: exempt `param1 == 525` in `rm520::newRoom` so taking grapes from the Countess no longer locks out
+     re-entering `rm525` for smelling salts.
+  2. `rm454.sc`: check Act 5 before `global115` in `lid2::doVerb` and gate `handsOn` in `sHandleTheCase` state 2 on
+     `(!= client sHide)` so leaving the 19th-century mummy coffin open before Act 5 no longer strands the player in
+     `handsOff`.
+  3. `rm720.sc`, `720.MSG`, `729.V56` (`tools/make_slap_view.py`), `rm775.sc`, `775.MSG`: place Steve's Boot
+     (`view 440`, item `12`) beside the coal bin when absent (mirroring Sierra's CD-ROM fix). Make the first Hand on
+     Steve's uncovered face (`smellHere`) a failed shake attempt (flag `128`, `(21, 4, 10)`) and the second Hand a
+     60s comic `"SLAP!"` wake-up (`sSlapAwaken`, `729.V56`, sound `80`, flag `126`) with an ending callback in `rm775`
+     (`(1, 0, 3)`). Smelling Salts stays the full-points path.
+  4. `rm720.sc`, `rm740.sc`, `720.MSG`, `740.MSG`: Steve declines Cheese in both rooms without consuming item `16`.
+     Clicking Cheese on the rats or floor in `rm740` triggers a one-time Steve warning (flag `127`, `(4, 27, 10)`)
+     before allowing `sRatsEatCheese` on a second click.
+  5. Leave Rosetta Stone hieroglyphs untouched as an intentional core puzzle.
+- **Alternatives:** Auto-granting Smelling Salts, Steve's Boot, or Emergency Lantern in `Main.sc` (rejected under
+  D-055); waking Steve on the first Hand click (rejected in favor of a failed shake hint first).
+- **Consequences:** `454.HEP`, `520.HEP`, `740.HEP`, and `775.HEP` stay byte-identical to `HEAD`. `720.HEP` grows by
+  4 objects (`sGetBoot`, `boot`, `slapProp`, `sSlapAwaken`), affecting only saves made inside Room 720 under an
+  earlier build. `720.SCR` and `720.HEP` become tracked Redux patches; `729.V56` is tracked. Flags `126`, `127`, and
+  `128` are allocated.
+- **Review trigger:** Live DOSBox-X playtest of Rooms 520/525, 454, 720, 740, and 775.
 
 ## Held tensions
 

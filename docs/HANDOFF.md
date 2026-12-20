@@ -12,32 +12,32 @@ Security: [SECURITY.md](SECURITY.md). Changes: [CHANGELOG.md](CHANGELOG.md). Old
 
 ## Current state
 
-_Last updated: 2026-11-27, session 67, on `master` (`81be895` plus this session's changes): full code review, retired the 16 legacy Win32 helpers (D-053), fixed `tools/`, and shipped 16 save-compatible SCI bug fixes (D-054)._
+_Last updated: 2026-12-20, session 68, on `master`: video audit across seven OneShortEye videos, retired the non-diegetic Act 5 supply audit (D-055, P3-01), and shipped Act 4/5 softlock fixes and diegetic fallbacks (D-056)._
 
-**Session owner:** none since session 67 (2026-11-27).
+**Session owner:** none since session 68 (2026-12-20).
 
-**In one paragraph:** Phases 1 to 4 are done; Phase 5's entry gate is the clean DOSBox-X playthrough in
-`PLAYTEST_CHECKLIST.md`. Alpha v0.10 is the last packaged patch-only release (v0.09 was the first): `tools/package_patch.py` zips only Redux's
-patch files, which players extract over their own floppy v1.000 copy. Findings
-PLAY-001 to PLAY-037 are logged; most are fixed and confirmed, PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024
-await a retest, and PLAY-006 is open (Phase 5). Session 67 retired 16 legacy Win32 helpers (D-053), fixed tooling
-defects, and rebuilt 16 scripts (`0`, `20`, `21`, `26`, `31`, `35`, `90`, `93`, `335`, `440`, `520`, `525`, `560`,
-`620`, `630`, `750`) with byte-identical heaps and method tables relative to v0.10 (D-054). Act 3 patrols (D-046)
-change Script 90's method tables and D-049 grows Scripts 31 to 37's heaps relative to pre-v0.07/v0.10 builds, so older
-Act 3 to 6 saves may not restore.
+**In one paragraph:** Phases 1 to 4 are done (except P3-01, retired by D-055); Phase 5's entry gate is the clean
+DOSBox-X playthrough in `PLAYTEST_CHECKLIST.md`. Alpha v0.10 is the last packaged patch-only release (`tools/package_patch.py`).
+Findings PLAY-001 to PLAY-037 are logged; most are fixed and confirmed, PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009,
+and PLAY-012 to PLAY-024 await a retest, and PLAY-006 is open (Phase 5). Session 67 retired 16 legacy Win32 helpers
+(D-053) and shipped 16 save-compatible SCI bug fixes (D-054). Session 68 extracted transcripts from seven OneShortEye
+videos, removed the `Main.sc` silent Act 5 item handout (D-055), fixed `rm520` grapes-before-salts, fixed the `rm454`
+open-coffin Act 5 `handsOff` lockup, added Steve's Boot and a two-step shake-then-`"SLAP!"` wake-up fallback in `rm720`
+with an ending callback in `rm775`, added Cheese waste guards in `rm720`/`rm740` (D-056), and disabled DOSBox-X's quit
+confirmation dialog in `tools/dosbox-x.conf`.
 
-**Verified** (on `master` at `81be895` plus session 67 working-tree changes; Linux, Wine 11.21,
-DOSBox-X 2026.10.01, Python 3.14.9)
+**Verified** (on `master`, session 68; Linux, Wine 11.21, DOSBox-X 2026.10.01, Python 3.14.9)
 
 Rows run this session say so; the rest are carried over with their date.
 
 | Check | Result |
 | --- | --- |
-| `python3 tools/check_docs.py` (2026-11-27, session 67) | **0 errors, 0 warnings**, 19 files |
-| `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-11-27, session 67) | passed, 31 entries |
-| `python3 tools/check_layout.py` (2026-11-27, session 67) | **0 mismatches**: 221 scripts, 2,362 objects, 114 classes |
-| `python3 tools/uppercase_names.py --check` (2026-11-27, session 67) | clean |
-| Each fix: routine comparison against its committed build, headless startup, base archive MD5s (carried over; per session in the log) | only intended changes |
+| `python3 tools/check_docs.py` (2026-12-20, session 68) | **0 errors, 0 warnings**, 19 files |
+| `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-12-20, session 68) | passed, 31 entries |
+| `python3 tools/check_layout.py` (2026-12-20, session 68) | **0 mismatches**: 221 scripts, 2,366 objects, 114 classes |
+| `python3 tools/uppercase_names.py --check` (2026-12-20, session 68) | clean |
+| Compiled `Main`, `rm454`, `rm520`, `rm720`, `rm740`, `rm775` (2026-12-20, session 68) | `0`/`454`/`520`/`740`/`775` `.HEP` byte-identical to `HEAD`; `720.HEP` +4 objects (approved); base archive MD5s unchanged; headless DOSBox-X smoke passed |
+| `tools/dosbox-x.conf` `quit warning=false` (2026-12-20, session 68) | `config -get "dosbox quit warning"` returned `false` |
 | Maintainer-confirmed in DOSBox-X (carried over, through 2026-10-17) | PLAY-003, PLAY-018, PLAY-025 to PLAY-036, the podium's repeat LOOK and DO |
 | v0.10 package (carried over, 2026-10-17, session 59) | `LB2_vanilla/` plus the zip matches every `LB2/` game file and passes the headless smoke |
 
@@ -104,6 +104,52 @@ agent) gets a short entry too, written by whoever notices it. Past 10 entries, m
 **Left undone:**
 **Next session should start with:**
 ```
+
+### Session 68: 2026-12-20: Video Audit, D-055 Audit Removal, and Act 4/5 Softlock Fixes
+
+**Contributor:** Antigravity and maintainer
+
+**Goal:** Extract logs from seven OneShortEye videos, cross-reference against Redux, triage the unaddressed softlocks,
+retire the non-diegetic Act 5 supply audit (D-055), and implement the approved Act 4/5 softlock fixes (D-056).
+
+**Done:**
+- Extracted timestamped transcripts from seven OneShortEye / OneShortEye Extras videos (speedrun, main essay, random
+  facts, and Let's Play Sessions 1 to 4) and cross-referenced every bug, softlock, anachronism, and QoL issue against
+  Redux.
+- Removed the silent Act 5 item handout in `Main.sc` (D-055, superseding D-005; marked P3-01 dropped). Updated
+  `ARCHITECTURE.md`, `ROADMAP.md`, `PLAYTEST_CHECKLIST.md`, `TESTING.md`, `docs/manual/amon-ra.manual.json`, and
+  rebuilt `docs/manual/manual.html`.
+- Fixed the Countess grapes-before-smelling-salts lockup in `rm520.sc` (`(!= param1 525)` in `rm520::newRoom`).
+- Fixed the open mummy coffin Act 2 to Act 5 `handsOff` lockup in `rm454.sc` (Act 5 checks ahead of `global115` in
+  `lid2::doVerb`; `(!= client sHide)` in `sHandleTheCase` state 2).
+- Added Steve's Boot (`view 440`, item `12`) beside the coal bin in `rm720.sc` when absent (`sGetBoot`, `boot`).
+- Added a two-step Hand wake-up on Steve's uncovered face (`smellHere`) in `rm720.sc`: first Hand is a failed shake
+  attempt (flag `128`, `720.MSG (21, 4, 10)`); second Hand plays `"You gently slap Steve's cheek to wake him."`
+  (`(21, 4, 9)`), flashes a 60s comic `"SLAP!"` starburst (`LB2/729.V56`, built by `tools/make_slap_view.py`) with
+  sound `80`, and sets flag `126`. Added Steve's ending callback in `rm775.sc` / `LB2/775.MSG` (`(1, 0, 3)`).
+- Prevented accidental Cheese consumption by Steve in `rm720.sc` and `rm740.sc` (`720.MSG (21, 27, 0, 1)`,
+  `740.MSG (5, 27, 0, 1)`), and gated `rat3::doVerb` and `floor::doVerb` in `rm740.sc` behind flag `127` for a
+  one-time Steve warning (`740.MSG (4, 27, 10)`). Left Rosetta Stone hieroglyphs as intentional design.
+- Updated `.gitignore` to track `LB2/720.SCR`, `LB2/720.HEP`, and `LB2/729.V56`.
+- Added `quit warning=false` under `[dosbox]` in `tools/dosbox-x.conf`.
+- Moved session 58 to `docs/archive/SESSION_LOG_2026_10.md`.
+
+**Decisions:** D-055, D-056.
+
+**Verified:** Compiled `Main`, `rm454`, `rm520`, `rm720`, `rm740`, and `rm775` one at a time via `tools/compile.py`.
+`0.HEP`, `454.HEP`, `520.HEP`, `740.HEP`, and `775.HEP` are byte-identical to `HEAD`; `720.HEP` grew from 3,098 to
+3,414 bytes (+4 objects, maintainer-approved). `720.MSG`, `740.MSG`, and `775.MSG` round-tripped cleanly via
+`load_records`. `729.V56` built cleanly (3,295 bytes, 62x38, row-bounded) and loaded via `sci_archive.get`.
+`python3 tools/check_docs.py`: 0 errors, 0 warnings. `python3 tools/manual.py check`: passed, 31 entries.
+`python3 tools/check_layout.py`: 0 mismatches (221 scripts, 2,366 objects, 114 classes).
+`python3 tools/uppercase_names.py --check`: clean. Base archive MD5s unchanged. Headless DOSBox-X smoke tests passed
+(`EXIT=124`). `dosbox-x -conf tools/dosbox-x.conf -noautoexec` confirmed `dosbox quit warning` is `false`.
+
+**Not verified:** Live DOSBox-X playtests of Rooms 520/525, 454, 720 (boot/slap coordinates, palette, sound), 740,
+and 775, and windowed DOSBox-X close behavior.
+
+**Next session should start with:** High-impact floppy bugs from the video audit (`rm230.sc` / `230.MSG` reporters and
+Egyptology line, `rm650.sc` Act 4 Wolf Heimlich, `rm335` notebook palette flip, Act 5 5-second chase timer break).
 
 ### Session 67: 2026-11-27: Code Review and Retire Legacy Win32 Helpers
 
@@ -475,26 +521,3 @@ identical; misc topics added afterwards (Script 20 only, heap identical). Script
 class. Headless boot of a test copy. Not yet seen in play.
 
 **Next session should start with:** The maintainer's retest of PLAY-037, PLAY-002, PLAY-004, and PLAY-008.
-
-### Session 58: 2026-10-16: Vats, Storeroom Crash, and Dagger Topic
-
-**Contributor:** Claude Code and maintainer
-
-**Goal:** Fix PLAY-033 to PLAY-035, found during the maintainer's v0.06 retest.
-
-**Done:**
-- The maintainer confirmed PLAY-018, PLAY-025, PLAY-026, and PLAY-028 to PLAY-032.
-- PLAY-033: room 610's source came from a decompile that turned Sierra's array indexes (the vat number, held in the accumulator) into nested expressions: the next vat's `init:`, the climb side, and `handsOff`. Rewrote the vat setup in `rm610 init` and state 0 of `sClimbUpVat` and `sClimbDownVat` in Sierra's order. A scan of `src/*.sc` for the same multi-line index pattern found only these and one well-formed index in `MuseumRgn`.
-
-- The maintainer confirmed PLAY-033, then hit PLAY-034: `Build Line Error` entering room 630. The snake oil bottle drawn on its shelf comes from `61.v56`, whose cels `tools/build_snake_oil_view.py` had encoded as literal runs crossing row ends. Fixed the encoder to work row by row and rebuilt the patch from the archive's View 61 (identical pixels, headers, palette). `335.v56` is already row-bounded.
-- The maintainer confirmed PLAY-034. Confirmed that the floppy has no laundry exit motif (only sounds 260, 261 for the baseball trade, and 270); kept as Sierra shipped it.
-- PLAY-035: O'Riley's dagger handoff (Scripts 90 and 93) now drops notebook clue 780 as well as item 11.
-- Audited Script 90 after the maintainer asked why few characters wander. It matches Sierra's retail patch in `LB2_vanilla/` apart from Redux's intended changes; an earlier comparison against the archive build had wrongly suggested CD-derived code. Extended the audit to all 23 retail patch scripts (recorded in `SOURCE_PROVENANCE.md`): every Sierra fix is present. Act 3's stationary O'Riley (room 430) and Yvette (room 550) are Sierra's schedule; only actors in the off-screen pool (room -1) roam, via `wanderTimer` every 120 seconds.
-- PLAY-036 / D-046, first pass: Watney's Act 3 walk to 500 starts Sierra's authored patrol (room 370); O'Riley gets an Act 3 patrol of 430, 450, and 454 with 20-45 second pauses (Script 90), resumed after the scenes in rooms 490 and 500. Second pass: Olympia's 11:15 walk to 520 and the redirects in rooms 600 and 650 start Sierra's authored patrol in Act 3 (Scripts 22, 600, 650); Yvette stays in room 510 from eavesdropping count 7 and strolls between six spots, leaving before count 10, at 12:45, or outside Act 3 (Scripts 90 and 510).
-- Built `LB2/LB2-Redux-v0.07.zip` with the v0.06 layout, excluding saves and older zips: 952 files, 7,109,267 bytes; integrity test, vanilla archive MD5s, and every tracked `LB2` file identical to the working tree. Moved `alpha-playtest.html` (storage key `v007`) and `ALPHA_PLAYTESTING.md` to v0.07 with checks for PLAY-033 to PLAY-036, and cut CHANGELOG `0.07-alpha`. Headless startup of the extracted copy was skipped while the maintainer may be playing.
-- The maintainer confirmed PLAY-033 to PLAY-036. PLAY-037: Tut's Act 3+ introduction (case 82), his reactions to the ankh and Dagger, Carrington's Dagger reaction, and Yvette's ankh answer; Script 90 and `1883`/`1885`/`1886.msg`. Notebook audit of all ankh (case 47) and Dagger (case 38) answers found only Yvette's out of date. Player-facing docs now say "Dr. Carrington" where v0.05 and v0.07 had used the script name "Watney", which spoils his identity.
-- Built `LB2/LB2-Redux-v0.08.zip` with the v0.07 layout, excluding saves and older zips: 952 files, 7,109,601 bytes; integrity test, vanilla archive MD5s, and every tracked `LB2` file identical to the working tree. Moved `alpha-playtest.html` (storage key `v008`) and `ALPHA_PLAYTESTING.md` to v0.08 with PLAY-037 checks, and cut CHANGELOG `0.08-alpha`. Headless startup of the extracted copy skipped while the maintainer may be playing.
-
-**Verified:** Routine-by-routine comparison: the new build differs from the committed one only in `rm610 init`, the two climb scripts, and one equivalent codegen change; the three rewritten routines match the archive build apart from codegen style and P1-02's removed save-icon lockout. Heap unchanged. Room 630's script and properties compared with the archive build: equivalent. Rebuilt `61.v56` decoded and checked row by row. Scripts 90 and 93 differ from their committed builds only by the `dropCluesCode` call; heaps unchanged. Script 90, 22, 370, 490, 500, 510, 600, and 650 builds differ from the committed ones only in the PLAY-036 changes plus equivalent codegen in room 500; Script 90's heap keeps every property value but its method-table offsets shift. Runtime retest of PLAY-037 pending.
-
-**Next session should start with:** The maintainer's retest of PLAY-037.
