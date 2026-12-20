@@ -163,6 +163,12 @@
 	)
 
 	(method (init)
+		(if (gUser canInput:)
+			(= [local3 0] 1)
+			(gGame handsOff:)
+		else
+			(= [local3 0] 0)
+		)
 		(super init: &rest)
 		(self setScript: sShowClock 0 local2)
 	)
@@ -170,6 +176,10 @@
 	(method (dispose)
 		(clockSound dispose:)
 		(super dispose: &rest)
+		(if [local3 0]
+			(= [local3 0] 0)
+			(gGame handsOn:)
+		)
 		(switch local2
 			(1015
 				(if (or (< gAct 3) (> gAct 4))

@@ -85,7 +85,7 @@
 			)
 		else
 			(glass approachVerbs: 4 1 init:)
-			(lantern approachVerbs: 1 4 init:)
+			(lantern approachVerbs: 1 4 8 init:)
 			(Load rsSOUND 600)
 		)
 		(northDoor approachVerbs: 4 init:)

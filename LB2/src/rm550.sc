@@ -183,7 +183,7 @@
 				posn: 100 126
 				addToPic:
 			)
-			(if (IsFlag 40)
+			(if (or (IsFlag 40) (IsFlag 64))
 				(deskLamp setCel: 0 approachVerbs: 4 1 8 init: addToPic:)
 			else
 				(deskLamp approachVerbs: 4 1 8 init: addToPic:)
@@ -713,6 +713,14 @@
 		sightAngle 40
 		onMeCheck 128
 	)
+
+	(method (doVerb param1)
+		(if (OneOf param1 1 8)
+			(paperCutter doVerb: param1)
+		else
+			(super doVerb: param1 &rest)
+		)
+	)
 )
 
 (instance floor of Feature
@@ -1035,7 +1043,7 @@
 
 	(method (init)
 		(lampCycle init: hide:)
-		(if (IsFlag 40)
+		(if (or (IsFlag 40) (IsFlag 64))
 			(self cel: 1)
 		else
 			(self cel: 0)
@@ -1335,6 +1343,7 @@
 				(gEgo get: 23)
 				((ScriptID 21 0) doit: 792) ; addCluesCode
 				(SetFlag 64)
+				(deskLamp setCel: 0)
 				(gEgo setCycle: Beg self)
 			)
 			(4

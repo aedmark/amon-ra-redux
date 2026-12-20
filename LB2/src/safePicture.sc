@@ -343,6 +343,7 @@
 				((ScriptID 560 4) locked: 0 exitType: 2 caller: self open:) ; westDoor
 			)
 			(1
+				((ScriptID 560 4) caller: 0) ; westDoor
 				(gGameMusic2 number: 19 loop: -1 flags: 1 play:)
 				(gGame handsOff:)
 				(= ticks 60)

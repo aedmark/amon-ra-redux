@@ -81,20 +81,20 @@
 			(doorWire init:)
 		)
 		(ceiling init:)
-		(westDoor init: stopUpd: doubleDoor: westDoor2)
-		(eastDoor
-			forceOpen: (if (or (IsFlag 99) (IsFlag 45)) 0 else 1)
-			locked: (if (IsFlag 45) 1 else 0)
-			init:
-			stopUpd:
-			doubleDoor: eastDoor2
-		)
 		(westDoor2 init: stopUpd: approachVerbs: 4)
 		(eastDoor2
 			init:
 			cel: (if (or (IsFlag 99) (IsFlag 45)) 0 else 9)
 			stopUpd:
 			approachVerbs: 4
+		)
+		(westDoor doubleDoor: westDoor2 init: stopUpd:)
+		(eastDoor
+			forceOpen: (if (or (IsFlag 99) (IsFlag 45)) 0 else 1)
+			locked: (if (IsFlag 45) 1 else 0)
+			doubleDoor: eastDoor2
+			init:
+			stopUpd:
 		)
 		(triceratops init:)
 		(spinosaur init:)

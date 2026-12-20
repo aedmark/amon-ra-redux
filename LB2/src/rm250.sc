@@ -402,6 +402,7 @@
 						(= local0 250)
 					)
 					(else
+						(= local2 1)
 						(= local0 250)
 						(if (not (gCast contains: trash1))
 							(gMessager say: 12 14 8 0)
@@ -419,9 +420,11 @@
 						(= cycles 1)
 					)
 					((not (gCast contains: trash1))
+						(= local2 0)
 						(self setScript: sDoTakeOffFlight self)
 					)
 					(else
+						(= local2 0)
 						(self setScript: sMoveBuildings self)
 					)
 				)

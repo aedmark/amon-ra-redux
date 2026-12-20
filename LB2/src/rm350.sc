@@ -593,6 +593,7 @@
 	(method (changeState param1)
 		(switch (= state param1)
 			(0
+				(gGame handsOff:)
 				(gEgo
 					view: 855
 					setCel: 0
@@ -608,6 +609,7 @@
 					loop: (if (== register waterGlass3) 6 else 7)
 				)
 				((ScriptID 21 0) doit: 797) ; addCluesCode
+				(gGame handsOn:)
 				(self dispose:)
 			)
 		)

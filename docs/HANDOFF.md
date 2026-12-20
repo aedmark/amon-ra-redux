@@ -146,6 +146,14 @@ retire the non-diegetic Act 5 supply audit (D-055), and implement the approved A
   `locked: 1`, `eastDoor2 cel: 0`); `rm350.sc` removed the one-shot `SetFlag 70` guard in `sCantLeave` so the locked
   museum doors message repeats; `sOHMeeting.sc` (`442`) unbolts and opens `rm440Door` before Wolf enters and clears
   `caller: 0` in state 1; and `1883.MSG` added Dr. Ptahsheptut Smith's Magnifier line `(1, 8, 0, 1, talker=9)`.
+- Fixed Bucket 1 mechanical bugs (commit 5): `rm350.sc` added `handsOff`/`handsOn` in `sGetWaterGlass`; `rm600.sc`
+  added verb `8` (Magnifier) to `lantern approachVerbs:`; `rm250.sc` set `local2 1` on invalid destination in
+  `sWhereToBud` and cleared `local2 0` when a valid ride starts; `rm430.sc` and `rm440.sc` initialized companion
+  double-door props before parent `Door` and passed `doubleDoor:` before `init:`; `rm550.sc` added `cutterBoard::doVerb`
+  forwarding Look and Magnifier to `paperCutter` and treated bulb-removed flag `64` as unlit in `deskLamp`,
+  `inDeskLamp`, and `sTakeBulb`; `LB2/560.MSG` trimmed trailing `\r\n   ` from `(47, 1, 0, 1, 99)`; `safePicture.sc`
+  (`561`) cleared `westDoor caller: 0` in `sHeimlichEnters` state 1; and `triggerAndClock.sc` (`22`) locked the icon
+  bar with `handsOff` during `clockInset` when `gUser canInput:` was true (reusing `[local3 0]`).
 - Moved session 58 to `docs/archive/SESSION_LOG_2026_10.md`.
 
 **Decisions:** D-055, D-056.
@@ -169,12 +177,21 @@ Fourth batch: compiled `rm560`, `rm440`, `rm430`, `rm350`, and `sOHMeeting` (`44
 `560.HEP`, `440.HEP`, `430.HEP`, `350.HEP`, and `442.HEP` are each byte-identical to `HEAD`; `1883.MSG` round-tripped
 via `load_records` (132 to 133 records, 10,736 to 10,830 bytes); `check_layout.py` 0 mismatches;
 `uppercase_names.py --check` clean; base archive MD5s unchanged; headless DOSBox-X smoke passed (`EXIT=124`).
+Fifth batch (Bucket 1): compiled `rm350`, `rm600`, `rm250`, `rm430`, `rm440`, `rm550`, `safePicture` (`561`), and
+`triggerAndClock` (`22`) one at a time via `tools/compile.py`; `350.HEP`, `600.HEP`, `250.HEP`, `430.HEP`, `440.HEP`,
+`561.HEP`, and `22.HEP` are byte-identical to `HEAD`; `550.HEP` stays 4,196 bytes with a +4 method-dict pointer shift
+on 35 objects after `cutterBoard` (maintainer-approved; MD5 `ea025fd78edff4f22f3b272d7f02b24d`); `560.MSG` extracted and
+round-tripped (10,587 to 10,582 bytes, 110 records); `check_layout.py` 0 mismatches; `uppercase_names.py --check`
+clean; base archive MD5s unchanged; headless DOSBox-X smoke tests passed (`EXIT=124`).
 
 **Not verified:** Live DOSBox-X playtests of Rooms 520/525, 454, 720 (boot/slap coordinates, palette, sound), 740,
 775, 230 (reporters and Egyptology line), 650 (Act 4 Wolf position), 335 (Act 2 notebook close palette), 420
-(leaving within 5 seconds in Act 5), 560 (Aldebaran click), 440 (bolt approach), 430 (wired east door re-entry), 350
-(repeated locked-doors message), `sOHMeeting` (Wolf opening closed `rm440Door`), Dr. Tut Smith's Magnifier line in
-`1883.MSG`, and windowed DOSBox-X close behavior.
+(leaving within 5 seconds in Act 5), 560 (Aldebaran click and `560.MSG` trim), 440 (bolt approach and double door),
+430 (wired east door re-entry and double doors), 350 (repeated locked-doors message and water glass `handsOff`),
+`sOHMeeting` (Wolf opening closed `rm440Door`), Dr. Tut Smith's Magnifier line in `1883.MSG`, 600 (lantern Magnifier
+approach), 250 (invalid destination retry and ride-skip fix), 550 (cutter board Look/Magnifier and unlit bulb-removed
+lamp), `safePicture` (3-fail door caller), `triggerAndClock` (clock chime icon-bar lock), and windowed DOSBox-X close
+behavior.
 
 **Next session should start with:** Remaining video-audit continuity, bug, and QoL batches (asking before `.MSG` wording
 edits or heap/method-table changes).
