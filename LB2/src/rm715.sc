@@ -101,9 +101,12 @@
 				(sunnie9 addToPic:)
 				(sunnie10 addToPic:)
 				(WrapMusic dispose:)
-				(= cycles 1)
+				(gGame handsOn:)
+				(gTheIconBar disable: 0 7)
+				(= seconds 5)
 			)
 			(6
+				(gGame handsOff:)
 				(gMessager say: 1)
 				(= cycles 1)
 			)
@@ -181,56 +184,68 @@
 	(method (changeState param1)
 		(switch (= state param1)
 			(0
-				(rameses setCycle: End self)
+				(gGame handsOff:)
+				(if register
+					(gMessager say: 2 22 0 0 self)
+				else
+					(= cycles 1)
+				)
 			)
 			(1
-				(gMessager say: 1 0 1 1)
-				(= cycles 1)
+				(rameses setCycle: End self)
 			)
 			(2
-				(rameses setLoop: 1 setCel: 0 setCycle: CT 5 1 self)
+				(if (not register)
+					(gMessager say: 1 0 1 1)
+				)
+				(= cycles 1)
 			)
 			(3
+				(rameses setLoop: 1 setCel: 0 setCycle: CT 5 1 self)
+			)
+			(4
 				(wrap init:)
 				(rameses setPri: 15 setCycle: CT 0 1 self)
 			)
-			(4
-				(rameses setPri: -1 setCycle: CT 5 1 self)
-			)
 			(5
-				(wrap setCel: (+ (wrap cel:) 1))
-				(rameses setPri: 15 setCycle: CT 0 1 self)
+				(rameses setPri: -1 setCycle: CT 5 1 self)
 			)
 			(6
-				(rameses setPri: -1 setCycle: CT 5 1 self)
+				(wrap setCel: (+ (wrap cel:) 1))
+				(rameses setPri: 15 setCycle: CT 0 1 self)
 			)
 			(7
-				(wrap setCel: (+ (wrap cel:) 1))
-				(rameses setPri: 15 setCycle: CT 0 1 self)
+				(rameses setPri: -1 setCycle: CT 5 1 self)
 			)
 			(8
-				(rameses setPri: -1 setCycle: CT 5 1 self)
-			)
-			(9
 				(wrap setCel: (+ (wrap cel:) 1))
 				(rameses setPri: 15 setCycle: CT 0 1 self)
 			)
-			(10
+			(9
 				(rameses setPri: -1 setCycle: CT 5 1 self)
 			)
+			(10
+				(wrap setCel: (+ (wrap cel:) 1))
+				(rameses setPri: 15 setCycle: CT 0 1 self)
+			)
 			(11
+				(rameses setPri: -1 setCycle: CT 5 1 self)
+			)
+			(12
 				(lauraWrap init:)
 				(= ticks 120)
 			)
-			(12
-				(gNarrator x: 59 y: 30)
-				(gMessager say: 1 0 1 2)
+			(13
+				(if (not register)
+					(gNarrator x: 59 y: 30)
+					(gMessager say: 1 0 1 2)
+				)
 				(= cycles 1)
 			)
-			(13
+			(14
 				(= ticks 180)
 			)
-			(14
+			(15
 				(= global145 7) ; "That about wraps it up for this mystery."
 				(gCurRoom newRoom: 99)
 				(self dispose:)
@@ -255,8 +270,17 @@
 		name {rameses}
 		x 108
 		y 142
+		noun 2
 		view 715
 		signal 16384
+	)
+
+	(method (doVerb param1)
+		(if (== param1 22)
+			(gCurRoom setScript: sDeath 0 1)
+		else
+			(super doVerb: param1 &rest)
+		)
 	)
 )
 

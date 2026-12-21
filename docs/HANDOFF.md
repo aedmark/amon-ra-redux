@@ -200,6 +200,12 @@ retire the non-diegetic Act 5 supply audit (D-055), and implement the approved A
   the inset visible; `rm230.sc` (`230.SCR`) forwarded Magnifier (`8`) on `blotter` and `herDesk` (and `chair`) to
   `sLookInset`; `LB2/250.MSG` updated `cornerTrash`'s Hand line `(2, 4, 2, 1, 99)` during the seat puzzle to explain
   that the corner trash is stuck; and committed the regenerated `LB2/src/rm600.sco`.
+- Completed Bucket 4 unused-content restoration (commit 15): restored Rameses's ceremonial-room Dagger reaction in
+  `rm715.sc` (`715.SCR`, `715.HEP`) using the non-lisp rewrite of `(2, 22, 0, 1..7)` already present in `LB2/715.MSG`.
+  Added a 5-second `handsOn` window (with icons `0` and `7` disabled) between the cult bowing and the first riddle,
+  assigned `noun 2` and `doVerb` on `rameses` for verb `22` (`Dagger_of_Ra`) calling `sDeath` with `register = 1`, and
+  guarded `(1, 0, 1, 1)` and `(1, 0, 1, 2)` when `register` is set. Left Watney's pocket-watch reaction and Olympia's
+  alternate basement cutscene untouched.
 - Moved session 58 to `docs/archive/SESSION_LOG_2026_10.md`.
 
 **Decisions:** D-055, D-056.
@@ -266,6 +272,10 @@ Fourteenth batch (Bucket 3 QoL): compiled `rm280`, `rm560`, and `rm230` one at a
 10,592 bytes, 140 records) and `250.MSG` round-tripped (5,732 to 5,716 bytes, 56 records); `check_layout.py` 0
 mismatches (221 scripts, 2,367 objects, 114 classes); `uppercase_names.py --check` clean; base archive MD5s unchanged;
 headless DOSBox-X smoke passed (`EXIT=124`).
+Fifteenth batch (Bucket 4): compiled `rm715` via `tools/compile.py`; `715.SCR` grew 1,760 to 1,882 bytes; `715.HEP`
+stayed 1,820 bytes (`rameses` `noun` `0 -> 2` at `0x0138`, +4 `methodDict` pointer shift on 12 following objects from
+adding `rameses::doVerb`); `check_layout.py` 0 mismatches (221 scripts, 2,367 objects, 114 classes);
+`uppercase_names.py --check` clean; base archive MD5s unchanged; headless DOSBox-X smoke passed (`EXIT=124`).
 
 **Not verified:** Live DOSBox-X playtests of Rooms 520/525 (including Barney cage guard), 454, 720 (boot/slap
 coordinates, palette, sound), 740, 775, 230 (reporters, Egyptology line, Crodfoller notebook prompt, and Magnifier on `blotter`/`herDesk`/`chair`), 650 (Act 4
@@ -281,7 +291,8 @@ on rubbed notepad), `addCluesCode` (Misc clues ordered before hieroglyphs), 460
 (two-sequence Hand cable joke without dropping the crate), `deathRoom` (custom death message 17 and cel 0 icon),
 `1893.MSG` (Ernie Act 3 lines), `490.MSG` (Old Masters paint Magnifier), `1886.MSG` (Watney police-file reaction),
 `455.MSG` (Pippin corpse warmth), `270.MSG` (John Bow and flower shop exchange), `1892.MSG` (Olympia `"Lo Fat's
-Laundry"` reply), and windowed DOSBox-X close behavior.
+Laundry"` reply), 715 (5-second `handsOn` window and showing `Dagger_of_Ra` to `rameses` triggering `(2, 22, 0)` and
+`sDeath`), and windowed DOSBox-X close behavior.
 
 **Next session should start with:** Remaining video-audit continuity, bug, and QoL batches (asking before `.MSG` wording
 edits or heap/method-table changes).
