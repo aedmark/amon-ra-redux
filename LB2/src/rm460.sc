@@ -275,6 +275,13 @@
 			(0
 				(gGame handsOff:)
 				(PursuitRgn increaseTime:)
+				(if register
+					(gMessager say: 18 4 1 0 self)
+				else
+					(= cycles 1)
+				)
+			)
+			(1
 				(gEgo
 					view: 461
 					loop: 1
@@ -283,7 +290,7 @@
 					setCycle: End self
 				)
 			)
-			(1
+			(2
 				(gGameMusic2 number: 460 flags: 1 play:)
 				(moverCrate
 					setLoop: 3
@@ -293,10 +300,10 @@
 				)
 				(cable setCycle: End self)
 			)
-			(2
+			(3
 				(gGameMusic2 number: 462 flags: 1 play:)
 			)
-			(3
+			(4
 				(moverCrate
 					view: 462
 					setLoop: 2
@@ -307,7 +314,7 @@
 				(gEgo normalize: 426)
 				(gEgo setMotion: MoveTo 177 149 self)
 			)
-			(4
+			(5
 				(gGame handsOn:)
 				(moverCrate stopUpd:)
 				(SetFlag 103)
@@ -410,6 +417,19 @@
 
 	(method (doVerb param1)
 		(switch param1
+			(4
+				(if
+					(and
+						(IsFlag 102)
+						(not (IsFlag 103))
+						(not (gEgo has: 10)) ; Wire_Cutters
+						(not (gEgo has: 11)) ; Dagger_of_Ra
+					)
+					(gCurRoom setScript: sCutRope 0 1)
+				else
+					(super doVerb: param1 &rest)
+				)
+			)
 			(21
 				(if (IsFlag 102)
 					(gCurRoom setScript: sCutRope)

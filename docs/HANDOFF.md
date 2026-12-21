@@ -154,6 +154,9 @@ retire the non-diegetic Act 5 supply audit (D-055), and implement the approved A
   `inDeskLamp`, and `sTakeBulb`; `LB2/560.MSG` trimmed trailing `\r\n   ` from `(47, 1, 0, 1, 99)`; `safePicture.sc`
   (`561`) cleared `westDoor caller: 0` in `sHeimlichEnters` state 1; and `triggerAndClock.sc` (`22`) locked the icon
   bar with `handsOff` during `clockInset` when `gUser canInput:` was true (reusing `[local3 0]`).
+- Added a non-point-giving crane-cable fallback in `rm460.sc` / `LB2/460.MSG` (commit 6): Hand (`4`) on `cable` plays
+  `(18, 4, 1, 1, talker=99)` and runs `sCutRope` only when the crane is swung (`IsFlag 102`), the crate is not yet
+  dropped (`not (IsFlag 103)`), and Laura lacks both `Wire_Cutters` (`10`) and `Dagger_of_Ra` (`11`).
 - Moved session 58 to `docs/archive/SESSION_LOG_2026_10.md`.
 
 **Decisions:** D-055, D-056.
@@ -183,6 +186,9 @@ Fifth batch (Bucket 1): compiled `rm350`, `rm600`, `rm250`, `rm430`, `rm440`, `r
 on 35 objects after `cutterBoard` (maintainer-approved; MD5 `ea025fd78edff4f22f3b272d7f02b24d`); `560.MSG` extracted and
 round-tripped (10,587 to 10,582 bytes, 110 records); `check_layout.py` 0 mismatches; `uppercase_names.py --check`
 clean; base archive MD5s unchanged; headless DOSBox-X smoke tests passed (`EXIT=124`).
+Sixth batch: compiled `rm460` via `tools/compile.py`; `460.HEP` byte-identical to `HEAD` (2,470 bytes), `460.SCR`
+2,804 to 2,918 bytes; `460.MSG` round-tripped (2,990 to 3,160 bytes, 37 to 38 records); `check_layout.py` 0 mismatches;
+`uppercase_names.py --check` clean; base archive MD5s unchanged; headless DOSBox-X smoke passed (`EXIT=124`).
 
 **Not verified:** Live DOSBox-X playtests of Rooms 520/525, 454, 720 (boot/slap coordinates, palette, sound), 740,
 775, 230 (reporters and Egyptology line), 650 (Act 4 Wolf position), 335 (Act 2 notebook close palette), 420
@@ -190,8 +196,8 @@ clean; base archive MD5s unchanged; headless DOSBox-X smoke tests passed (`EXIT=
 430 (wired east door re-entry and double doors), 350 (repeated locked-doors message and water glass `handsOff`),
 `sOHMeeting` (Wolf opening closed `rm440Door`), Dr. Tut Smith's Magnifier line in `1883.MSG`, 600 (lantern Magnifier
 approach), 250 (invalid destination retry and ride-skip fix), 550 (cutter board Look/Magnifier and unlit bulb-removed
-lamp), `safePicture` (3-fail door caller), `triggerAndClock` (clock chime icon-bar lock), and windowed DOSBox-X close
-behavior.
+lamp), `safePicture` (3-fail door caller), `triggerAndClock` (clock chime icon-bar lock), 460 (Hand cable fallback
+without cutters or dagger), and windowed DOSBox-X close behavior.
 
 **Next session should start with:** Remaining video-audit continuity, bug, and QoL batches (asking before `.MSG` wording
 edits or heap/method-table changes).
