@@ -489,8 +489,18 @@
 			(1
 				(gCurRoom newRoom: 435)
 			)
+			(4
+				(gCurRoom newRoom: 435)
+			)
 			(8
 				(gCurRoom newRoom: 435)
+			)
+			(21
+				(if (IsFlag 44)
+					(super doVerb: param1 &rest)
+				else
+					(gCurRoom setScript: sGetThatWire)
+				)
 			)
 			(else
 				(super doVerb: param1 &rest)

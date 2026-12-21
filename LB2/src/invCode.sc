@@ -600,7 +600,7 @@
 				(gMessager say: 25 39 0 0 0 15)
 			)
 			(4
-				(gMessager say: 25 4 0 0 0 15)
+				(gMessager say: (if (IsFlag 35) 46 else 25) 4 0 0 0 15)
 			)
 			(else
 				(super doVerb: param1)

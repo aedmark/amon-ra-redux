@@ -29,6 +29,7 @@
 	local1
 	local2
 	local3
+	local4
 )
 
 (instance rm600 of LBRoom
@@ -134,6 +135,18 @@
 			(script 0)
 			((StepOn gEgo 2)
 				(self setScript: sExitToStairs)
+			)
+			(
+				(and
+					(not local4)
+					(!= gAct 5)
+					(not (IsFlag 84))
+					(!= gPrevRoomNum (gCurRoom north:))
+					(not local3)
+					(< (gEgo distanceTo: northDoor) 65)
+				)
+				(= local4 1)
+				(gMessager say: 14 0 0)
 			)
 		)
 	)

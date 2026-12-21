@@ -186,6 +186,13 @@ retire the non-diegetic Act 5 supply audit (D-055), and implement the approved A
   `fireplaceIn::doVerb` when Laura lacks/hasn't used the charcoal; `rm250.sc` (`250.SCR`) shortened floppy taxi rides in
   `sDoTakeOffFlight` (`seconds 4` when `register` is 16/17, `seconds 2` in state `9`, `gGameMusic1 fade:` in state `10`)
   and `sMoveBuildings` (`seconds 5` in state `5`, `cycles 1` in state `6`) instead of waiting ~45s for `SOUND 250`.
+- Applied Bucket 3 QoL fixes (commit 13): `invCode.sc` (`15.SCR`) and `LB2/15.MSG` added `(46, 4, 0, 1, 99)` on Hand
+  (`4`) against the already-rubbed `Pippin_s_Notepad` (`IsFlag 35`); `rm430.sc` (`430.SCR`) made Hand (`4`) on `skewer`
+  zoom to `rm435` and `Wire_Cutters` (`21`) jump straight to `sGetThatWire` when `(not (IsFlag 44))`; `rm600.sc`
+  (`600.SCR`, `600.HEP`) and `LB2/600.MSG` added a one-shot proximity eavesdrop cue `(14, 0, 0, 1, 99)` in `rm600::doit`
+  when Laura approaches `northDoor` (`< 65`, `local4`) before Act 5 while listening is still active; and
+  `addCluesCode.sc` (`21.SCR`) kept non-hieroglyph `Misc` clues (`<= 1088`) ordered ahead of hieroglyph clues (`> 1088`)
+  and returned early on duplicate entries.
 - Moved session 58 to `docs/archive/SESSION_LOG_2026_10.md`.
 
 **Decisions:** D-055, D-056.
@@ -239,16 +246,24 @@ Eleventh batch (`.MSG` only): `420.MSG` extracted and round-tripped (9,584 to 9,
 Twelfth batch (Bucket 3 QoL): compiled `rm560` and `rm250` one at a time via `tools/compile.py`; `560.HEP` (3,516 bytes)
 and `250.HEP` (2,490 bytes) are byte-identical to `HEAD`; `check_layout.py` 0 mismatches; `uppercase_names.py --check`
 clean; base archive MD5s unchanged; headless DOSBox-X smoke passed (`EXIT=124`).
+Thirteenth batch (Bucket 3 QoL): compiled `invCode`, `rm430`, `rm600`, and `addCluesCode` (`21`) one at a time via
+`tools/compile.py`; `15.HEP` (3,966 bytes), `430.HEP` (2,106 bytes), and `21.HEP` (82 bytes) are byte-identical to `HEAD`;
+`600.HEP` grew from 2,446 to 2,448 bytes (+2 bytes for `local4`); `15.SCR` 2,158 to 2,172, `430.SCR` 2,656 to 2,718,
+`600.SCR` 5,874 to 5,952, and `21.SCR` 414 to 558 bytes; `15.MSG` round-tripped (10,458 to 10,537 bytes, 129 to 130
+records) and `600.MSG` round-tripped (3,288 to 3,364 bytes, 42 to 43 records); `check_layout.py` 0 mismatches (221
+scripts, 2,367 objects, 114 classes); `uppercase_names.py --check` clean; base archive MD5s unchanged; headless
+DOSBox-X smoke passed (`EXIT=124`).
 
 **Not verified:** Live DOSBox-X playtests of Rooms 520/525 (including Barney cage guard), 454, 720 (boot/slap
 coordinates, palette, sound), 740, 775, 230 (reporters, Egyptology line, and Crodfoller notebook prompt), 650 (Act 4
 Wolf position), 335 (Act 2 notebook close palette and banner tense), 420 (leaving within 5 seconds in Act 5 and
 `feHead` three-beat mustache gag in `420.MSG`), 560 (Aldebaran click, `560.MSG` trim, and Hand opening `inCharcoal`),
-440 (bolt approach and double door), 430 (wired east door re-entry and double doors), 350 (repeated locked-doors
+440 (bolt approach and double door), 430 (wired east door re-entry, double doors, and `skewer` Hand/`Wire_Cutters` shortcuts), 350 (repeated locked-doors
 message and water glass `handsOff`), `sOHMeeting` (Wolf opening closed `rm440Door`), Dr. Tut Smith's Magnifier line and
-burglary reply in `1883.MSG`, 600 (lantern Magnifier approach), 250 (invalid destination retry, ride-skip fix, and
+burglary reply in `1883.MSG`, 600 (lantern Magnifier approach and `northDoor` proximity eavesdrop cue), 250 (invalid destination retry, ride-skip fix, and
 shortened taxi rides), 550 (cutter board Look/Magnifier and unlit bulb-removed lamp), `safePicture` (3-fail door
-caller), `triggerAndClock` (clock chime icon-bar lock), `invCode` (`blankPadCursor` before and after rubbing), 460
+caller), `triggerAndClock` (clock chime icon-bar lock), `invCode` (`blankPadCursor` before and after rubbing, plus Hand
+on rubbed notepad), `addCluesCode` (Misc clues ordered before hieroglyphs), 460
 (two-sequence Hand cable joke without dropping the crate), `deathRoom` (custom death message 17 and cel 0 icon),
 `1893.MSG` (Ernie Act 3 lines), `490.MSG` (Old Masters paint Magnifier), `1886.MSG` (Watney police-file reaction),
 `455.MSG` (Pippin corpse warmth), `270.MSG` (John Bow and flower shop exchange), `1892.MSG` (Olympia `"Lo Fat's
