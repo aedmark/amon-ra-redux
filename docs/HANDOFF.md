@@ -171,6 +171,11 @@ retire the non-diegetic Act 5 supply audit (D-055), and implement the approved A
   painting Magnifier line (`(5, 8, 0, 1, 99)`) to match the fresh-paint forgery clue; and `LB2/1886.MSG` updated
   Watney Little's reaction to `Watney_s_File` (`(1, 34, 0, 1, 11)`) to an in-character posh deflection keeping his
   Carrington cover.
+- Fixed Bucket 2 continuity and dialogue lines (commit 9, `.MSG` only): `LB2/335.MSG` made the party banner
+  tense-neutral (`(1, 1, 0, 1, 99)`); `LB2/230.MSG` tweaked Crodfoller's notebook prompt (`(12, 6, 32, 1, 2)`);
+  `LB2/455.MSG` (extracted) updated Pippin's freshly murdered corpse touch lines (`(3, 4, 0, 1, 99)` and
+  `(4, 4, 0, 1, 99)`) to faintly warm; and `LB2/270.MSG` updated the John Bow question (`(1, 6, 18, 1, 2)`) and Lo
+  Fat's across-the-street flower shop exchange (`(1, 6, 24, 3..4)`).
 - Moved session 58 to `docs/archive/SESSION_LOG_2026_10.md`.
 
 **Decisions:** D-055, D-056.
@@ -212,17 +217,22 @@ tests passed (`EXIT=124`).
 Eighth batch (Bucket 2, `.MSG` only): `1893.MSG` extracted and round-tripped (10,484 to 10,474 bytes, 111 records),
 `490.MSG` extracted and round-tripped (4,378 to 4,398 bytes, 52 records), and `1886.MSG` round-tripped (8,238 to 8,319
 bytes, 90 records); `uppercase_names.py --check` clean; base archive MD5s unchanged.
+Ninth batch (Bucket 2, `.MSG` only): `335.MSG` round-tripped (1,923 to 1,916 bytes, 24 records), `230.MSG` round-tripped
+(16,399 to 16,420 bytes, 182 records), `455.MSG` extracted and round-tripped (5,880 to 5,914 bytes, 53 records), and
+`270.MSG` round-tripped (17,031 to 17,119 bytes, 203 records); `uppercase_names.py --check` clean; base archive MD5s
+unchanged.
 
 **Not verified:** Live DOSBox-X playtests of Rooms 520/525 (including Barney cage guard), 454, 720 (boot/slap
-coordinates, palette, sound), 740, 775, 230 (reporters and Egyptology line), 650 (Act 4 Wolf position), 335 (Act 2
-notebook close palette), 420 (leaving within 5 seconds in Act 5), 560 (Aldebaran click and `560.MSG` trim), 440 (bolt
-approach and double door), 430 (wired east door re-entry and double doors), 350 (repeated locked-doors message and
-water glass `handsOff`), `sOHMeeting` (Wolf opening closed `rm440Door`), Dr. Tut Smith's Magnifier line in `1883.MSG`,
-600 (lantern Magnifier approach), 250 (invalid destination retry and ride-skip fix), 550 (cutter board Look/Magnifier
-and unlit bulb-removed lamp), `safePicture` (3-fail door caller), `triggerAndClock` (clock chime icon-bar lock),
-`invCode` (`blankPadCursor` before and after rubbing), 460 (two-sequence Hand cable joke without dropping the crate),
-`deathRoom` (custom death message 17 and cel 0 icon), `1893.MSG` (Ernie Act 3 lines), `490.MSG` (Old Masters paint
-Magnifier), `1886.MSG` (Watney police-file reaction), and windowed DOSBox-X close behavior.
+coordinates, palette, sound), 740, 775, 230 (reporters, Egyptology line, and Crodfoller notebook prompt), 650 (Act 4
+Wolf position), 335 (Act 2 notebook close palette and banner tense), 420 (leaving within 5 seconds in Act 5), 560
+(Aldebaran click and `560.MSG` trim), 440 (bolt approach and double door), 430 (wired east door re-entry and double
+doors), 350 (repeated locked-doors message and water glass `handsOff`), `sOHMeeting` (Wolf opening closed `rm440Door`),
+Dr. Tut Smith's Magnifier line in `1883.MSG`, 600 (lantern Magnifier approach), 250 (invalid destination retry and
+ride-skip fix), 550 (cutter board Look/Magnifier and unlit bulb-removed lamp), `safePicture` (3-fail door caller),
+`triggerAndClock` (clock chime icon-bar lock), `invCode` (`blankPadCursor` before and after rubbing), 460
+(two-sequence Hand cable joke without dropping the crate), `deathRoom` (custom death message 17 and cel 0 icon),
+`1893.MSG` (Ernie Act 3 lines), `490.MSG` (Old Masters paint Magnifier), `1886.MSG` (Watney police-file reaction),
+`455.MSG` (Pippin corpse warmth), `270.MSG` (John Bow and flower shop exchange), and windowed DOSBox-X close behavior.
 
 **Next session should start with:** Remaining video-audit continuity, bug, and QoL batches (asking before `.MSG` wording
 edits or heap/method-table changes).
