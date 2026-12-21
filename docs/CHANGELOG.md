@@ -6,6 +6,35 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.11-alpha] - 2026-12-21
+
+### Added
+- Restored Rameses Najeer's unused ceremonial-room Dagger reaction (`rm715`): a short interactive window after the cult bows lets Laura show him the Dagger of Amon Ra, triggering his restored non-lisp confrontation and alternate death.
+- Added diegetic Act 5 fallbacks in the coal chute (`rm720`, D-056): Steve's Work Boot can be picked up beside the coal bin if Laura does not already have one, and a two-step Hand interaction on Steve's uncovered face (shake first, then a comic `"SLAP!"` starburst) wakes him without smelling salts, with a bonus callback line from Steve in the ending (`rm775`).
+- Added a one-shot proximity eavesdrop cue outside Wolf Heimlich's basement office (`rm600`) before Act 5 while listening is still available.
+- Added a custom cursor for the unrubbed notepad (`invCode`), distinct Hand text after rubbing it, and a two-step joke plus custom death hint (`rm460`, `deathRoom`) if Laura reaches the crane without wire cutters or the Dagger.
+- Added a three-beat missing-mustache gag when inspecting Ernie's head with the Magnifying Glass (`420.MSG`).
+
+### Changed
+- **Quality of life:**
+  - Shortened floppy taxi rides (`rm250`) and added a clearer message when clicking the immovable corner trash during the dirty-cab seat puzzle (`250.MSG`).
+  - Auto-collected Watney's police file when closing the open-book inset in Carrington's office (`rm560`) so Laura cannot walk away without it while still viewing the inset.
+  - Opened the fireplace charcoal close-up directly on Hand (`rm560`), opened the `rm435` wire zoom on Hand and snipped the wire directly with Wire Cutters (`rm430`), and forwarded Magnifier on Laura's newsroom desk, blotter, and chair to the desk close-up (`rm230`).
+  - Kept non-hieroglyph Misc clues ordered ahead of hieroglyphs in the notebook (`addCluesCode`).
+  - Allowed Look, Chat, or Ask on the sleeping man outside the police station (`rm280`) to clear him before the next visit so the newspaper is easier to find, and updated Sergeant O'Flaherty's pre-sandwich Ask reply (`290.MSG`) to mention his hunger.
+  - Prevented accidental Cheese waste on Steve (`rm720`, `rm740`) and added a one-time warning from Steve before tossing Cheese to the rats (`rm740`, D-056).
+- **Dialogue and historical continuity:**
+  - Removed 1926 anachronisms and fixed continuity slips across `230.MSG`, `260.MSG`, `270.MSG`, `290.MSG`, `335.MSG`, `448.MSG`, `455.MSG`, `490.MSG`, `520.MSG`, `560.MSG`, `1883.MSG`, `1886.MSG`, `1892.MSG`, and `1893.MSG` (general Prohibition notice, Olympia in white and her Lo Fat's Laundry reply, canonical Dr. Moribund snake oil, Biff `vice versa`, tense-neutral party banner, Crodfoller's copy-protection reference and notebook prompt, Pippin's warm corpse, Ernie's Act 3 lines, Old Masters fresh-paint Magnifier, Watney's police-file reaction, Dr. Smith's burglary reply and Magnifier line, and Lo Fat's flower-shop/John Bow exchange).
+  - Updated empty dinosaur-bone (`rm480`) and fallen crane-crate (`rm460`) descriptions.
+- Saves from earlier builds may not restore cleanly in rooms whose heap layout changed (`invCode`, `rm550`, `rm600`, `rm715`, `rm720`).
+
+### Fixed
+- Fixed Act 4 and Act 5 softlocks (D-056): taking the Countess's grapes before smelling salts no longer ends Act 4 prematurely (`rm520`), and opening the mummy coffin in Act 2 no longer locks input in Act 5 (`rm454`).
+- Fixed mechanical script bugs across Acts 1 through 5 (D-054 and video audit): Tribune reporter Ask line (`rm230`), deterministic Act 4 Wolf placement (`rm650`), Act 2 nighttime palette intensity after closing the notebook (`rm335`), Act 5 chase timer disposal when leaving `rm420` within 5 seconds, Aldebaran click priority over Carrington's desk (`rm560`), Armor Room bolt approach (`rm440`), wired `rm430` east door staying closed on re-entry, repeated locked museum-door message and water-glass `handsOff` (`rm350`), Wolf opening closed `rm440` doors (`sOHMeeting`), `rm430`/`rm440` double-door initialization, lantern Magnifier approach (`rm600`), dirty-cab invalid destination retry and ride-skip (`rm250`), paper-cutter board Look/Magnifier and bulb-removed lamp state (`rm550`), safe-picture door caller (`safePicture`), clock-chime icon-bar lock (`triggerAndClock`), and Barney's cage speedrun skip (`rm520`).
+
+### Removed
+- Retired the non-diegetic Act 5 supply audit in `Main.sc` (D-055, superseding D-005; P3-01 dropped) in favor of the diegetic Act 5 fallbacks above.
+
 ## [0.10-alpha] - 2026-10-17
 
 ### Fixed
