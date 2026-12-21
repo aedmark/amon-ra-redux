@@ -561,7 +561,7 @@
 				(if (or (gEgo has: 33) (IsFlag 35))
 					(gMessager say: 15 4 10)
 				else
-					(gMessager say: 15 4 11)
+					(gCurRoom setInset: inCharcoal)
 				)
 			)
 			(else

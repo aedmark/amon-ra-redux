@@ -182,6 +182,10 @@ retire the non-diegetic Act 5 supply audit (D-055), and implement the approved A
 - Added a three-beat missing-mustache gag to `LB2/420.MSG` (commit 11, `.MSG` only, extracted): Magnifier on Ernie's
   head (`feHead`, `(24, 8, 0, 1..3, talker=99)`) leans into his death portrait quirk without modifying Sierra art
   (`D-047`).
+- Applied Bucket 3 QoL fixes (commit 12): `rm560.sc` (`560.SCR`) opened `inCharcoal` directly on Hand (`4`) in
+  `fireplaceIn::doVerb` when Laura lacks/hasn't used the charcoal; `rm250.sc` (`250.SCR`) shortened floppy taxi rides in
+  `sDoTakeOffFlight` (`seconds 4` when `register` is 16/17, `seconds 2` in state `9`, `gGameMusic1 fade:` in state `10`)
+  and `sMoveBuildings` (`seconds 5` in state `5`, `cycles 1` in state `6`) instead of waiting ~45s for `SOUND 250`.
 - Moved session 58 to `docs/archive/SESSION_LOG_2026_10.md`.
 
 **Decisions:** D-055, D-056.
@@ -232,20 +236,23 @@ Tenth batch (Bucket 2, `.MSG` only): `1892.MSG` round-tripped (17,243 to 17,394 
 unchanged.
 Eleventh batch (`.MSG` only): `420.MSG` extracted and round-tripped (9,584 to 9,651 bytes, 93 to 95 records);
 `uppercase_names.py --check` clean; base archive MD5s unchanged.
+Twelfth batch (Bucket 3 QoL): compiled `rm560` and `rm250` one at a time via `tools/compile.py`; `560.HEP` (3,516 bytes)
+and `250.HEP` (2,490 bytes) are byte-identical to `HEAD`; `check_layout.py` 0 mismatches; `uppercase_names.py --check`
+clean; base archive MD5s unchanged; headless DOSBox-X smoke passed (`EXIT=124`).
 
 **Not verified:** Live DOSBox-X playtests of Rooms 520/525 (including Barney cage guard), 454, 720 (boot/slap
 coordinates, palette, sound), 740, 775, 230 (reporters, Egyptology line, and Crodfoller notebook prompt), 650 (Act 4
 Wolf position), 335 (Act 2 notebook close palette and banner tense), 420 (leaving within 5 seconds in Act 5 and
-`feHead` three-beat mustache gag in `420.MSG`), 560 (Aldebaran click and `560.MSG` trim), 440 (bolt approach and
-double door), 430 (wired east door re-entry and double doors), 350 (repeated locked-doors message and water glass
-`handsOff`), `sOHMeeting` (Wolf opening closed `rm440Door`), Dr. Tut Smith's Magnifier line and burglary reply in
-`1883.MSG`, 600 (lantern Magnifier approach), 250 (invalid destination retry and ride-skip fix), 550 (cutter board
-Look/Magnifier and unlit bulb-removed lamp), `safePicture` (3-fail door caller), `triggerAndClock` (clock chime
-icon-bar lock), `invCode` (`blankPadCursor` before and after rubbing), 460 (two-sequence Hand cable joke without
-dropping the crate), `deathRoom` (custom death message 17 and cel 0 icon), `1893.MSG` (Ernie Act 3 lines), `490.MSG`
-(Old Masters paint Magnifier), `1886.MSG` (Watney police-file reaction), `455.MSG` (Pippin corpse warmth), `270.MSG`
-(John Bow and flower shop exchange), `1892.MSG` (Olympia `"Lo Fat's Laundry"` reply), and windowed DOSBox-X close
-behavior.
+`feHead` three-beat mustache gag in `420.MSG`), 560 (Aldebaran click, `560.MSG` trim, and Hand opening `inCharcoal`),
+440 (bolt approach and double door), 430 (wired east door re-entry and double doors), 350 (repeated locked-doors
+message and water glass `handsOff`), `sOHMeeting` (Wolf opening closed `rm440Door`), Dr. Tut Smith's Magnifier line and
+burglary reply in `1883.MSG`, 600 (lantern Magnifier approach), 250 (invalid destination retry, ride-skip fix, and
+shortened taxi rides), 550 (cutter board Look/Magnifier and unlit bulb-removed lamp), `safePicture` (3-fail door
+caller), `triggerAndClock` (clock chime icon-bar lock), `invCode` (`blankPadCursor` before and after rubbing), 460
+(two-sequence Hand cable joke without dropping the crate), `deathRoom` (custom death message 17 and cel 0 icon),
+`1893.MSG` (Ernie Act 3 lines), `490.MSG` (Old Masters paint Magnifier), `1886.MSG` (Watney police-file reaction),
+`455.MSG` (Pippin corpse warmth), `270.MSG` (John Bow and flower shop exchange), `1892.MSG` (Olympia `"Lo Fat's
+Laundry"` reply), and windowed DOSBox-X close behavior.
 
 **Next session should start with:** Remaining video-audit continuity, bug, and QoL batches (asking before `.MSG` wording
 edits or heap/method-table changes).

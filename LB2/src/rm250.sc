@@ -499,10 +499,10 @@
 				(= register (Random 11 17))
 				(cond
 					((== register 17)
-						(= seconds 8)
+						(= seconds 4)
 					)
 					((== register 16)
-						(= seconds 8)
+						(= seconds 4)
 					)
 					(else
 						(gMessager say: 10 0 register 0 self)
@@ -517,13 +517,16 @@
 				(gGameMusic2 send: 2 224 2000)
 				(= cycles 1)
 			)
-			(9 0)
+			(9
+				(= seconds 2)
+			)
 			(10
 				(win1 setCycle: 0)
 				(win2 setCycle: 0)
 				(win3 setCycle: 0)
 				(win4 setCycle: 0)
 				(win5 setCycle: 0)
+				(gGameMusic1 fade:)
 				(gGameMusic2 send: 2 224 1000)
 				(if (== register 16)
 					(gMessager say: 10 0 16 0 self)
@@ -592,9 +595,11 @@
 			)
 			(5
 				(gGameMusic2 send: 2 224 4000)
-				(= seconds (Random 6 10))
+				(= seconds 5)
 			)
-			(6 0)
+			(6
+				(= cycles 1)
+			)
 			(7
 				(self dispose:)
 				(gGameMusic1 fade:)
