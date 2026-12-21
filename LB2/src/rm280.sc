@@ -419,6 +419,14 @@
 
 	(method (doVerb param1)
 		(switch param1
+			(1
+				(SetFlag 8)
+				(super doVerb: param1)
+			)
+			(2
+				(SetFlag 8)
+				(super doVerb: param1)
+			)
 			(4
 				(if (not (IsFlag 8))
 					(gCurRoom setScript: sDrunkWakes)
@@ -427,6 +435,7 @@
 				)
 			)
 			(6
+				(SetFlag 8)
 				(gMessager say: 2 6 4)
 			)
 			(else

@@ -1008,6 +1008,9 @@
 			(1
 				(gCurRoom setScript: sLookInset)
 			)
+			(8
+				(gCurRoom setScript: sLookInset)
+			)
 			(else
 				(super doVerb: param1 &rest)
 			)
@@ -1166,6 +1169,9 @@
 				(gCurRoom setScript: sLookInset)
 			)
 			(1
+				(gCurRoom setScript: sLookInset)
+			)
+			(8
 				(gCurRoom setScript: sLookInset)
 			)
 			(else

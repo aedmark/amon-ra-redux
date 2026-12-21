@@ -193,6 +193,13 @@ retire the non-diegetic Act 5 supply audit (D-055), and implement the approved A
   when Laura approaches `northDoor` (`< 65`, `local4`) before Act 5 while listening is still active; and
   `addCluesCode.sc` (`21.SCR`) kept non-hieroglyph `Misc` clues (`<= 1088`) ordered ahead of hieroglyph clues (`> 1088`)
   and returned early on duplicate entries.
+- Finished Bucket 3 QoL fixes (commit 14): `LB2/290.MSG` updated O'Flaherty's pre-sandwich Ask (`(2, 6, 70, 1, 5)`) to
+  state he is too hungry to answer questions; `rm280.sc` (`280.SCR`) set flag `8` on Look (`1`), Chat (`2`), and Ask
+  (`6`) against `drunk` so any interaction clears him by the next visit; `rm560.sc` (`560.SCR`) auto-collected
+  `Watney_s_File` (`24`), points `183`/`172`, and clues `793`/`272` in `inBookOpen::dispose` when absent while keeping
+  the inset visible; `rm230.sc` (`230.SCR`) forwarded Magnifier (`8`) on `blotter` and `herDesk` (and `chair`) to
+  `sLookInset`; `LB2/250.MSG` updated `cornerTrash`'s Hand line `(2, 4, 2, 1, 99)` during the seat puzzle to explain
+  that the corner trash is stuck; and committed the regenerated `LB2/src/rm600.sco`.
 - Moved session 58 to `docs/archive/SESSION_LOG_2026_10.md`.
 
 **Decisions:** D-055, D-056.
@@ -253,15 +260,22 @@ Thirteenth batch (Bucket 3 QoL): compiled `invCode`, `rm430`, `rm600`, and `addC
 records) and `600.MSG` round-tripped (3,288 to 3,364 bytes, 42 to 43 records); `check_layout.py` 0 mismatches (221
 scripts, 2,367 objects, 114 classes); `uppercase_names.py --check` clean; base archive MD5s unchanged; headless
 DOSBox-X smoke passed (`EXIT=124`).
+Fourteenth batch (Bucket 3 QoL): compiled `rm280`, `rm560`, and `rm230` one at a time via `tools/compile.py`;
+`280.HEP` (2,066 bytes), `560.HEP` (3,516 bytes), and `230.HEP` (3,632 bytes) are byte-identical to `HEAD`; `280.SCR`
+2,706 to 2,758, `560.SCR` 4,310 to 4,386, and `230.SCR` 5,660 to 5,702 bytes; `290.MSG` round-tripped (10,586 to
+10,592 bytes, 140 records) and `250.MSG` round-tripped (5,732 to 5,716 bytes, 56 records); `check_layout.py` 0
+mismatches (221 scripts, 2,367 objects, 114 classes); `uppercase_names.py --check` clean; base archive MD5s unchanged;
+headless DOSBox-X smoke passed (`EXIT=124`).
 
 **Not verified:** Live DOSBox-X playtests of Rooms 520/525 (including Barney cage guard), 454, 720 (boot/slap
-coordinates, palette, sound), 740, 775, 230 (reporters, Egyptology line, and Crodfoller notebook prompt), 650 (Act 4
+coordinates, palette, sound), 740, 775, 230 (reporters, Egyptology line, Crodfoller notebook prompt, and Magnifier on `blotter`/`herDesk`/`chair`), 650 (Act 4
 Wolf position), 335 (Act 2 notebook close palette and banner tense), 420 (leaving within 5 seconds in Act 5 and
-`feHead` three-beat mustache gag in `420.MSG`), 560 (Aldebaran click, `560.MSG` trim, and Hand opening `inCharcoal`),
+`feHead` three-beat mustache gag in `420.MSG`), 560 (Aldebaran click, `560.MSG` trim, Hand opening `inCharcoal`, and
+auto-collecting `Watney_s_File` on `inBookOpen` close), 280 (`drunk` Look/Chat/Ask setting flag `8`), 290 (O'Flaherty
+hunger hint on Ask),
 440 (bolt approach and double door), 430 (wired east door re-entry, double doors, and `skewer` Hand/`Wire_Cutters` shortcuts), 350 (repeated locked-doors
 message and water glass `handsOff`), `sOHMeeting` (Wolf opening closed `rm440Door`), Dr. Tut Smith's Magnifier line and
-burglary reply in `1883.MSG`, 600 (lantern Magnifier approach and `northDoor` proximity eavesdrop cue), 250 (invalid destination retry, ride-skip fix, and
-shortened taxi rides), 550 (cutter board Look/Magnifier and unlit bulb-removed lamp), `safePicture` (3-fail door
+burglary reply in `1883.MSG`, 600 (lantern Magnifier approach and `northDoor` proximity eavesdrop cue), 250 (invalid destination retry, ride-skip fix, shortened taxi rides, and `cornerTrash` sticky Hand line), 550 (cutter board Look/Magnifier and unlit bulb-removed lamp), `safePicture` (3-fail door
 caller), `triggerAndClock` (clock chime icon-bar lock), `invCode` (`blankPadCursor` before and after rubbing, plus Hand
 on rubbed notepad), `addCluesCode` (Misc clues ordered before hieroglyphs), 460
 (two-sequence Hand cable joke without dropping the crate), `deathRoom` (custom death message 17 and cel 0 icon),

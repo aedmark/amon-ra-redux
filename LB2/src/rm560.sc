@@ -850,6 +850,13 @@
 	)
 
 	(method (dispose)
+		(if (not (gEgo has: 24))
+			(gEgo get: 24)
+			(gGame points: 0 183)
+			((ScriptID 21 0) doit: 793) ; addCluesCode
+			((ScriptID 21 0) doit: 272) ; addCluesCode
+			(gGame points: 1 172)
+		)
 		(if (IsObject file)
 			(file dispose: delete:)
 		)
