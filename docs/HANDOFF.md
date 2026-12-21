@@ -165,6 +165,12 @@ retire the non-diegetic Act 5 supply audit (D-055), and implement the approved A
   (`(18, 4, 1, 1..2, talker=99)`) without dropping the crate; and `deathRoom.sc` / `LB2/99.MSG` added custom death
   message `(1, 45, 17, 1, talker=99)` (`global145 = 16`, reusing `VIEW 99 cel 0` icon) when O'Riley kills Laura in
   `rm460` lacking both `Wire_Cutters` (`10`) and `Dagger_of_Ra` (`11`).
+- Fixed Bucket 2 continuity and dialogue lines (commit 8, `.MSG` only): `LB2/1893.MSG` (extracted) updated Ernie
+  Leach's Act 3 Carter references to past tense (`(1, 6, 62, 1, 23)` and `(1, 6, 16, 1, 23)`) and updated his Water
+  Glass line (`(1, 6, 55, 1, 23)`) to reflect that the party is over; `LB2/490.MSG` (extracted) updated the Old Masters
+  painting Magnifier line (`(5, 8, 0, 1, 99)`) to match the fresh-paint forgery clue; and `LB2/1886.MSG` updated
+  Watney Little's reaction to `Watney_s_File` (`(1, 34, 0, 1, 11)`) to an in-character posh deflection keeping his
+  Carrington cover.
 - Moved session 58 to `docs/archive/SESSION_LOG_2026_10.md`.
 
 **Decisions:** D-055, D-056.
@@ -203,6 +209,9 @@ Seventh batch: compiled `invCode`, `rm520`, `rm460`, and `deathRoom` (`99`) one 
 records) and `99.MSG` extracted and round-tripped (1,251 to 1,348 bytes, 16 to 17 records); `check_layout.py` 0
 mismatches (2,367 objects); `uppercase_names.py --check` clean; base archive MD5s unchanged; headless DOSBox-X smoke
 tests passed (`EXIT=124`).
+Eighth batch (Bucket 2, `.MSG` only): `1893.MSG` extracted and round-tripped (10,484 to 10,474 bytes, 111 records),
+`490.MSG` extracted and round-tripped (4,378 to 4,398 bytes, 52 records), and `1886.MSG` round-tripped (8,238 to 8,319
+bytes, 90 records); `uppercase_names.py --check` clean; base archive MD5s unchanged.
 
 **Not verified:** Live DOSBox-X playtests of Rooms 520/525 (including Barney cage guard), 454, 720 (boot/slap
 coordinates, palette, sound), 740, 775, 230 (reporters and Egyptology line), 650 (Act 4 Wolf position), 335 (Act 2
@@ -212,7 +221,8 @@ water glass `handsOff`), `sOHMeeting` (Wolf opening closed `rm440Door`), Dr. Tut
 600 (lantern Magnifier approach), 250 (invalid destination retry and ride-skip fix), 550 (cutter board Look/Magnifier
 and unlit bulb-removed lamp), `safePicture` (3-fail door caller), `triggerAndClock` (clock chime icon-bar lock),
 `invCode` (`blankPadCursor` before and after rubbing), 460 (two-sequence Hand cable joke without dropping the crate),
-`deathRoom` (custom death message 17 and cel 0 icon), and windowed DOSBox-X close behavior.
+`deathRoom` (custom death message 17 and cel 0 icon), `1893.MSG` (Ernie Act 3 lines), `490.MSG` (Old Masters paint
+Magnifier), `1886.MSG` (Watney police-file reaction), and windowed DOSBox-X close behavior.
 
 **Next session should start with:** Remaining video-audit continuity, bug, and QoL batches (asking before `.MSG` wording
 edits or heap/method-table changes).
