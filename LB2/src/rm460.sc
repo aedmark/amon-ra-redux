@@ -192,7 +192,13 @@
 				(gEgo view: 858 setCycle: End self)
 			)
 			(8
-				(= global145 0) ; "You came in thinking like a journalist, and you left with a skull full of mush."
+				(= global145
+					(if (and (not (gEgo has: 10)) (not (gEgo has: 11)))
+						16
+					else
+						0
+					)
+				) ; custom cut-above-the-rest hint if lacking Wire Cutters and Dagger
 				(gCurRoom newRoom: 99)
 				(self dispose:)
 			)
@@ -275,13 +281,6 @@
 			(0
 				(gGame handsOff:)
 				(PursuitRgn increaseTime:)
-				(if register
-					(gMessager say: 18 4 1 0 self)
-				else
-					(= cycles 1)
-				)
-			)
-			(1
 				(gEgo
 					view: 461
 					loop: 1
@@ -290,7 +289,7 @@
 					setCycle: End self
 				)
 			)
-			(2
+			(1
 				(gGameMusic2 number: 460 flags: 1 play:)
 				(moverCrate
 					setLoop: 3
@@ -300,10 +299,10 @@
 				)
 				(cable setCycle: End self)
 			)
-			(3
+			(2
 				(gGameMusic2 number: 462 flags: 1 play:)
 			)
-			(4
+			(3
 				(moverCrate
 					view: 462
 					setLoop: 2
@@ -314,7 +313,7 @@
 				(gEgo normalize: 426)
 				(gEgo setMotion: MoveTo 177 149 self)
 			)
-			(5
+			(4
 				(gGame handsOn:)
 				(moverCrate stopUpd:)
 				(SetFlag 103)
@@ -425,7 +424,7 @@
 						(not (gEgo has: 10)) ; Wire_Cutters
 						(not (gEgo has: 11)) ; Dagger_of_Ra
 					)
-					(gCurRoom setScript: sCutRope 0 1)
+					(gMessager say: 18 4 1)
 				else
 					(super doVerb: param1 &rest)
 				)

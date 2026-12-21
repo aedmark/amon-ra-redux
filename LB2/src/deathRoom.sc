@@ -32,7 +32,7 @@
 			(switch
 				(Print
 					addText: 1 45 temp0 0 100 0
-					addIcon: 99 0 global145 0 0
+					addIcon: 99 0 (if (== global145 16) 0 else global145) 0 0
 					addButton: 1 {Restore} 0 temp1
 					addButton: 2 {Restart} 70 temp1
 					addButton: 3 {____Quit____} 140 temp1

@@ -802,7 +802,7 @@
 	(method (doVerb param1)
 		(switch param1
 			(4
-				(if local4
+				(if (and local4 (OneOf (gEgo view:) 522 528 529))
 					(cobraDoor setScript: sPutCobraBack)
 				else
 					(super doVerb: param1 &rest)

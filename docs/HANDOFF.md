@@ -157,6 +157,14 @@ retire the non-diegetic Act 5 supply audit (D-055), and implement the approved A
 - Added a non-point-giving crane-cable fallback in `rm460.sc` / `LB2/460.MSG` (commit 6): Hand (`4`) on `cable` plays
   `(18, 4, 1, 1, talker=99)` and runs `sCutRope` only when the crane is swung (`IsFlag 102`), the crate is not yet
   dropped (`not (IsFlag 103)`), and Laura lacks both `Wire_Cutters` (`10`) and `Dagger_of_Ra` (`11`).
+- Added blank notepad cursor, closed Barney cage skip, and converted `rm460` cable fallback into a joke with a custom
+  death hint (commit 7): `invCode.sc` (`15.SCR`, `15.HEP`) added `blankPadCursor` (`view 79`, `loop 0`, `cel 1`),
+  assigned it to `Pippin_s_Notepad` in `invCode::init`, and restored `cursor: 79` on charcoal rubbing (`SetFlag 35`);
+  `rm520.sc` guarded `cobraCage::doVerb` case `4` with `(and local4 (OneOf (gEgo view:) 522 528 529))`; `rm460.sc` /
+  `LB2/460.MSG` reverted `sCutRope` and turned Hand on `cable` into a two-sequence false-hope joke
+  (`(18, 4, 1, 1..2, talker=99)`) without dropping the crate; and `deathRoom.sc` / `LB2/99.MSG` added custom death
+  message `(1, 45, 17, 1, talker=99)` (`global145 = 16`, reusing `VIEW 99 cel 0` icon) when O'Riley kills Laura in
+  `rm460` lacking both `Wire_Cutters` (`10`) and `Dagger_of_Ra` (`11`).
 - Moved session 58 to `docs/archive/SESSION_LOG_2026_10.md`.
 
 **Decisions:** D-055, D-056.
@@ -189,15 +197,22 @@ clean; base archive MD5s unchanged; headless DOSBox-X smoke tests passed (`EXIT=
 Sixth batch: compiled `rm460` via `tools/compile.py`; `460.HEP` byte-identical to `HEAD` (2,470 bytes), `460.SCR`
 2,804 to 2,918 bytes; `460.MSG` round-tripped (2,990 to 3,160 bytes, 37 to 38 records); `check_layout.py` 0 mismatches;
 `uppercase_names.py --check` clean; base archive MD5s unchanged; headless DOSBox-X smoke passed (`EXIT=124`).
+Seventh batch: compiled `invCode`, `rm520`, `rm460`, and `deathRoom` (`99`) one at a time via `tools/compile.py`;
+`520.HEP` (4,270 bytes), `460.HEP` (2,470 bytes), and `99.HEP` (112 bytes) are byte-identical to `HEAD`; `15.HEP` grew
+3,916 to 3,966 bytes (+50 bytes for `blankPadCursor`, maintainer-approved); `460.MSG` round-tripped (3,160 bytes, 39
+records) and `99.MSG` extracted and round-tripped (1,251 to 1,348 bytes, 16 to 17 records); `check_layout.py` 0
+mismatches (2,367 objects); `uppercase_names.py --check` clean; base archive MD5s unchanged; headless DOSBox-X smoke
+tests passed (`EXIT=124`).
 
-**Not verified:** Live DOSBox-X playtests of Rooms 520/525, 454, 720 (boot/slap coordinates, palette, sound), 740,
-775, 230 (reporters and Egyptology line), 650 (Act 4 Wolf position), 335 (Act 2 notebook close palette), 420
-(leaving within 5 seconds in Act 5), 560 (Aldebaran click and `560.MSG` trim), 440 (bolt approach and double door),
-430 (wired east door re-entry and double doors), 350 (repeated locked-doors message and water glass `handsOff`),
-`sOHMeeting` (Wolf opening closed `rm440Door`), Dr. Tut Smith's Magnifier line in `1883.MSG`, 600 (lantern Magnifier
-approach), 250 (invalid destination retry and ride-skip fix), 550 (cutter board Look/Magnifier and unlit bulb-removed
-lamp), `safePicture` (3-fail door caller), `triggerAndClock` (clock chime icon-bar lock), 460 (Hand cable fallback
-without cutters or dagger), and windowed DOSBox-X close behavior.
+**Not verified:** Live DOSBox-X playtests of Rooms 520/525 (including Barney cage guard), 454, 720 (boot/slap
+coordinates, palette, sound), 740, 775, 230 (reporters and Egyptology line), 650 (Act 4 Wolf position), 335 (Act 2
+notebook close palette), 420 (leaving within 5 seconds in Act 5), 560 (Aldebaran click and `560.MSG` trim), 440 (bolt
+approach and double door), 430 (wired east door re-entry and double doors), 350 (repeated locked-doors message and
+water glass `handsOff`), `sOHMeeting` (Wolf opening closed `rm440Door`), Dr. Tut Smith's Magnifier line in `1883.MSG`,
+600 (lantern Magnifier approach), 250 (invalid destination retry and ride-skip fix), 550 (cutter board Look/Magnifier
+and unlit bulb-removed lamp), `safePicture` (3-fail door caller), `triggerAndClock` (clock chime icon-bar lock),
+`invCode` (`blankPadCursor` before and after rubbing), 460 (two-sequence Hand cable joke without dropping the crate),
+`deathRoom` (custom death message 17 and cel 0 icon), and windowed DOSBox-X close behavior.
 
 **Next session should start with:** Remaining video-audit continuity, bug, and QoL batches (asking before `.MSG` wording
 edits or heap/method-table changes).

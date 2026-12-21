@@ -117,6 +117,7 @@
 			eachElementDo: 110
 			state: 2048
 		)
+		(Pippin_s_Notepad cursor: blankPadCursor)
 	)
 )
 
@@ -584,7 +585,7 @@
 			(43
 				(gInventory hide:)
 				(SetFlag 35)
-				(self cel: 0 signal: 2)
+				(self cel: 0 cursor: 79 signal: 2)
 				(gGame setScript: sRubPad)
 			)
 			(1
@@ -605,6 +606,15 @@
 				(super doVerb: param1)
 			)
 		)
+	)
+)
+
+(instance blankPadCursor of Cursor
+	(properties
+		name {blankPadCursor}
+		view 79
+		loop 0
+		cel 1
 	)
 )
 
