@@ -1508,13 +1508,17 @@
 			(return)
 		)
 		(if (== param1 22)
-			(super doVerb: param1)
 			(if (gEgo has: 11)
 				(gEgo put: 11)
+				(if (== (gTheIconBar curIcon:) (gTheIconBar at: 5))
+					(gTheIconBar curIcon: (gTheIconBar at: 0))
+					(gGame setCursor: ((gTheIconBar curIcon:) cursor:))
+				)
 				; The dagger is in police custody, so its notebook topic goes too,
 				; as Sierra drops the baseball's when Biff takes it (PLAY-035).
 				((ScriptID 21 1) doit: 780) ; dropCluesCode
 			)
+			(super doVerb: param1)
 			(return)
 		)
 		(if (OneOf param1 6 14)
@@ -1704,13 +1708,14 @@
 	)
 
 	; Act 3 patrol (PLAY-036). Sierra posts O'Riley in room 430 for the act;
-	; he now pauses at a post, then walks to another of 430 (the pterodactyl
-	; room), 450 (the dagger case), and 454 (where Pippin died). He never
-	; leaves the floor. A finished travel script cues with one argument (its
-	; register) and a Timer with none, so arrival starts a pause and the
-	; pause's end picks the next post. Scenes that borrow him call moveTo:,
-	; which clears wandering, so a pending pause is ignored until the room
-	; restarts the patrol with (cue: 0). Outside Act 3 he returns to 430.
+	; he now pauses at a post, then walks between 430 (the pterodactyl room)
+	; and 448 (the hallway outside the Egyptian exhibit), staying out of 450
+	; and 454. He never leaves the floor. A finished travel script cues with
+	; one argument (its register) and a Timer with none, so arrival starts a
+	; pause and the pause's end picks the next post. Scenes that borrow him
+	; call moveTo:, which clears wandering, so a pending pause is ignored
+	; until the room restarts the patrol with (cue: 0). Outside Act 3 he
+	; returns to 430.
 	(method (cue param1)
 		(CancelActorTimers self)
 		(cond
@@ -1738,20 +1743,17 @@
 			(= temp1 room)
 			(while (== temp1 room)
 				(= temp0 (Random 1 100))
-				(cond
-					((<= temp0 50)
-						(= temp1 430)
-					)
-					((<= temp0 75)
-						(= temp1 450)
-					)
-					(else
-						(= temp1 454)
-					)
+				(if (<= temp0 50)
+					(= temp1 430)
+				else
+					(= temp1 448)
 				)
 			)
 			(super wander: temp1 self)
 		else
+			(if (== param1 room)
+				(return)
+			)
 			(super wander: param1 &rest)
 		)
 	)
@@ -2179,7 +2181,15 @@
 		(CancelActorTimers self)
 		(cond
 			((!= room 510) 0)
-			((or (!= gAct 3) (>= global111 10) (TimeCheck $c304)) ; has 12:45 am occurred?
+			(
+				(or
+					(!= gAct 3)
+					(>= global111 10)
+					(TimeCheck $c304) ; has 12:45 am occurred?
+					(not (TimeCheck $b102)) ; has 11:15 pm occurred?
+					(IsFlag 18)
+					(IsFlag 154)
+				)
 				(self moveTo: -2)
 				(if (== gCurRoomNum 510)
 					(self setMotion: 0 view: 828 hide:)

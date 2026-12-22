@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.12-alpha] - 2026-12-21
+
+### Added
+- Added [WALKTHROUGH.md](WALKTHROUGH.md) (also bundled at the root of the release zip as `WALKTHROUGH.md`) covering an optimized perfect-run route, all 13 required inquest items, clock triggers, and the complete Act 6 inquest answers.
+- Added narration when replacing the burned-out stairwell light bulb with the spare bulb (`rm530`, `530.MSG`).
+- Added Lo Fat's Ask reply when questioned about the Evening Gown (`270.MSG`).
+- Added an unlit-lamp hint when trying to read the carbon paper against the dark desk lamp in Yvette's office (`550.MSG`).
+
+### Changed
+- Extended the clean taxi ride slightly (`rm250` state 9: 2 to 4 seconds) and restored the dirty taxi ride to full vanilla length so players have time to find the claim ticket (`rm250`).
+- Started the Countess in the Gallery (`rm500`) instead of the Mammoth Room (`rm420`) at the beginning of Act 3 so she does not overlap Watney's walk path (`rm370`).
+- Restricted O'Riley's Act 3 patrol to `rm430` and `rm448` (staying out of `rm450` and `rm454`) and stopped same-room entries from aborting his walk or resetting his pause timer (`MuseumRgn`).
+- Kept Yvette off the floor before 11:15 pm and permanently off the floor once Laura has established she is in Ernie's office by listening at `rm610` `eastDoor` (`Flag 154`) or entering `rm640` (`Flag 18`) (`MuseumRgn`, `rm510`).
+- Automatically turned on the lantern when entering the secret passage (`rm666`) with it in inventory so the dark-passage death music, bat sound, and scream only play when Laura lacks the lantern (`rm666`).
+
+### Fixed
+- Fixed `rm510` `eastDoor` approach coordinates (`510.HEP`, 2 bytes) so using the glass on Yvette's door does not wedge Laura in the 3px polygon seam.
+- Locked `rm600` `northDoor` (`Flag 123`) during the visit where the muffled-voices proximity cue fires, unlocking it automatically on leaving and returning (`rm600`).
+- Restored `meetingTimer` to 15 minutes when leaving `rm450` before the 2-second countdown fires, preventing the 10:15 pm chime from consuming Tut's meeting in `rm454` or `rm448` while keeping the vanilla 15-minute real-time miss window (`rm450`).
+- Cleared `rm440Door`'s `caller` before disposing Script 441 in `sCountessMeeting`, fixing the `Oops! Error 4` crash when leaving the Armor Room after the Countess leaves (`sCountessMeeting`).
+- Reset `gTheIconBar` `curIcon` and cursor to Walk after giving O'Riley the Dagger, fixing the `Oops! Error 4` crash on subsequent clicks (`MuseumRgn`).
+
 ## [0.11-alpha] - 2026-12-21
 
 ### Added

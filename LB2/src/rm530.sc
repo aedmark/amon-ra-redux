@@ -399,6 +399,9 @@
 				(gEgo put: 23)
 				(gWalkHandler addToFront: wallInside pit rearStairs)
 				(lightBulb stopUpd:)
+				(gMessager say: 14 4 6 0 self)
+			)
+			(7
 				(gGame handsOn:)
 				(self dispose:)
 			)

@@ -38,7 +38,7 @@
 				; Passing Watney as the caller starts Sierra's own Act 3 patrol
 				; (rooms 500 and 530) when he arrives (PLAY-036).
 				((ScriptID 90 5) moveTo: 420 goTo: 500 (ScriptID 90 5)) ; aWatney
-				((ScriptID 90 1) moveTo: 420 goTo: 510) ; aCountess
+				((ScriptID 90 1) moveTo: 500 goTo: 510) ; aCountess
 				((ScriptID 90 7) moveTo: 450 wander:) ; aZiggy
 				((ScriptID 90 4) moveTo: 454 wander:) ; aTut
 				((ScriptID 90 2) moveTo: -2) ; aOlympia

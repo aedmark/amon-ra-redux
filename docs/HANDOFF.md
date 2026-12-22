@@ -12,34 +12,30 @@ Security: [SECURITY.md](SECURITY.md). Changes: [CHANGELOG.md](CHANGELOG.md). Old
 
 ## Current state
 
-_Last updated: 2026-12-20, session 68, on `master`: video audit across seven OneShortEye videos, retired the non-diegetic Act 5 supply audit (D-055, P3-01), and shipped Act 4/5 softlock fixes and diegetic fallbacks (D-056)._
+_Last updated: 2026-12-21, session 69, on `master`: released `v0.11-alpha` and packaged `v0.12-alpha` with live playtest fixes and [WALKTHROUGH.md](WALKTHROUGH.md)._
 
-**Session owner:** none since session 68 (2026-12-20).
+**Session owner:** none since session 69 (2026-12-21).
 
 **In one paragraph:** Phases 1 to 4 are done (except P3-01, retired by D-055); Phase 5's entry gate is the clean
-DOSBox-X playthrough in `PLAYTEST_CHECKLIST.md`. Alpha v0.10 is the last packaged patch-only release (`tools/package_patch.py`).
-Findings PLAY-001 to PLAY-037 are logged; most are fixed and confirmed, PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009,
-and PLAY-012 to PLAY-024 await a retest, and PLAY-006 is open (Phase 5). Session 67 retired 16 legacy Win32 helpers
-(D-053) and shipped 16 save-compatible SCI bug fixes (D-054). Session 68 extracted transcripts from seven OneShortEye
-videos, removed the `Main.sc` silent Act 5 item handout (D-055), fixed `rm520` grapes-before-salts, fixed the `rm454`
-open-coffin Act 5 `handsOff` lockup, added Steve's Boot and a two-step shake-then-`"SLAP!"` wake-up fallback in `rm720`
-with an ending callback in `rm775`, added Cheese waste guards in `rm720`/`rm740` (D-056), and disabled DOSBox-X's quit
-confirmation dialog in `tools/dosbox-x.conf`.
+DOSBox-X playthrough in `PLAYTEST_CHECKLIST.md`. Alpha `v0.11-alpha` shipped the completed OneShortEye video audit
+(Buckets 1 to 4). Alpha `v0.12-alpha` adds live playtest fixes from the maintainer's playthrough (`rm250`, `270.MSG`,
+`rm370`, `rm450`, `rm510`, `rm530`/`530.MSG`, `550.MSG`, `rm600`, `rm666`, `MuseumRgn`, and `sCountessMeeting`) plus
+[WALKTHROUGH.md](WALKTHROUGH.md) bundled in the release zip as `WALKTHROUGH.md`. Findings PLAY-001 to PLAY-037 are
+logged; PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024 await a retest, and PLAY-006 is open
+(Phase 5).
 
-**Verified** (on `master`, session 68; Linux, Wine 11.21, DOSBox-X 2026.10.01, Python 3.14.9)
+**Verified** (on `master`, session 69; Linux, Wine 11.21, DOSBox-X, Python 3)
 
 Rows run this session say so; the rest are carried over with their date.
 
 | Check | Result |
 | --- | --- |
-| `python3 tools/check_docs.py` (2026-12-20, session 68) | **0 errors, 0 warnings**, 19 files |
-| `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-12-20, session 68) | passed, 31 entries |
-| `python3 tools/check_layout.py` (2026-12-20, session 68) | **0 mismatches**: 221 scripts, 2,366 objects, 114 classes |
-| `python3 tools/uppercase_names.py --check` (2026-12-20, session 68) | clean |
-| Compiled `Main`, `rm454`, `rm520`, `rm720`, `rm740`, `rm775` (2026-12-20, session 68) | `0`/`454`/`520`/`740`/`775` `.HEP` byte-identical to `HEAD`; `720.HEP` +4 objects (approved); base archive MD5s unchanged; headless DOSBox-X smoke passed |
-| `tools/dosbox-x.conf` `quit warning=false` (2026-12-20, session 68) | `config -get "dosbox quit warning"` returned `false` |
+| `python3 tools/check_docs.py` (2026-12-21, session 69) | run during v0.12-alpha release |
+| `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-12-21, session 69) | run during v0.12-alpha release |
+| `python3 tools/check_layout.py` (2026-12-21, session 69) | **0 mismatches**: 221 scripts, 2,367 objects, 114 classes |
+| `python3 tools/uppercase_names.py --check` (2026-12-21, session 69) | clean |
+| Compiled `rm250`, `rm370`, `rm450`, `rm510`, `rm530`, `rm600`, `rm666`, `MuseumRgn`, `sCountessMeeting` (2026-12-21, session 69) | all `.HEP` files layout-identical (`510.HEP` 2-byte `eastDoor` approach edit); base archive MD5s unchanged; headless DOSBox-X smoke `SMOKE_EXIT=124` |
 | Maintainer-confirmed in DOSBox-X (carried over, through 2026-10-17) | PLAY-003, PLAY-018, PLAY-025 to PLAY-036, the podium's repeat LOOK and DO |
-| v0.10 package (carried over, 2026-10-17, session 59) | `LB2_vanilla/` plus the zip matches every `LB2/` game file and passes the headless smoke |
 
 **Not verified**
 
@@ -104,6 +100,62 @@ agent) gets a short entry too, written by whoever notices it. Past 10 entries, m
 **Left undone:**
 **Next session should start with:**
 ```
+
+### Session 69: 2026-12-21: Alpha v0.11 Release, Live Playtest Fixes, and Alpha v0.12
+
+**Contributor:** Antigravity and maintainer
+
+**Goal:** Ship `v0.11-alpha`, fix issues found during the maintainer's live DOSBox-X playthrough, document a perfect-run
+walkthrough, and package/publish `v0.12-alpha`.
+
+**Done:**
+- Shipped `v0.11-alpha` (`7d08630`) completing the OneShortEye video audit (Buckets 1 to 4).
+- `rm250.sc` / `250.SCR`: extended clean taxi ride (`state 9: seconds 2 -> 4`) and restored dirty taxi ride to full
+  vanilla length.
+- `270.MSG`: added Lo Fat's Ask reply for the Evening Gown (`(1, 6, 59, 1, 4)`).
+- `rm510.sc` / `510.HEP`: moved `eastDoor` approach (`309,163 -> 305,170`) out of the 3px barred-polygon seam.
+- `rm370.sc` / `370.SCR`: started `aCountess` in `500` instead of `420` at the start of Act 3 so she does not overlap
+  `aWatney`.
+- `550.MSG` (new loose patch): replaced `(45, 39, 6, 1, 99)` with an unlit-lamp hint for the carbon paper.
+- `rm600.sc` / `600.SCR`: locked `northDoor` on the muffled-voices proximity cue using freed `Flag 123`, unlocking on
+  leaving and returning.
+- `rm530.sc` / `530.SCR` / `530.MSG`: added bulb-replacement narration (`(14, 4, 6, 1, 99)`) in `sReplaceLightBulb`.
+- `rm450.sc` / `450.SCR`: restored `meetingTimer` to 900 seconds when leaving `rm450` before the 2-second countdown
+  fires (keeping the vanilla 15-minute real-time miss window).
+- `MuseumRgn.sc` / `90.SCR` and `rm510.sc` / `510.SCR`: restricted O'Riley's Act 3 patrol to `430` and `448`, guarded
+  same-room `aORiley::wander` calls, kept Yvette off-floor before 11:15 pm (`$b102`) and permanently off-floor once
+  found in Ernie's office (`Flag 18` or `Flag 154`), and reset `gTheIconBar` `curIcon` and cursor to Walk when giving
+  O'Riley the Dagger (fixing `Error 4`).
+- `sCountessMeeting.sc` / `441.SCR`: cleared `rm440Door` `caller: 0` before disposing Script 441 (fixing `Error 4`).
+- `rm666.sc` / `666.SCR`: auto-lit the lantern in `rm666::init` when `(gEgo has: 15)` so dark-passage death audio
+  only triggers without the lantern; stopped `sFX`/`sFX2` in `rm666::doit`.
+- Added `docs/WALKTHROUGH.md` (and bundled `WALKTHROUGH.md` in `LB2/LB2-Redux-v0.12.zip`), cut `0.12-alpha` in
+  `docs/CHANGELOG.md`, and published the prerelease.
+
+**Decisions:** none added (uses freed `Flag 123` from D-055).
+
+**Verified:**
+- All compiled `.HEP` files (`90`, `250`, `370`, `441`, `450`, `530`, `600`, `666`) byte-identical; `510.HEP` differs
+  only in the 2-byte `eastDoor` approach edit.
+- `python3 tools/check_layout.py`: `221 scripts, 2367 objects, 114 classes, 0 mismatch(es)`.
+- `python3 tools/uppercase_names.py --check`: clean.
+- `RESOURCE.000` (`2d591d9416607beeac48303c6f4fe212`) and `RESOURCE.MAP` (`330d4a87da2ea2520a316c9f25ab538e`) intact.
+- Headless DOSBox-X throwaway-copy smoke tests exited `124`.
+
+**Not verified:**
+- Visual Act 3 to Act 6 playthrough of the `v0.12-alpha` fixes in DOSBox-X.
+- Intermittent Act 3 `Talker` freezes observed earlier in `rm510` and `rm440` before the maintainer switched to the
+  `tools/dosbox-x.conf` desktop shortcut.
+
+**Problems / surprises:**
+- `rm440Door` and `aORiley` both produced vanilla `Oops! Error 4` crashes (dangling `caller` after `DisposeScript 441`
+  and stale `useIconItem` cursor after `(gEgo put: 11)`).
+
+**Corrections:** none.
+
+**Left undone:** move Session 59 to `docs/archive/` on the next consolidation pass (log now holds 11 entries).
+
+**Next session should start with:** maintainer retest of `v0.12-alpha` fixes and `PLAYTEST_CHECKLIST.md` Phase 5 run.
 
 ### Session 68: 2026-12-20: Video Audit, D-055 Audit Removal, and Act 4/5 Softlock Fixes
 

@@ -50,13 +50,38 @@
 		(LoadMany rsSOUND 531 721)
 		(gEgo init: normalize: 831 setScale: Scaler 120 75 190 120)
 		; Yvette leaves this room before the next scene at her door, even if
-		; her own timer has not caught up yet (PLAY-036).
-		(if
-			(and
-				(== ((ScriptID 90 6) room:) 510) ; aYvette
-				(or (!= gAct 3) (>= global111 10) (TimeCheck $c304)) ; has 12:45 am occurred?
+		; her own timer has not caught up yet (PLAY-036). She also stays off
+		; the floor before 11:15 pm ($b102) and permanently off the floor once
+		; Laura has found her in Ernie's office by listening (Flag 154) or
+		; entering (Flag 18).
+		(cond
+			(
+				(and
+					(== ((ScriptID 90 6) room:) 510) ; aYvette
+					(or
+						(!= gAct 3)
+						(>= global111 10)
+						(TimeCheck $c304) ; has 12:45 am occurred?
+						(not (TimeCheck $b102)) ; has 11:15 pm occurred?
+						(IsFlag 18)
+						(IsFlag 154)
+					)
+				)
+				((ScriptID 90 6) moveTo: -2) ; aYvette
 			)
-			((ScriptID 90 6) moveTo: -2) ; aYvette
+			(
+				(and
+					(== gAct 3)
+					(>= global111 7)
+					(< global111 10)
+					(== ((ScriptID 90 6) room:) -2) ; aYvette
+					(TimeCheck $b102) ; has 11:15 pm occurred?
+					(not (IsFlag 18))
+					(not (IsFlag 154))
+					(not (TimeCheck $c304)) ; has 12:45 am occurred?
+				)
+				((ScriptID 90 6) moveTo: 510 posn: 295 178 cue: 0) ; aYvette
+			)
 		)
 		(self setRegions: 90)
 		(switch gPrevRoomNum
@@ -211,6 +236,9 @@
 			(and
 				(== global111 7)
 				(== ((ScriptID 90 6) room:) -2) ; aYvette
+				(TimeCheck $b102) ; has 11:15 pm occurred?
+				(not (IsFlag 18))
+				(not (IsFlag 154))
 				(not (TimeCheck $c304)) ; has 12:45 am occurred?
 			)
 			; She now stays in this room near her door instead of walking on to
@@ -325,8 +353,8 @@
 		noun 2
 		modNum 1510
 		sightAngle 40
-		approachX 309
-		approachY 163
+		approachX 305
+		approachY 170
 		view 510
 		priority 8
 		signal 16

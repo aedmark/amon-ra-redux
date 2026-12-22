@@ -140,6 +140,16 @@
 	)
 
 	(method (newRoom param1)
+		(if
+			(and
+				(== gAct 3)
+				(IsFlag 35)
+				(not (TimeCheck $a101 0)) ; has 10:15 pm occurred?
+				(gTimers contains: (ScriptID 90 15)) ; meetingTimer
+				(<= ((ScriptID 90 15) seconds:) 2) ; meetingTimer
+			)
+			((ScriptID 90 15) seconds: 900) ; meetingTimer
+		)
 		(cond
 			((and (== param1 south) (== gAct 2))
 				(gGameMusic2 fade: 1)
@@ -193,6 +203,16 @@
 	(method (changeState param1)
 		(switch (= state param1)
 			(0
+				(if
+					(and
+						(== gAct 3)
+						(IsFlag 35)
+						(not (TimeCheck $a101 0)) ; has 10:15 pm occurred?
+						(gTimers contains: (ScriptID 90 15)) ; meetingTimer
+						(<= ((ScriptID 90 15) seconds:) 2) ; meetingTimer
+					)
+					((ScriptID 90 15) seconds: 900) ; meetingTimer
+				)
 				(gGame handsOff:)
 				(gEgo heading: 180)
 				(= cycles 1)

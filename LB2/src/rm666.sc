@@ -35,6 +35,12 @@
 		else
 			(gEgo init: posn: 96 161 normalize: 732)
 		)
+		(if (and (gEgo has: 15) (not ((Inv at: 15) cel:)))
+			((Inv at: 15) cel: 1 cursor: 88)
+			(if (== (gTheIconBar curInvIcon:) (Inv at: 15))
+				((gTheIconBar useIconItem:) cursor: 88)
+			)
+		)
 		(self
 			picture:
 				(if ((Inv at: 15) cel:)
@@ -69,6 +75,8 @@
 		(if (and (== (self picture:) 780) ((Inv at: 15) cel:))
 			(gGame handsOff:)
 			(gGameMusic2 fade:)
+			(sFX stop:)
+			(sFX2 stop:)
 			(WrapMusic pause: 0)
 			(= local0 1)
 			(Palette palSET_INTENSITY 0 255 0)

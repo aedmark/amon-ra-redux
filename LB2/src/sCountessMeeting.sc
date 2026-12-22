@@ -139,6 +139,7 @@
 				)
 			)
 			(2
+				((ScriptID 440 2) caller: 0) ; rm440Door
 				((ScriptID 90 1) setMotion: PolyPath 122 154 self) ; aCountess
 			)
 			(3
@@ -183,12 +184,14 @@
 				)
 			)
 			(4
+				((ScriptID 440 2) caller: 0) ; rm440Door
 				((ScriptID 90 1) setMotion: PolyPath 239 134 self) ; aCountess
 			)
 			(5
 				((ScriptID 440 2) caller: self close:) ; rm440Door
 			)
 			(6
+				((ScriptID 440 2) caller: 0) ; rm440Door
 				(if (== (gEgo view:) 443)
 					(gGame handsOn: 1)
 					(gUser canControl: 1)

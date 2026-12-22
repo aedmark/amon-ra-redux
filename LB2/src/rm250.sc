@@ -518,7 +518,7 @@
 				(= cycles 1)
 			)
 			(9
-				(= seconds 2)
+				(= seconds 4)
 			)
 			(10
 				(win1 setCycle: 0)
@@ -595,11 +595,9 @@
 			)
 			(5
 				(gGameMusic2 send: 2 224 4000)
-				(= seconds 5)
+				(= seconds (Random 6 10))
 			)
-			(6
-				(= cycles 1)
-			)
+			(6 0)
 			(7
 				(self dispose:)
 				(gGameMusic1 fade:)

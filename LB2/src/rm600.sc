@@ -139,6 +139,7 @@
 			(
 				(and
 					(not local4)
+					(not (IsFlag 123))
 					(!= gAct 5)
 					(not (IsFlag 84))
 					(!= gPrevRoomNum (gCurRoom north:))
@@ -146,6 +147,8 @@
 					(< (gEgo distanceTo: northDoor) 65)
 				)
 				(= local4 1)
+				(SetFlag 123)
+				(northDoor locked: 1)
 				(gMessager say: 14 0 0)
 			)
 		)
@@ -178,6 +181,9 @@
 		)
 		(if (!= gNewRoomNum north)
 			(ClearFlag 117)
+		)
+		(if (and (IsFlag 123) (not local4))
+			(ClearFlag 123)
 		)
 	)
 )
