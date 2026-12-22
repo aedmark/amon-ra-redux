@@ -2,6 +2,95 @@
 
 Archived verbatim from `docs/HANDOFF.md` when its live session log exceeded ten entries.
 
+### Session 60: 2026-11-08: Manifold Tier 1 Adoption
+
+**Contributor:** Claude Code and maintainer
+
+**Goal:** Compare Redux with the expanded Manifold template (`the-manifold`, root template) and adopt its
+checker and decision-record structure (Tier 1).
+
+**Done:**
+- `tools/check_docs.py` replaced by the template's checker: held tensions (`T-NNN`: duplicates, order, dangling
+  references) and invisible or bidirectional control characters are now errors. It also reads
+  `ALPHA_PLAYTESTING.md`, `PLAYTEST_CHECKLIST.md`, and `SOURCE_PROVENANCE.md`, which it skipped before.
+- `DECISIONS.md`: the template's preamble and entry format (Alternatives and Review trigger fields from now on); every
+  heading carries its first-recorded git date and status (D-008 superseded; D-032 and D-037 partly superseded); new
+  Held tensions section (none held); open questions in the template's answered form.
+- Moved session 50 to `archive/SESSION_LOG_2026_10.md`.
+
+**Decisions:** none.
+
+**Verified:** `python3 tools/check_docs.py`: 0 errors, 0 warnings in 18 files. Mutation check in a scratch copy: an
+injected U+200B, a reference to an undefined held tension, and a broken link in a newly covered doc each produced an error.
+
+**Not verified:** No game files changed; no boot test needed.
+
+**Corrections:** Q-001's and Q-002's question text was never recorded; reconstructed from D-007 and D-008.
+
+**Left undone:** Manifold Tiers 2 and 3 (AGENTS.md sections and rules; HANDOFF, ARCHITECTURE, TESTING, SECURITY,
+CONTRIBUTING structure).
+
+**Next session should start with:** the maintainer's retests (Next steps 1), or Manifold Tier 2 in `AGENTS.md`.
+
+### Session 59: 2026-10-16/17: Patch-Only Distribution and Docs Review
+
+**Contributor:** Claude Code and maintainer
+
+**Goal:** Make a distributable package with no Sierra files (D-047), then review the docs.
+
+**Done:**
+- The maintainer created `LB2 (legal)/`: the retail game at its top level and Redux's files in `patched files/`.
+  Removed the Sierra files from `patched files/` (archives, interpreter, installer, font, `MESSAGE.MAP`, `game.ini`,
+  and the five patches identical to Sierra's), leaving 468.
+- Added `tools/package_patch.py`: builds the patch-only zip and mirrors it into `patched files/`. Ignored
+  `LB2 (legal)/` and `LB2/archive/`.
+- Rewrote the tester guide's and page's install steps for a patch over the player's own floppy v1.000 copy, then moved
+  both to v0.09. The maintainer's own v0.09 zip bundles `LB2_vanilla/` and `src/` for internal testing.
+- D-048: all files at the top of `LB2/` and `LB2 (legal)/` renamed to uppercase (476 tracked, contents identical);
+  `compile.py` uppercases a new patch, `make_test_copy.sh` uppercases older commits' patches. Folder roles recorded in
+  `AGENTS.md`.
+- Docs review: rewrote HANDOFF's current state; corrected stale facts (selector names, O'Riley's spelling, the stairwell
+  room, the Act 5 save lockouts, the compile workflow) and trimmed duplicated prose across the live docs.
+
+**Verified:** The retail copy plus the package reproduces every `LB2/` game file and passes the headless boot smoke
+(case-insensitive extraction, and the tester guide's Linux recipe). A test copy of the renamed tree and one built from
+the pre-rename commit both match and boot. Documentation and manual checks.
+
+- PLAY-002: Rocco greets Laura by name on later clean-cab rides and goes straight to her destination (Script 250,
+  `250.MSG`). PLAY-004: six `310.MSG` lines for the barflies' Talk, Ask, and Magnifier. Found that SCI Companion writes
+  even existing patches in lowercase; added `tools/uppercase_names.py` to the SOP.
+
+**Verified (PLAY-002/004):** Script 250 differs from its committed build only in `sHasPressPass` plus 16 equivalent
+global reloads (D-041 drift); heap identical. Message files gain only the new records. Headless boot of a test copy.
+
+- PLAY-008 / D-049: grey answered topics for the museum cast (Scripts 20, 90, 93, 31, 32, 35, 36, 37). Rebuilding
+  Scripts 31 to 37 fixed a latent bug: their actors lacked `MuseumActor`'s 70th property (`inConversation`), so
+  `TravelToRoom cue` read past them.
+
+- PLAY-008 for Act 1: Crodfoller, Luigi, the street kid, Lo Fat, O'Flaherty, Ziggy, the bathroom man, and Steve
+  (rooms 210 to 320); O'Flaherty's O'Riley topic reopens after the folder (flag 43). Every room build differs only
+  by its assignment; heaps identical.
+
+- PLAY-009 / D-050: removed the copy-protection quiz (rooms 230, 26, 420; new loose `230.MSG`). Each build
+  differs only by the change; heaps identical.
+
+- Built `LB2/LB2-Redux-v0.10.zip` with `tools/package_patch.py`: 469 patch files, 470,277 bytes, no Sierra files;
+  `LB2_vanilla/` plus the zip matches every `LB2/` game file and passes the headless boot smoke. Mirrored into
+  `LB2 (legal)/patched files/`. Moved the tester guide and page (storage key `v010`) to v0.10 and cut CHANGELOG
+  `0.10-alpha`.
+
+- Untracked the 18 Sierra files still in git (interpreter, installer, batch and error files, font, `MESSAGE.MAP`,
+  text files, five unchanged retail patches); they stay on disk. The installer text files on disk, which git had
+  converted to LF, were restored from `LB2_vanilla/`. Property-layout drift check of all 221 loaded scripts: no
+  mismatches; a control with the pre-D-049 Script 31 was caught. Added it as `tools/check_layout.py`, with
+  `tools/sci_archive.py` (archive reader and DCL decompressor).
+
+**Verified (PLAY-008):** Scripts 20, 90, and 93 differ from their committed builds only in the new code; heaps
+identical; misc topics added afterwards (Script 20 only, heap identical). Scripts 31 to 37 differ by the two-instruction assignment and one added property per actor, matching the
+class. Headless boot of a test copy. Not yet seen in play.
+
+**Next session should start with:** The maintainer's retest of PLAY-037, PLAY-002, PLAY-004, and PLAY-008.
+
 ### Session 58: 2026-10-16: Vats, Storeroom Crash, and Dagger Topic
 
 **Contributor:** Claude Code and maintainer

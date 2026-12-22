@@ -78,15 +78,11 @@
 		(and
 			(localproc_2)
 			(or (gEgo has: 24) (IsFlag 183))
-			(gEgo has: 20)
 			(gEgo has: 27)
 			(gEgo has: 7)
 			(gEgo has: 10)
 			(or (gEgo has: 29) (IsFlag 170))
 			(gEgo has: 26)
-			(gEgo has: 21)
-			(gEgo has: 30)
-			(gEgo has: 17)
 			(gEgo has: 31)
 			(gEgo has: 25)
 			1
@@ -497,6 +493,22 @@
 				(gMessager say: 3 0 local3 0 self)
 			)
 			(4
+				(if
+					(and
+						(== local3 2)
+						(gEgo has: 20)
+						(gEgo has: 21)
+						(gEgo has: 30)
+						(IsFlag 179)
+						(gEgo has: 17)
+					)
+					(Print
+						font: 0
+						addText:
+							{SPECIAL COMMENDATION\n\nI must add a personal note, Miss Bow. Not only have you proved every charge, you also uncovered Heimlich's hidden keepsake and saw through every planted trail without being misled. That is investigative work of the first order, and I am personally recommending you for a Police Commissioner's citation.}
+						init:
+					)
+				)
 				(cond
 					((== global126 1)
 						(gGameMusic2 number: 750 flags: 5 loop: 1 play:)

@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-22
+
+### Added
+- Added the Coroner's **Special Commendation** in `rm750` (`sAfterQuestions` state 4), recommending Laura for a Police Commissioner's citation when she earns the best verdict (`local3 = 2`) with all 4 optional/bonus items (`Ankh Medallion`, `Pippin's Notepad`, `Yvette's Shoe` plus bloody footprint `Flag 179`, and `Garter`).
+
+### Changed
+- Split the Act 6 inquest evidence requirement (`rm750` `localproc_3`) into **9 core required items** (Dagger, Watney's File, Red Hair, Pocket Watch, Wire Cutters, Carbon Paper, Bifocals, Grapes, Animal Hairs) and **4 optional/bonus items** (Ankh Medallion, Pippin's Notepad, Yvette's Shoe, Garter), so missing planted or contextual clues no longer tanks the ending.
+- Rewrote the Coroner's insufficient-evidence fail-state lines in `750.MSG` (`(3, 0, 3, 3)`, `(3, 0, 4, 2)`, `(3, 0, 4, 3)`) to focus on missing physical proof rather than scene tampering.
+- Made Wolf Heimlich's bookshelf section (`rm650` `shelf6b`, `local2 = 6`) open the book inset on Look, Hand, and Magnifier, and auto-collected the Garter (`item 17`, clue `786`, score `Flag 153`) when `inOpenBook` or `inGarter` closes.
+- Updated [WALKTHROUGH.md](WALKTHROUGH.md) (also bundled at the root of the release zip as `WALKTHROUGH.md`) to reflect the 9 core vs. 4 bonus items, Special Commendation, and Wolf Heimlich's office (`rm650`).
+
 ## [0.12-alpha] - 2026-12-21
 
 ### Added

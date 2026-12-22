@@ -12,29 +12,28 @@ Security: [SECURITY.md](SECURITY.md). Changes: [CHANGELOG.md](CHANGELOG.md). Old
 
 ## Current state
 
-_Last updated: 2026-12-21, session 69, on `master`: released `v0.11-alpha` and packaged `v0.12-alpha` with live playtest fixes and [WALKTHROUGH.md](WALKTHROUGH.md)._
+_Last updated: 2026-12-22, session 70, on `master`: inquest tiering, Special Commendation, Garter QoL, and full release `v0.1.0`._
 
-**Session owner:** none since session 69 (2026-12-21).
+**Session owner:** none since session 70 (2026-12-22).
 
 **In one paragraph:** Phases 1 to 4 are done (except P3-01, retired by D-055); Phase 5's entry gate is the clean
-DOSBox-X playthrough in `PLAYTEST_CHECKLIST.md`. Alpha `v0.11-alpha` shipped the completed OneShortEye video audit
-(Buckets 1 to 4). Alpha `v0.12-alpha` adds live playtest fixes from the maintainer's playthrough (`rm250`, `270.MSG`,
-`rm370`, `rm450`, `rm510`, `rm530`/`530.MSG`, `550.MSG`, `rm600`, `rm666`, `MuseumRgn`, and `sCountessMeeting`) plus
-[WALKTHROUGH.md](WALKTHROUGH.md) bundled in the release zip as `WALKTHROUGH.md`. Findings PLAY-001 to PLAY-037 are
-logged; PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024 await a retest, and PLAY-006 is open
-(Phase 5).
+DOSBox-X playthrough in `PLAYTEST_CHECKLIST.md`. Release `v0.1.0` builds on `v0.12-alpha` with tiered Act 6 inquest
+evidence (9 core required items vs. 4 optional/bonus items unlocking a Special Commendation), clearer
+insufficient-evidence fail lines (`750.MSG`), Wolf Heimlich's bookshelf/Garter QoL (`rm650`), and the updated
+[WALKTHROUGH.md](WALKTHROUGH.md) bundled in the release zip. Findings PLAY-001 to PLAY-037 are logged; PLAY-037,
+PLAY-002, PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024 await a retest, and PLAY-006 is open (Phase 5).
 
-**Verified** (on `master`, session 69; Linux, Wine 11.21, DOSBox-X, Python 3)
+**Verified** (on `master`, session 70; Linux, Wine 11.21, DOSBox-X, Python 3)
 
 Rows run this session say so; the rest are carried over with their date.
 
 | Check | Result |
 | --- | --- |
-| `python3 tools/check_docs.py` (2026-12-21, session 69) | run during v0.12-alpha release |
-| `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-12-21, session 69) | run during v0.12-alpha release |
-| `python3 tools/check_layout.py` (2026-12-21, session 69) | **0 mismatches**: 221 scripts, 2,367 objects, 114 classes |
-| `python3 tools/uppercase_names.py --check` (2026-12-21, session 69) | clean |
-| Compiled `rm250`, `rm370`, `rm450`, `rm510`, `rm530`, `rm600`, `rm666`, `MuseumRgn`, `sCountessMeeting` (2026-12-21, session 69) | all `.HEP` files layout-identical (`510.HEP` 2-byte `eastDoor` approach edit); base archive MD5s unchanged; headless DOSBox-X smoke `SMOKE_EXIT=124` |
+| `python3 tools/check_docs.py` (2026-12-22, session 70) | **0 errors, 0 warnings** (archived Sessions 59 and 60) |
+| `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-12-22, session 70) | passed, 31 entries |
+| `python3 tools/check_layout.py` (2026-12-22, session 70) | **0 mismatches**: 221 scripts, 2,367 objects, 114 classes |
+| `python3 tools/uppercase_names.py --check` (2026-12-22, session 70) | clean |
+| Compiled `rm650`, `rm750` (2026-12-22, session 70) | `650.HEP` byte-identical; `750.HEP` +324 bytes inline `Print` literal; base archive MD5s unchanged; headless DOSBox-X smoke `SMOKE_EXIT=124` |
 | Maintainer-confirmed in DOSBox-X (carried over, through 2026-10-17) | PLAY-003, PLAY-018, PLAY-025 to PLAY-036, the podium's repeat LOOK and DO |
 
 **Not verified**
@@ -100,6 +99,50 @@ agent) gets a short entry too, written by whoever notices it. Past 10 entries, m
 **Left undone:**
 **Next session should start with:**
 ```
+
+### Session 70: 2026-12-22: Inquest Tiering, Garter QoL, and Release v0.1.0
+
+**Contributor:** Antigravity and maintainer
+
+**Goal:** Relax the Act 6 inquest evidence requirement into core vs. bonus tiers with a Special Commendation, replace
+tampering wording with insufficient-evidence wording, make the Garter easier to find and auto-collect, archive
+Sessions 59 and 60, and publish `v0.1.0`.
+
+**Done:**
+- `rm750.sc` / `750.SCR` / `750.HEP`: split `localproc_3` into 9 core required items (Dagger, Watney's File, Red Hair,
+  Pocket Watch, Wire Cutters, Carbon Paper, Bifocals, Grapes, Animal Hairs) and 4 optional/bonus items (Ankh Medallion,
+  Pippin's Notepad, Yvette's Shoe, Garter); added a **SPECIAL COMMENDATION** `Print` popup in `sAfterQuestions` state 4
+  when `local3 == 2` and all 4 bonus items plus bloody footprint (`Flag 179`) are present (`750.HEP` 2778 -> 3102 bytes).
+- `750.MSG`: replaced `(3, 0, 3, 3)`, `(3, 0, 4, 2)`, and `(3, 0, 4, 3)` with insufficient-evidence lines (77 records,
+  all other records and metadata unchanged).
+- `rm650.sc` / `650.SCR`: opened `inBooks` (`local2 = 6`) on Look (`1`), Hand (`4`), and Magnifier (`8`) on `shelf6b`,
+  and auto-collected the Garter (`item 17`, clue `786`, score `Flag 153`) when `inOpenBook` or `inGarter` closes.
+- Updated `docs/WALKTHROUGH.md` (and bundled `WALKTHROUGH.md` in `LB2/LB2-Redux-v0.1.0.zip`), corrected `rm650` to
+  Wolf Heimlich's office, left `610.MSG` unchanged (Magnifier already has the dried-streaks hint).
+- Archived Sessions 59 and 60 verbatim into `docs/archive/SESSION_LOG_2026_10.md`, cut `0.1.0` in `docs/CHANGELOG.md`,
+  tagged `v0.1.0`, and published the full GitHub release.
+
+**Decisions:** none added.
+
+**Verified:**
+- `650.HEP` byte-identical; `750.HEP` +324 bytes (inline string literal; `rm750` only loads in Act 6).
+- `750.MSG` diffed against `HEAD`: only `(3, 0, 3, 3)`, `(3, 0, 4, 2)`, `(3, 0, 4, 3)` changed.
+- `python3 tools/check_layout.py`: `221 scripts, 2367 objects, 114 classes, 0 mismatch(es)`.
+- `python3 tools/uppercase_names.py --check`: clean.
+- `RESOURCE.000` (`2d591d9416607beeac48303c6f4fe212`) and `RESOURCE.MAP` (`330d4a87da2ea2520a316c9f25ab538e`) intact.
+- Headless DOSBox-X throwaway-copy smoke test exited `124`.
+
+**Not verified:**
+- Live DOSBox-X playthrough of the updated `rm650` bookshelf/Garter auto-collect, 9-core verdict, Special Commendation
+  popup, and rewritten `750.MSG` fail-state lines.
+
+**Problems / surprises:** none.
+
+**Corrections:** `docs/WALKTHROUGH.md` previously called `rm650` the Boiler Room; it is Wolf Heimlich's office.
+
+**Left undone:** none.
+
+**Next session should start with:** maintainer playthrough feedback on `v0.1.0`.
 
 ### Session 69: 2026-12-21: Alpha v0.11 Release, Live Playtest Fixes, and Alpha v0.12
 
@@ -630,92 +673,3 @@ confirmation.
 **Left undone:** Manifold Tier 3 (HANDOFF, ARCHITECTURE, TESTING, SECURITY, CONTRIBUTING structure).
 
 **Next session should start with:** the maintainer's retests (Next steps 1), or Manifold Tier 3.
-
-### Session 60: 2026-11-08: Manifold Tier 1 Adoption
-
-**Contributor:** Claude Code and maintainer
-
-**Goal:** Compare Redux with the expanded Manifold template (`the-manifold`, root template) and adopt its
-checker and decision-record structure (Tier 1).
-
-**Done:**
-- `tools/check_docs.py` replaced by the template's checker: held tensions (`T-NNN`: duplicates, order, dangling
-  references) and invisible or bidirectional control characters are now errors. It also reads
-  `ALPHA_PLAYTESTING.md`, `PLAYTEST_CHECKLIST.md`, and `SOURCE_PROVENANCE.md`, which it skipped before.
-- `DECISIONS.md`: the template's preamble and entry format (Alternatives and Review trigger fields from now on); every
-  heading carries its first-recorded git date and status (D-008 superseded; D-032 and D-037 partly superseded); new
-  Held tensions section (none held); open questions in the template's answered form.
-- Moved session 50 to `archive/SESSION_LOG_2026_10.md`.
-
-**Decisions:** none.
-
-**Verified:** `python3 tools/check_docs.py`: 0 errors, 0 warnings in 18 files. Mutation check in a scratch copy: an
-injected U+200B, a reference to an undefined held tension, and a broken link in a newly covered doc each produced an error.
-
-**Not verified:** No game files changed; no boot test needed.
-
-**Corrections:** Q-001's and Q-002's question text was never recorded; reconstructed from D-007 and D-008.
-
-**Left undone:** Manifold Tiers 2 and 3 (AGENTS.md sections and rules; HANDOFF, ARCHITECTURE, TESTING, SECURITY,
-CONTRIBUTING structure).
-
-**Next session should start with:** the maintainer's retests (Next steps 1), or Manifold Tier 2 in `AGENTS.md`.
-
-### Session 59: 2026-10-16/17: Patch-Only Distribution and Docs Review
-
-**Contributor:** Claude Code and maintainer
-
-**Goal:** Make a distributable package with no Sierra files (D-047), then review the docs.
-
-**Done:**
-- The maintainer created `LB2 (legal)/`: the retail game at its top level and Redux's files in `patched files/`.
-  Removed the Sierra files from `patched files/` (archives, interpreter, installer, font, `MESSAGE.MAP`, `game.ini`,
-  and the five patches identical to Sierra's), leaving 468.
-- Added `tools/package_patch.py`: builds the patch-only zip and mirrors it into `patched files/`. Ignored
-  `LB2 (legal)/` and `LB2/archive/`.
-- Rewrote the tester guide's and page's install steps for a patch over the player's own floppy v1.000 copy, then moved
-  both to v0.09. The maintainer's own v0.09 zip bundles `LB2_vanilla/` and `src/` for internal testing.
-- D-048: all files at the top of `LB2/` and `LB2 (legal)/` renamed to uppercase (476 tracked, contents identical);
-  `compile.py` uppercases a new patch, `make_test_copy.sh` uppercases older commits' patches. Folder roles recorded in
-  `AGENTS.md`.
-- Docs review: rewrote HANDOFF's current state; corrected stale facts (selector names, O'Riley's spelling, the stairwell
-  room, the Act 5 save lockouts, the compile workflow) and trimmed duplicated prose across the live docs.
-
-**Verified:** The retail copy plus the package reproduces every `LB2/` game file and passes the headless boot smoke
-(case-insensitive extraction, and the tester guide's Linux recipe). A test copy of the renamed tree and one built from
-the pre-rename commit both match and boot. Documentation and manual checks.
-
-- PLAY-002: Rocco greets Laura by name on later clean-cab rides and goes straight to her destination (Script 250,
-  `250.MSG`). PLAY-004: six `310.MSG` lines for the barflies' Talk, Ask, and Magnifier. Found that SCI Companion writes
-  even existing patches in lowercase; added `tools/uppercase_names.py` to the SOP.
-
-**Verified (PLAY-002/004):** Script 250 differs from its committed build only in `sHasPressPass` plus 16 equivalent
-global reloads (D-041 drift); heap identical. Message files gain only the new records. Headless boot of a test copy.
-
-- PLAY-008 / D-049: grey answered topics for the museum cast (Scripts 20, 90, 93, 31, 32, 35, 36, 37). Rebuilding
-  Scripts 31 to 37 fixed a latent bug: their actors lacked `MuseumActor`'s 70th property (`inConversation`), so
-  `TravelToRoom cue` read past them.
-
-- PLAY-008 for Act 1: Crodfoller, Luigi, the street kid, Lo Fat, O'Flaherty, Ziggy, the bathroom man, and Steve
-  (rooms 210 to 320); O'Flaherty's O'Riley topic reopens after the folder (flag 43). Every room build differs only
-  by its assignment; heaps identical.
-
-- PLAY-009 / D-050: removed the copy-protection quiz (rooms 230, 26, 420; new loose `230.MSG`). Each build
-  differs only by the change; heaps identical.
-
-- Built `LB2/LB2-Redux-v0.10.zip` with `tools/package_patch.py`: 469 patch files, 470,277 bytes, no Sierra files;
-  `LB2_vanilla/` plus the zip matches every `LB2/` game file and passes the headless boot smoke. Mirrored into
-  `LB2 (legal)/patched files/`. Moved the tester guide and page (storage key `v010`) to v0.10 and cut CHANGELOG
-  `0.10-alpha`.
-
-- Untracked the 18 Sierra files still in git (interpreter, installer, batch and error files, font, `MESSAGE.MAP`,
-  text files, five unchanged retail patches); they stay on disk. The installer text files on disk, which git had
-  converted to LF, were restored from `LB2_vanilla/`. Property-layout drift check of all 221 loaded scripts: no
-  mismatches; a control with the pre-D-049 Script 31 was caught. Added it as `tools/check_layout.py`, with
-  `tools/sci_archive.py` (archive reader and DCL decompressor).
-
-**Verified (PLAY-008):** Scripts 20, 90, and 93 differ from their committed builds only in the new code; heaps
-identical; misc topics added afterwards (Script 20 only, heap identical). Scripts 31 to 37 differ by the two-instruction assignment and one added property per actor, matching the
-class. Headless boot of a test copy. Not yet seen in play.
-
-**Next session should start with:** The maintainer's retest of PLAY-037, PLAY-002, PLAY-004, and PLAY-008.

@@ -1124,7 +1124,7 @@
 
 	(method (dispose param1)
 		(super dispose:)
-		(if (and argc param1)
+		(if (not (gEgo has: 17))
 			(gEgo get: 17)
 			((ScriptID 21 0) doit: 786) ; addCluesCode
 			(gGame points: 1 153)
@@ -1162,7 +1162,7 @@
 
 	(method (dispose param1)
 		(super dispose:)
-		(if (and argc param1)
+		(if (not (gEgo has: 17))
 			(gEgo get: 17)
 			((ScriptID 21 0) doit: 786) ; addCluesCode
 			(gGame points: 1 153)
@@ -1698,14 +1698,11 @@
 	)
 
 	(method (doVerb param1)
-		(switch param1
-			(1
-				(= local2 6)
-				(gCurRoom setInset: inBooks)
-			)
-			(else
-				(super doVerb: param1)
-			)
+		(if (OneOf param1 1 4 8)
+			(= local2 6)
+			(gCurRoom setInset: inBooks)
+		else
+			(super doVerb: param1)
 		)
 	)
 )
