@@ -801,6 +801,13 @@
 				)
 				(++ local6)
 			)
+			(4
+				(if (== (gCurRoom picture:) 780)
+					(gMessager say: 7 4 1)
+				else
+					(gMessager say: 7 4 11)
+				)
+			)
 			(25
 				(cond
 					((== (gCurRoom picture:) 780) 0)

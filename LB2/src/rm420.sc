@@ -196,6 +196,15 @@
 			(2
 				(gMessager say: 99 2 0 0 0 420)
 			)
+			(4
+				(gMessager say: 99 4 0 0 0 420)
+			)
+			(6
+				(gMessager say: 99 6 0 0 0 420)
+			)
+			(8
+				(gMessager say: 99 8 0 0 0 420)
+			)
 			(else
 				(super doVerb: param1 &rest)
 			)

@@ -714,6 +714,13 @@
 			(6
 				(gCurRoom setScript: sAskSteve)
 			)
+			(8
+				(if (IsFlag 122)
+					(gMessager say: 9 8 1)
+				else
+					(gMessager say: 9 8 0)
+				)
+			)
 			(else
 				(super doVerb: param1 &rest)
 			)
