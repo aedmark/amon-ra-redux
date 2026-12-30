@@ -394,6 +394,20 @@
 		y 105
 		view 423
 	)
+
+	(method (doVerb param1)
+		(switch param1
+			(1
+				(gMessager say: 99 1 0 0 0 420)
+			)
+			(2
+				(gMessager say: 99 2 0 0 0 420)
+			)
+			(else
+				(super doVerb: param1 &rest)
+			)
+		)
+	)
 )
 
 (instance splinters of Prop

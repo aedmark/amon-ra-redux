@@ -1076,7 +1076,7 @@
 			)
 			(1
 				(SetFlag 75)
-				(eastDoor doVerb: 4)
+				(self dispose:)
 			)
 		)
 	)
