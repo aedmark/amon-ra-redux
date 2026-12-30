@@ -15,7 +15,7 @@ its `VERSION` file starts with `1.000`, and Sierra's own patch files (`0.SCR`, `
 
 1. Copy your installed game to a new directory and keep the original as an untouched backup. Do not patch a copy that
    already holds another Redux build or other mods.
-2. Extract `LB2-Redux-v0.1.0.zip` into that directory, replacing the existing files when asked. (The zip also
+2. Extract `LB2-Redux-v0.1.1.zip` into that directory, replacing the existing files when asked. (The zip also
    includes `WALKTHROUGH.md`.)
    - On Windows and macOS, ordinary extraction is fine.
    - On Linux, file names are case-sensitive. Redux's files have uppercase names, as on Sierra's disks, so they
@@ -36,20 +36,23 @@ its `VERSION` file starts with `1.000`, and Sierra's own patch files (`0.SCR`, `
 If launching manually in DOSBox-X, mount the patched game directory as drive C and run `SCIDHUV.EXE`. Repository
 users can run `./tools/run_dosbox.sh` from the project root.
 
-## What's new in v0.1.0
+## What's new in v0.1.1
 
-- **Act 6 inquest overhaul (`rm750`, `750.MSG`):** Splits the 13 evidence items into 9 core required items and 4
-  optional/bonus items (`Ankh Medallion`, `Pippin's Notepad`, `Yvette's Shoe`, `Garter`). Collecting all 4 bonus items
-  plus the bloody footprint on top of a winning inquest unlocks a **Special Commendation**. Fail-state lines now cite
-  missing physical proof rather than scene tampering.
-- **Heimlich's Garter QoL (`rm650`):** Bookshelf section `shelf6b` opens on Look, Hand, and Magnifier, and the Garter
-  auto-collects when closing `inOpenBook` or `inGarter`.
-- **Includes `v0.12-alpha` and `v0.11-alpha`:** Fixed `rm440` Countess and `aORiley` Dagger `Error 4` crashes,
-  `rm510` `eastDoor` 3px polygon seam, `rm450` 2-second `meetingTimer` leak, Act 4/5 softlocks (`rm520`, `rm454`),
-  auto-lit secret-passage lantern (`rm666`), diegetic Act 5 coal-chute fallbacks (`rm720`), restored Rameses Dagger
-  confrontation (`rm715`), O'Riley `430`/`448` patrol, Countess Act 3 start in `500`, Yvette gated against Ernie's
-  office (`Flag 18`/`Flag 154`), `rm600` north-door proximity cue, bulb narration (`rm530`), carbon-paper lamp hint
-  (`550.MSG`), Lo Fat Evening Gown reply (`270.MSG`), taxi ride pacing (`rm250`), and the 1926 anachronism sweep.
+- **Act 5 & chase polish:** Removed Act 5 save/restore lockouts (`rm715`, `rm730`, `rm740`, P1-02); added lit doorway
+  Magnifier responses in `rm740`; added killer Look/Talk narrator lines during the chase (`rm420`, `rm430`, `rm460`,
+  `420.MSG`); expanded `rm460` crane `approachVerbs` and `ties` forwarding; fixed `rm700` snake bounds and
+  `sUnlockCase` scaling; updated coal-covered Steve's Look and Hand lines (`720.MSG`); and updated Ernie's head/arm Hand
+  lines (`420.MSG`).
+- **Act 6 inquest polish (`rm750`, `750.MSG`):** Added one-line `Q1`–`Q16` and motive popup headers, and added the
+  `local3 = 11` verdict branch (`750.MSG (3, 0, 11, 1)`) for collecting all 9 core items with wrong answers.
+- **Continuity & room fixes:** Made barging into Yvette's office after eavesdropping optional (`rm510`), rewrote
+  Yvette and Laura's Ernie/Steve exchange (`1550.MSG`), updated the Dagger epilogue disappearance wording (`785.MSG`),
+  forwarded Hand on `meatLocker` to `fridgeDoor` (`rm630`), and added a blocking `Polygon` around Act 4 `aHeimlich`
+  (`rm650`).
+- **Includes `v0.1.0`, `v0.12-alpha`, and `v0.11-alpha`:** Tiered Act 6 inquest (9 core vs. 4 bonus items plus Special
+  Commendation), Heimlich's Garter QoL (`rm650`), `Error 4` crash fixes (`rm440`, `aORiley`), `rm510` door seam,
+  `rm450` timer leak, Act 4/5 softlocks, auto-lit lantern (`rm666`), coal-chute fallbacks (`rm720`), restored Rameses
+  Dagger scene (`rm715`), Act 3 patrols, and the 1926 anachronism sweep.
 
 Saves from earlier alphas may not restore cleanly; please start a new game.
 
@@ -309,7 +312,7 @@ existing report first, but add your save or reproduction details when they provi
 Please use this template:
 
 ```text
-Release build: v0.1.0
+Release build: v0.1.1
 Environment: DOSBox-X version / ScummVM version / other
 Operating system:
 Act and location:

@@ -210,7 +210,7 @@
           "what": "Ensures the Save and Restore game options remain enabled across every room and action sequence in the game, specifically removing arbitrary lockouts during the Act 5 museum chase.",
           "how": [
             "Scan room init scripts in rooms 500, 510, 520, and 550 for calls disabling the save icon in theIconBar.",
-            "Remove (theIconBar disable: ICON_SAVE ICON_RESTORE) and replace with clean game state serialization.",
+            "Remove (theIconBar disable: ICON_SAVE ICON_RESTORE) and replace with clean game state serialization; in v0.1.1, also remove (gTheIconBar disable: 7) in rm715, rm730, and rm740.",
             "In chase sequence motion scripts, pause villain pursuit timers while the file-selection save dialog is active so saving does not cause instant death upon restore."
           ],
           "why": "The CD version inexplicably disabled the menu in Act 5, punishing players with complete sequence restarts upon death. Restoring save/load gives players the autonomy expected of adventure games.",
@@ -1177,7 +1177,7 @@
               "Require 9 core items in rm750 localproc_3: Dagger (11 or Flag 155), Watney's File (24 or Flag 183), Red Hair (27), Pocket Watch (7), Wire Cutters (10), Carbon Paper (29 or Flag 170), Bifocals (26), Grapes (31), and Animal Hairs (25).",
               "Treat Ankh Medallion (20), Pippin's Notepad (21), Yvette's Shoe (30 paired with footprint Flag 179), and Heimlich's Garter (17) as optional bonus clues; keep idempotent insight points through bits 180, 181, and 182.",
               "In sAfterQuestions state 4, display a SPECIAL COMMENDATION recommending Laura for a Police Commissioner's citation when local3 == 2 and all 4 bonus items plus Flag 179 are present.",
-              "Rewrite 750.MSG (3, 0, 3, 3), (3, 0, 4, 2), and (3, 0, 4, 3) to admonish Laura for missing physical evidence rather than scene tampering.",
+              "Rewrite 750.MSG (3, 0, 3, 3), (3, 0, 4, 2), and (3, 0, 4, 3) to admonish Laura for missing physical evidence rather than scene tampering, and in v0.1.1 add the local3 = 11 branch with 750.MSG (3, 0, 11, 1) when all 9 core items are collected with wrong answers.",
               "In rm650, open Wolf Heimlich's bookshelf section (shelf6b, local2 = 6) on Look, Hand, and Magnifier, and auto-collect Garter item 17 (clue 786, score Flag 153) when inOpenBook or inGarter closes (matching rm560's Watney's File)."
             ]
           },
@@ -1352,7 +1352,7 @@
           ],
           "what": "Audits all sixteen questions in the actual Script 750 inquest, labels questions 1 through 11 as required case findings, and isolates the art-theft and High Priest questions 12 through 16 in a bonus state machine that cannot alter either verdict flag.",
           "how": [
-            "Display a required-case notice before question 1 explaining that questions 1 through 11 determine the coroner's conclusions about the murders and dagger theft.",
+            "Display a required-case notice before question 1 explaining that questions 1 through 11 determine the coroner's conclusions about the murders and dagger theft, and in v0.1.1 add one-line Q1–Q16 and motive addText: headers to each inquest prompt.",
             "Move questions 12 through 16 into Script 750's dedicated sBonusQuestions state and display a bonus-museum notice before they begin.",
             "Preserve the original answer menus, feedback, and conditional skips while ensuring the bonus state contains no writes to murder flag local4 or theft-answer flag local5.",
             "Keep every inquest object on the vanilla property layout so each state script writes the engine's own state, cycles, seconds, and next slots; an earlier build duplicated each object's name into the next slot, which shifted every property and stopped the inquest scripts from advancing (D-040)."

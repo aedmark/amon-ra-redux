@@ -12,28 +12,31 @@ Security: [SECURITY.md](SECURITY.md). Changes: [CHANGELOG.md](CHANGELOG.md). Old
 
 ## Current state
 
-_Last updated: 2026-12-22, session 70, on `master`: inquest tiering, Special Commendation, Garter QoL, and full release `v0.1.0`._
+_Last updated: 2026-12-30, session 71, on `master`: video audit Buckets A to C, static homepage, and release `v0.1.1`._
 
-**Session owner:** none since session 70 (2026-12-22).
+**Session owner:** none since session 71 (2026-12-30).
 
 **In one paragraph:** Phases 1 to 4 are done (except P3-01, retired by D-055); Phase 5's entry gate is the clean
-DOSBox-X playthrough in `PLAYTEST_CHECKLIST.md`. Release `v0.1.0` builds on `v0.12-alpha` with tiered Act 6 inquest
-evidence (9 core required items vs. 4 optional/bonus items unlocking a Special Commendation), clearer
-insufficient-evidence fail lines (`750.MSG`), Wolf Heimlich's bookshelf/Garter QoL (`rm650`), and the updated
-[WALKTHROUGH.md](WALKTHROUGH.md) bundled in the release zip. Findings PLAY-001 to PLAY-037 are logged; PLAY-037,
-PLAY-002, PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024 await a retest, and PLAY-006 is open (Phase 5).
+DOSBox-X playthrough in `PLAYTEST_CHECKLIST.md`. Release `v0.1.1` follows `v0.1.0` with fixes from the Session 5 and
+Session 6 Let's Play video audit (Buckets A to C): Act 5 save/restore lockout removals (`rm715`, `rm730`, `rm740`),
+`rm740` doorway Magnifier, `rm750` `Q1`–`Q16`/motive headers and `local3 = 11` verdict branch, `rm650` Heimlich
+collision polygon, `rm460` crane approach/forwarding, `rm700` snake/scale fix, `rm630` locker forwarding, `720.MSG`
+coal-covered Steve lines, Act 5 killer Look/Talk lines (`rm420`, `rm430`, `rm460`, `420.MSG`), Ernie/Dagger/Yvette
+message fixes (`420.MSG`, `785.MSG`, `1550.MSG`), and optional `rm510` barge-in, alongside the static homepage
+(`docs/index.html`). Findings PLAY-001 to PLAY-037 are logged; PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009, and
+PLAY-012 to PLAY-024 await a retest, and PLAY-006 is open (Phase 5).
 
-**Verified** (on `master`, session 70; Linux, Wine 11.21, DOSBox-X, Python 3)
+**Verified** (on `master`, session 71; Linux, Wine 11.21, DOSBox-X, Python 3)
 
 Rows run this session say so; the rest are carried over with their date.
 
 | Check | Result |
 | --- | --- |
-| `python3 tools/check_docs.py` (2026-12-22, session 70) | **0 errors, 0 warnings** (archived Sessions 59 and 60) |
-| `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-12-22, session 70) | passed, 31 entries |
-| `python3 tools/check_layout.py` (2026-12-22, session 70) | **0 mismatches**: 221 scripts, 2,367 objects, 114 classes |
-| `python3 tools/uppercase_names.py --check` (2026-12-22, session 70) | clean |
-| Compiled `rm650`, `rm750` (2026-12-22, session 70) | `650.HEP` byte-identical; `750.HEP` +324 bytes inline `Print` literal; base archive MD5s unchanged; headless DOSBox-X smoke `SMOKE_EXIT=124` |
+| `python3 tools/check_docs.py` (2026-12-30, session 71) | **0 errors, 0 warnings** (archived Session 61) |
+| `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-12-30, session 71) | passed, 31 entries |
+| `python3 tools/check_layout.py` (2026-12-30, session 71) | **0 mismatches**: 221 scripts, 2,367 objects, 114 classes |
+| `python3 tools/uppercase_names.py --check` (2026-12-30, session 71) | clean |
+| Video audit Buckets A to C (`b6680bc`, `5dc324d`, `3ffe3a9`) | Compiled and round-trip verified; base archive MD5s unchanged; headless DOSBox-X smoke `SMOKE_EXIT=124` |
 | Maintainer-confirmed in DOSBox-X (carried over, through 2026-10-17) | PLAY-003, PLAY-018, PLAY-025 to PLAY-036, the podium's repeat LOOK and DO |
 
 **Not verified**
@@ -99,6 +102,36 @@ agent) gets a short entry too, written by whoever notices it. Past 10 entries, m
 **Left undone:**
 **Next session should start with:**
 ```
+
+### Session 71: 2026-12-30: Video Audit Buckets A to C, Static Homepage, and Release v0.1.1
+
+**Contributor:** Antigravity and maintainer
+
+**Goal:** Add the static homepage and refresh docs for `v0.1.0`, land findings from the Session 5 and Session 6 Let's Play video audit (Buckets A to C), archive Session 61, and prepare release `v0.1.1`.
+
+**Done:**
+- `d795e56`: added self-contained static homepage `docs/index.html`, updated `docs/manual/amon-ra.manual.json`, rebuilt `docs/manual/manual.html`, and refreshed `README.md`, `docs/README.md`, `docs/ALPHA_PLAYTESTING.md`, and `docs/alpha-playtest.html`.
+- `b6680bc` (Bucket A): removed Act 5 `(gTheIconBar disable: 7)` save/restore lockouts in `rm715`, `rm730`, and `rm740` (P1-02); added `verb 8` lit doorway Magnifier on `furnaceExit`/`tRexExit` in `rm740`; added `Q1`–`Q16` and motive one-line `addText:` headers and the `local3 = 11` branch in `rm750` plus `750.MSG (3, 0, 11, 1)`; added Act 4 `aHeimlich` blocking `Polygon` in `rm650`.
+- `5dc324d` (Bucket B): updated `rm460` (`cable` `approachVerbs: 1 4 21 22`, `ties` forwarding `21`/`22` to `cable`), `rm700` (expanded `snake` bounds and `sUnlockCase` scaling fix), `rm630` (`meatLocker` Hand forwarding to `fridgeDoor`), and `720.MSG` (non-spoiler coal-covered Steve Look line and new Hand line).
+- `3ffe3a9` (B12 + Bucket C): added Act 5 killer Look/Talk routing to `420.MSG` noun `99` (`rm420`, `rm430`, `rm460`), updated Ernie head/arm Hand lines (`420.MSG`), added loose patch `LB2/785.MSG` for Dagger epilogue wording, made `rm510` `sListenToYvetteAndSteve` barge-in optional, and rewrote 5 Yvette/Laura lines in `1550.MSG`.
+- Updated `docs/CHANGELOG.md`, `docs/HANDOFF.md` (moved Session 61 to `docs/archive/SESSION_LOG_2026_10.md`), `docs/manual/amon-ra.manual.json` (rebuilt `manual.html`), `README.md`, `docs/README.md`, `docs/ALPHA_PLAYTESTING.md`, `docs/alpha-playtest.html`, and `docs/index.html` for `v0.1.1`.
+- Built `LB2/LB2-Redux-v0.1.1.zip` (486 patch files + `WALKTHROUGH.md`) and mirrored `LB2 (legal)/patched files`.
+
+**Decisions:** none.
+
+**Verified:**
+- `python3 tools/check_docs.py`: 0 errors, 0 warnings.
+- `python3 tools/manual.py check docs/manual/amon-ra.manual.json`: passed, 31 entries.
+- `python3 tools/check_layout.py`: 221 scripts, 2,367 objects, 114 classes, 0 mismatch(es).
+- `python3 tools/uppercase_names.py --check`: clean.
+- `md5sum LB2/RESOURCE.000 LB2/RESOURCE.MAP`: unchanged (`2d591d9416607beeac48303c6f4fe212`, `330d4a87da2ea2520a316c9f25ab538e`).
+- Headless DOSBox-X smoke test on throwaway copy: `SMOKE_EXIT=124`.
+
+**Not verified:** Interactive in-game playback of the `v0.1.1` Bucket A to C changes (`rm715`/`rm730`/`rm740` save/restore, `rm750` `Q1`–`Q16` headers and `local3 = 11` line, `rm650` Heimlich collision, `rm460`/`rm700`/`rm630`/`720.MSG`, `420.MSG`/`rm420`/`rm430`/`rm460` killer Look/Talk, `785.MSG`, `rm510` optional barge-in, `1550.MSG`).
+
+**Left undone:** Commit, push, tag `v0.1.1`, and publish the GitHub release (awaiting maintainer confirmation).
+
+**Next session should start with:** Publishing `v0.1.1`, then deciding whether to run a missing/generic interaction response audit.
 
 ### Session 70: 2026-12-22: Inquest Tiering, Garter QoL, and Release v0.1.0
 
@@ -643,33 +676,3 @@ pass) is inferred, not observed.
 confirmation.
 
 **Next session should start with:** the maintainer's retests (Next steps 1).
-
-### Session 61: 2026-11-08: Manifold Tier 2 (AGENTS.md)
-
-**Contributor:** Claude Code and maintainer
-
-**Goal:** Bring `AGENTS.md` up to the Manifold template's sections and rules (Tier 2).
-
-**Done:**
-- Pushed session 60 (`f232b37`).
-- `AGENTS.md`: added Zones and untrusted context, the template's while-working rules (session owner check, part
-  against whole, loop back, stop on resistance, reconstruct the question, no silent assumptions, prefer enforcement),
-  the review and consolidation steps in Finishing, Working agreement, Maintainer preferences, Protected areas, Names
-  and terms, Engineering conventions, Environments, and Run and verify. Every existing rule is kept. The heading stays
-  "Layout" because `tools/check_docs.py` validates that table's paths.
-- The maintainer's answers: direct-to-master, agents commit and push only on request; adopt the Manifold writing rule;
-  confirm before any SCI Companion GUI action, save-breaking change, release zip, or message-text change; report
-  result, evidence, then gaps.
-- Removed the em dashes from the live docs (DECISIONS, ROADMAP, ALPHA_PLAYTESTING). Added a Session owner line to
-  current state. Q-003 records the unknown helper build command. Moved session 51 to the archive.
-
-**Decisions:** none.
-
-**Verified:** `python3 tools/check_docs.py`: 0 errors, 0 warnings in 18 files. Paths named in the new sections exist
-(`LB2/997.VOC`, `LB2/src/rm750.sc`, `package_patch.py --mirror`).
-
-**Not verified:** No game files changed; no boot test needed.
-
-**Left undone:** Manifold Tier 3 (HANDOFF, ARCHITECTURE, TESTING, SECURITY, CONTRIBUTING structure).
-
-**Next session should start with:** the maintainer's retests (Next steps 1), or Manifold Tier 3.

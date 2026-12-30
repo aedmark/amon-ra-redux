@@ -2,6 +2,36 @@
 
 Archived verbatim from `docs/HANDOFF.md` when its live session log exceeded ten entries.
 
+### Session 61: 2026-11-08: Manifold Tier 2 (AGENTS.md)
+
+**Contributor:** Claude Code and maintainer
+
+**Goal:** Bring `AGENTS.md` up to the Manifold template's sections and rules (Tier 2).
+
+**Done:**
+- Pushed session 60 (`f232b37`).
+- `AGENTS.md`: added Zones and untrusted context, the template's while-working rules (session owner check, part
+  against whole, loop back, stop on resistance, reconstruct the question, no silent assumptions, prefer enforcement),
+  the review and consolidation steps in Finishing, Working agreement, Maintainer preferences, Protected areas, Names
+  and terms, Engineering conventions, Environments, and Run and verify. Every existing rule is kept. The heading stays
+  "Layout" because `tools/check_docs.py` validates that table's paths.
+- The maintainer's answers: direct-to-master, agents commit and push only on request; adopt the Manifold writing rule;
+  confirm before any SCI Companion GUI action, save-breaking change, release zip, or message-text change; report
+  result, evidence, then gaps.
+- Removed the em dashes from the live docs (DECISIONS, ROADMAP, ALPHA_PLAYTESTING). Added a Session owner line to
+  current state. Q-003 records the unknown helper build command. Moved session 51 to the archive.
+
+**Decisions:** none.
+
+**Verified:** `python3 tools/check_docs.py`: 0 errors, 0 warnings in 18 files. Paths named in the new sections exist
+(`LB2/997.VOC`, `LB2/src/rm750.sc`, `package_patch.py --mirror`).
+
+**Not verified:** No game files changed; no boot test needed.
+
+**Left undone:** Manifold Tier 3 (HANDOFF, ARCHITECTURE, TESTING, SECURITY, CONTRIBUTING structure).
+
+**Next session should start with:** the maintainer's retests (Next steps 1), or Manifold Tier 3.
+
 ### Session 60: 2026-11-08: Manifold Tier 1 Adoption
 
 **Contributor:** Claude Code and maintainer

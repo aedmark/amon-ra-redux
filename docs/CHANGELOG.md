@@ -6,6 +6,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-30
+
+### Added
+- Added Act 5 killer Look and Talk narrator lines during the chase sequence (`rm420`, `rm430`, `rm460`, `420.MSG` noun `99`).
+- Added the `rm750` `local3 = 11` inquest verdict branch and `750.MSG (3, 0, 11, 1)` for collecting all 9 core items while giving wrong answers.
+- Added one-line `Q1`–`Q16` and motive popup headers (`addText:`) to the Act 6 inquest prompts in `rm750`.
+- Added lit doorway Magnifier responses (`verb 8`) on `furnaceExit` and `tRexExit` in `rm740`.
+- Added a Hand response for coal-covered Steve in `720.MSG (21, 4, 0, 1)`.
+
+### Changed
+- Made barging into Yvette's office after eavesdropping optional (`rm510` `sListenToYvetteAndSteve` disposes instead of forcing `eastDoor`).
+- Rewrote Yvette and Laura's dialogue about Ernie and Steve (`1550.MSG` `(4, 0, 0, 2)`, `(4, 0, 0, 3)`, `(4, 0, 0, 12)`–`(4, 0, 0, 14)`).
+- Updated the Dagger epilogue disappearance wording (`785.MSG` `(19, 0, 4, 1)` and `(19, 0, 3, 1)`).
+- Updated Hand responses for Ernie's head and left arm (`420.MSG` `(24, 4, 0, 1)` and `(15, 4, 0, 1)`).
+- Updated coal-covered Steve's Look line (`720.MSG (21, 1, 1, 1)`) so it does not spoil his identity before uncovering him.
+- Forwarded Hand on `meatLocker` to `fridgeDoor` in `rm630`.
+- Added `approachVerbs: 1 4 21 22` on `cable` and forwarded Dagger/Wire Cutters (`21`/`22`) from `ties` to `cable` in `rm460`.
+- Expanded `snake` click bounds to `(110, 68)`–`(134, 92)` and fixed `setScale:` during `sUnlockCase` in `rm700`.
+
+### Fixed
+- Removed Act 5 `(gTheIconBar disable: 7)` save/restore lockouts in `rm715`, `rm730`, and `rm740` (P1-02).
+- Added a blocking `Polygon` around Act 4 `aHeimlich` in `rm650`.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added

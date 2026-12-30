@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The Dagger of Amon Ra: Redux v0.1.0 modernization patch for Laura Bow II (DOS floppy v1.000).">
+  <meta name="description" content="The Dagger of Amon Ra: Redux v0.1.1 modernization patch for Laura Bow II (DOS floppy v1.000).">
   <meta name="theme-color" content="#17120d">
   <title>The Dagger of Amon Ra: Redux</title>
   <style>
@@ -407,7 +407,7 @@
   <div class="top-rule"></div>
 
   <header>
-    <p class="eyebrow">Sierra SCI 1.1 Modernization Patch &middot; Release v0.1.0</p>
+    <p class="eyebrow">Sierra SCI 1.1 Modernization Patch &middot; Release v0.1.1</p>
     <h1>The Dagger of Amon Ra: Redux</h1>
     <p class="subtitle">
       A definitive modernization patch for Laura Bow II (1992 DOS floppy v1.000). Redux fixes softlocks, crashes,
@@ -415,7 +415,7 @@
       and mystery.
     </p>
     <div class="cta-row">
-      <a class="button button-primary" href="https://github.com/aedmark/amon-ra-redux/releases/tag/v0.1.0">Download v0.1.0 Patch</a>
+      <a class="button button-primary" href="https://github.com/aedmark/amon-ra-redux/releases/tag/v0.1.1">Download v0.1.1 Patch</a>
       <a class="button button-secondary" href="alpha-playtest.html">Playtesting Guide</a>
     </div>
     <nav class="nav-links" aria-label="Primary documentation">
@@ -431,11 +431,11 @@
   <main>
     <div class="stats-bar" aria-label="Release at a glance">
       <div class="stat">
-        <span class="stat-value">v0.1.0</span>
+        <span class="stat-value">v0.1.1</span>
         <span class="stat-label">Current Release</span>
       </div>
       <div class="stat">
-        <span class="stat-value">485</span>
+        <span class="stat-value">486</span>
         <span class="stat-label">Loose Patch Files</span>
       </div>
       <div class="stat">
@@ -475,7 +475,7 @@
     <section id="install" class="panel">
       <h2>How to Apply the Patch</h2>
       <p>
-        The release package <code>LB2-Redux-v0.1.0.zip</code> contains 485 loose patch files plus
+        The release package <code>LB2-Redux-v0.1.1.zip</code> contains 486 loose patch files plus
         <code>WALKTHROUGH.md</code>. Keep an untouched backup of your original game folder.
       </p>
       <ol class="steps">
@@ -491,7 +491,7 @@
         <li>
           <span class="step-num">2</span>
           <div>
-            <strong>Extract <code>LB2-Redux-v0.1.0.zip</code></strong> into the copied game folder, replacing
+            <strong>Extract <code>LB2-Redux-v0.1.1.zip</code></strong> into the copied game folder, replacing
             existing files when prompted. On Linux (case-sensitive filesystems), make sure any existing lowercase files
             in your copy are uppercased first so Redux's uppercase patches replace them cleanly:
             <pre><code>for f in *; do mv -n -- "$f" "$(printf '%s' "$f" | tr a-z A-Z)"; done</code></pre>
@@ -519,7 +519,7 @@
       <h2>Changes &amp; Fixes to Look For</h2>
       <p>
         Redux spans the entire game from Act 1 through the Act 6 inquest, consolidating every modernization shipped
-        across <strong>v0.01-alpha through v0.1.0</strong>. For release-by-release notes see
+        across <strong>v0.01-alpha through v0.1.1</strong>. For release-by-release notes see
         <a href="CHANGELOG.md">CHANGELOG.md</a>, and for technical What/How/Why documentation see the
         <a href="manual/manual.html">3x Manual</a>.
       </p>
@@ -528,11 +528,11 @@
         <div class="fix-card">
           <h3>Interface, Saves &amp; Copy Protection</h3>
           <ul>
-            <li><strong>Unrestricted Save &amp; Load:</strong> Enables saving and restoring across all screens, including the Act 5 chase sequence.</li>
+            <li><strong>Unrestricted Save &amp; Load:</strong> Enables saving and restoring across all screens, including removing Act 5 chase lockouts in <code>rm715</code>, <code>rm730</code>, and <code>rm740</code>.</li>
             <li><strong>Save-slot fix (<code>Script 990</code>):</strong> Saving a new game no longer overwrites the previous slot. The title screen restore option now reads "Resume Case."</li>
             <li><strong>Copy-protection quiz removed:</strong> Crodfoller no longer quizzes Laura on Egyptology, and Acts 3 and 5 begin without the hieroglyph screen.</li>
             <li><strong>Notebook topic tracking:</strong> Answered topics appear in grey (reopening when a victim dies or a new act starts); non-hieroglyph Misc clues sort ahead of hieroglyphs; repeated guestbook reads no longer corrupt the People list or crash with <code>Error 5</code>.</li>
-            <li><strong>Expanded hotspots:</strong> Enlarged click targets on the Ankh medallion, Carrington's bookcase, intercom buttons, skeleton key glint, Snake Oil jar, and the <code>rm510</code> <code>eastDoor</code> seam.</li>
+            <li><strong>Expanded hotspots:</strong> Enlarged click targets on the Ankh medallion, Carrington's bookcase, intercom buttons, skeleton key glint, Snake Oil jar, the <code>rm510</code> <code>eastDoor</code> seam, and the <code>rm700</code> snake (plus <code>sUnlockCase</code> scaling fix).</li>
             <li><strong>Act-break frame:</strong> Grade narration displays on the native gold Art Deco frame rather than the skull-and-crossbones backdrop, and the intro no longer triggers a startup F-grade.</li>
           </ul>
         </div>
@@ -553,15 +553,15 @@
             <li><strong>Streamlined Act 1:</strong> Press pass is the sole milestone for the dirty cab and claim ticket; the sleeping man clears on Look, Chat, or Ask (<code>rm280</code>); O'Flaherty hints at his hunger (<code>290.MSG</code>); the clean cabbie greets Laura by name after her first ride; taxi lengths are tuned (<code>rm250</code>); speakeasy barflies have unique replies.</li>
             <li><strong>Act 2 guestbook podium:</strong> Replaces the invisible all-cast notebook grant with an inspectable, signable benefit register beside Heimlich (unspoiled cast, reachable Heimlich scars Magnifier). Steve's 7:30 rotunda meeting now lines both characters up facing each other.</li>
             <li><strong>Living Act 3 cast &amp; schedules:</strong> Museum actors pause travel during dialogue and resume afterward; O'Riley stays available past 10:15 pm and patrols <code>430</code> and <code>448</code> (staying out of <code>450</code>/<code>454</code>); Carrington and Olympia follow their authored rounds; the Countess starts in <code>500</code>; Yvette strolls <code>510</code> only after 11:15 pm and stays off-floor once found in Ernie's office (<code>Flag 18</code> or <code>Flag 154</code>).</li>
-            <li><strong>Fair traversal &amp; clear hints:</strong> Safe dark-stairwell threshold warning plus bulb-swap narration (<code>rm530</code>); Olympia's skull opens the passage without forcing entry (<code>rm520</code>); auto-lit secret-passage lantern (<code>rm666</code>); red-X empty Snake Oil cel and one-click lab refill (<code>rm610</code>); auto-collected Watney's File (<code>rm560</code>) and Heimlich's Garter (<code>rm650</code>, shelf opens on Look/Hand/Magnifier); <code>rm600</code> proximity eavesdrop cue; <code>rm430</code> wire-cutters shortcut; <code>rm550</code> unlit-lamp carbon-paper hint.</li>
+            <li><strong>Fair traversal &amp; clear hints:</strong> Safe dark-stairwell threshold warning plus bulb-swap narration (<code>rm530</code>); Olympia's skull opens the passage without forcing entry (<code>rm520</code>); auto-lit secret-passage lantern (<code>rm666</code>); red-X empty Snake Oil cel and one-click lab refill (<code>rm610</code>); auto-collected Watney's File (<code>rm560</code>) and Heimlich's Garter (<code>rm650</code>, shelf opens on Look/Hand/Magnifier, Act 4 <code>aHeimlich</code> collision polygon); optional <code>rm510</code> barge-in after eavesdropping; <code>rm630</code> locker Hand forwarding; <code>rm600</code> proximity eavesdrop cue; <code>rm430</code> wire-cutters shortcut; <code>rm550</code> unlit-lamp carbon-paper hint.</li>
           </ul>
         </div>
 
         <div class="fix-card wine">
           <h3>Act 5 Fallbacks &amp; Restored Content</h3>
           <ul>
-            <li><strong>Diegetic coal-chute fallbacks (<code>rm720</code>):</strong> Places Steve's Work Boot beside the coal bin if missing, adds a two-step Hand shake-then-comic-<code>"SLAP!"</code> wake-up without smelling salts (with an ending callback in <code>rm775</code>), and prevents accidental Cheese waste on Steve or without a warning before the rats (<code>rm740</code>).</li>
-            <li><strong>Intentional crane choice (<code>rm460</code> / <code>deathRoom</code>):</strong> Reaching the crane without Wire Cutters or the Dagger triggers a two-step joke interaction and a custom death hint rather than a silent handout.</li>
+            <li><strong>Diegetic coal-chute fallbacks (<code>rm720</code>):</strong> Places Steve's Work Boot beside the coal bin if missing, adds a two-step Hand shake-then-comic-<code>"SLAP!"</code> wake-up without smelling salts (with an ending callback in <code>rm775</code>), updates coal-covered Steve's Look (non-spoiler) and Hand lines (<code>720.MSG</code>), and prevents accidental Cheese waste on Steve or without a warning before the rats (<code>rm740</code>, plus lit doorway Magnifier responses).</li>
+            <li><strong>Intentional crane choice &amp; chase replies (<code>rm460</code> / <code>deathRoom</code>):</strong> Reaching the crane without Wire Cutters or the Dagger triggers a two-step joke interaction and a custom death hint rather than a silent handout; adds <code>cable</code> approach verbs and <code>ties</code> Dagger/Cutters forwarding, plus Act 5 killer Look/Talk narrator lines (<code>rm420</code>, <code>rm430</code>, <code>rm460</code>, <code>420.MSG</code>).</li>
             <li><strong>Restored Rameses Dagger scene (<code>rm715</code>):</strong> Re-enables Rameses Najeer's unused ceremonial-room Dagger reaction with a short interactive window after the cult bows and his rewritten non-lisp confrontation.</li>
           </ul>
         </div>
@@ -571,7 +571,7 @@
           <ul>
             <li><strong>Acts 1–6 dialogue pass:</strong> Replaces phonetic caricature and excessive shouting with distinct, readable period voices across Lo Fat, O'Flaherty, O'Riley, Ziggy (restored stool-pigeon swagger), Yvette, Rameses (no written lisp), Heimlich, the Countess (phrasing over all-caps), Olympia, Tut, and the Coroner.</li>
             <li><strong>Late-1926 accuracy sweep:</strong> Replaces Pippi Longstocking with Dickens' Pip, distinguishes the experimental 1926 transatlantic radiotelephone from 1927 commercial service, identifies <em>The Sun Also Rises</em> as newly published, and cleans <code>Andrea Doria</code>, <code>Ruhmkorf</code>, Prohibition notice, Olympia's white dress, Dr. Moribund, Biff, Crodfoller, and Old Masters lines.</li>
-            <li><strong>Plot &amp; state continuity:</strong> Fixes premature familiarity for six museum characters, gates Steve's romance on an Act 1 conversation, removes the Dagger from inventory and notebook when given to O'Riley, prevents Ziggy's premature Countess bluff, adds Dr. Smith's ankh/Dagger and Carrington's Dagger reactions, adds Ernie's three-beat missing-mustache gag, and adds Lo Fat's Evening Gown reply.</li>
+            <li><strong>Plot &amp; state continuity:</strong> Fixes premature familiarity for six museum characters, gates Steve's romance on an Act 1 conversation, removes the Dagger from inventory and notebook when given to O'Riley, updates Dagger epilogue wording (<code>785.MSG</code>), prevents Ziggy's premature Countess bluff, adds Dr. Smith's ankh/Dagger and Carrington's Dagger reactions, adds Ernie's three-beat missing-mustache gag and head/arm Hand lines (<code>420.MSG</code>), revises Yvette and Laura's Ernie/Steve exchange (<code>1550.MSG</code>), and adds Lo Fat's Evening Gown reply.</li>
           </ul>
         </div>
 
@@ -580,7 +580,7 @@
           <ul>
             <li><strong>Tiered evidence requirements (<code>rm750</code>):</strong> Splits the 13 items into <strong>9 core required items</strong> (Dagger, Watney's File, Red Hair, Pocket Watch, Wire Cutters, Carbon Paper, Bifocals, Grapes, Animal Hairs) and <strong>4 optional/bonus items</strong> (Ankh Medallion, Pippin's Notepad, Yvette's Shoe, Garter), so missing planted clues does not tank the verdict.</li>
             <li><strong>Evidence review &amp; Special Commendation:</strong> Recognizes the Ankh, Pippin's Notepad, and bloody footprint + Yvette's Shoe as framing/timeline clues (awarding 3 bonus insight points), and grants a <strong>Special Commendation</strong> recommending Laura for a Police Commissioner's citation when all 4 bonus items plus the footprint accompany a winning inquest.</li>
-            <li><strong>Accurate fail-state feedback (<code>750.MSG</code>):</strong> Replaces misleading scene-tampering scoldings with clear admonishments about missing physical proof.</li>
+            <li><strong>Accurate fail-state feedback (<code>750.MSG</code>):</strong> Replaces misleading scene-tampering scoldings with clear admonishments about missing physical proof, adds a dedicated verdict line when all 9 core items are collected with wrong answers (<code>local3 = 11</code>), and adds one-line <code>Q1</code>&ndash;<code>Q16</code> and motive headers to inquest prompts.</li>
             <li><strong>Decoupled quiz &amp; fair scoring:</strong> Decouples Dagger recovery from theft-quiz answers at the epilogue, separates required findings (Q1–Q11) from optional bonus inquiries (Q12–Q16), and updates act-grade divisors to attainable Redux totals (<code>5/13/38/48/51</code>, raw max <code>54</code>).</li>
           </ul>
         </div>
@@ -596,10 +596,10 @@
     <section class="panel">
       <h2>Documentation &amp; Downloads</h2>
       <div class="doc-links">
-        <a class="doc-card" href="https://github.com/aedmark/amon-ra-redux/releases/tag/v0.1.0">
+        <a class="doc-card" href="https://github.com/aedmark/amon-ra-redux/releases/tag/v0.1.1">
           <span class="badge">Release</span>
-          <h3>v0.1.0 Patch Zip</h3>
-          <p>Download <code>LB2-Redux-v0.1.0.zip</code> (485 patch files + walkthrough, zero Sierra assets).</p>
+          <h3>v0.1.1 Patch Zip</h3>
+          <p>Download <code>LB2-Redux-v0.1.1.zip</code> (486 patch files + walkthrough, zero Sierra assets).</p>
         </a>
         <a class="doc-card" href="alpha-playtest.html">
           <span class="badge">Checklist</span>
