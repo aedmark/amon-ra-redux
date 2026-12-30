@@ -8,7 +8,10 @@ own retail floppy copy; no Sierra files are distributed (D-047).
 
 ## Documentation and roadmap
 
-- **Alpha playtesting:** [docs/ALPHA_PLAYTESTING.md](docs/ALPHA_PLAYTESTING.md) (install, checklists, report template)
+- **Homepage:** [docs/index.html](docs/index.html) (overview, install steps, and v0.1.0 fix highlights).
+- **Release:** [v0.1.0](https://github.com/aedmark/amon-ra-redux/releases/tag/v0.1.0) (patch-only zip with `WALKTHROUGH.md`).
+- **Walkthrough:** [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) (optimized perfect-run route and Act 6 inquest answers).
+- **Playtesting:** [docs/ALPHA_PLAYTESTING.md](docs/ALPHA_PLAYTESTING.md) (install, checklists, report template)
   and the self-contained [playtest page](docs/alpha-playtest.html).
 - **3x manual:** [docs/manual/manual.html](docs/manual/manual.html), What/How/Why for every fix.
 - **Roadmap:** [docs/ROADMAP.md](docs/ROADMAP.md). **Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

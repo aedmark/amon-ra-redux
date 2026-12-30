@@ -15,7 +15,8 @@ its `VERSION` file starts with `1.000`, and Sierra's own patch files (`0.SCR`, `
 
 1. Copy your installed game to a new directory and keep the original as an untouched backup. Do not patch a copy that
    already holds another Redux build or other mods.
-2. Extract `LB2-Redux-v0.10.zip` into that directory, replacing the existing files when asked.
+2. Extract `LB2-Redux-v0.1.0.zip` into that directory, replacing the existing files when asked. (The zip also
+   includes `WALKTHROUGH.md`.)
    - On Windows and macOS, ordinary extraction is fine.
    - On Linux, file names are case-sensitive. Redux's files have uppercase names, as on Sierra's disks, so they
      replace a copy installed from those disks. If any of your copy's file names are lowercase, uppercase them first,
@@ -34,6 +35,23 @@ its `VERSION` file starts with `1.000`, and Sierra's own patch files (`0.SCR`, `
 
 If launching manually in DOSBox-X, mount the patched game directory as drive C and run `SCIDHUV.EXE`. Repository
 users can run `./tools/run_dosbox.sh` from the project root.
+
+## What's new in v0.1.0
+
+- **Act 6 inquest overhaul (`rm750`, `750.MSG`):** Splits the 13 evidence items into 9 core required items and 4
+  optional/bonus items (`Ankh Medallion`, `Pippin's Notepad`, `Yvette's Shoe`, `Garter`). Collecting all 4 bonus items
+  plus the bloody footprint on top of a winning inquest unlocks a **Special Commendation**. Fail-state lines now cite
+  missing physical proof rather than scene tampering.
+- **Heimlich's Garter QoL (`rm650`):** Bookshelf section `shelf6b` opens on Look, Hand, and Magnifier, and the Garter
+  auto-collects when closing `inOpenBook` or `inGarter`.
+- **Includes `v0.12-alpha` and `v0.11-alpha`:** Fixed `rm440` Countess and `aORiley` Dagger `Error 4` crashes,
+  `rm510` `eastDoor` 3px polygon seam, `rm450` 2-second `meetingTimer` leak, Act 4/5 softlocks (`rm520`, `rm454`),
+  auto-lit secret-passage lantern (`rm666`), diegetic Act 5 coal-chute fallbacks (`rm720`), restored Rameses Dagger
+  confrontation (`rm715`), O'Riley `430`/`448` patrol, Countess Act 3 start in `500`, Yvette gated against Ernie's
+  office (`Flag 18`/`Flag 154`), `rm600` north-door proximity cue, bulb narration (`rm530`), carbon-paper lamp hint
+  (`550.MSG`), Lo Fat Evening Gown reply (`270.MSG`), taxi ride pacing (`rm250`), and the 1926 anachronism sweep.
+
+Saves from earlier alphas may not restore cleanly; please start a new game.
 
 ## What's new in v0.10
 
@@ -291,7 +309,7 @@ existing report first, but add your save or reproduction details when they provi
 Please use this template:
 
 ```text
-Alpha build: v0.10
+Release build: v0.1.0
 Environment: DOSBox-X version / ScummVM version / other
 Operating system:
 Act and location:

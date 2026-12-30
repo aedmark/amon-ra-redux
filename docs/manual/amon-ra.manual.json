@@ -15,7 +15,7 @@
     ]
   },
   "theme": {
-    "icon": "\u2625"
+    "icon": "☥"
   },
   "sections": [
     {
@@ -248,7 +248,9 @@
             "points": [
               "Skeleton key glint: In Room 440 (Armor Room), expand feature paintingKey bounding box from 2x2 pixels to a generous 16x16 pixel zone matching the visual glint cel.",
               "Intercom buttons: In Room 400/420, expand button feature rectangular bounds and assign distinct click regions for each button row.",
-              "Poetry book: In Room 230 (Office/Library), enlarge the desk book polygon so clicks on the book spine and edges register reliably."
+              "Poetry book: In Room 230 (Office/Library), enlarge the desk book polygon so clicks on the book spine and edges register reliably.",
+              "Rodin Room eastDoor seam (rm510 / 510.HEP): Adjusted eastDoor approach coordinates from (309, 163) to (305, 170) so using the glass on Yvette's door does not wedge Laura in the 3px polygon seam.",
+              "Heimlich's Garter bookshelf (rm650): Enabled Look, Hand, and Magnifier on shelf6b (local2 = 6) and auto-collected the Garter on closing inOpenBook or inGarter."
             ]
           },
           "why": "Pixel hunting on a 320x200 canvas is tedious and unrewarding. Clues and interactable objects should reward deductive reasoning rather than random cursor clicking across every pixel.",
@@ -518,7 +520,8 @@
             "In module 270, replace Lo Fat's postwar Pippi Longstocking misunderstanding with Pip from Dickens' Great Expectations and adjust the follow-up line.",
             "In module 250, identify the New York-London exchange as an experimental two-way radiotelephone conversation, accurately distinguishing it from commercial service introduced in 1927.",
             "In module 310, have Laura explicitly identify The Sun Also Rises as Hemingway's newly published novel.",
-            "Audit the effective text layer across all 103 message modules so loose overrides are substituted for the corresponding archived modules before checking obsolete strings."
+            "Audit the effective text layer across all 103 message modules so loose overrides are substituted for the corresponding archived modules before checking obsolete strings.",
+            "In v0.11-alpha and v0.12-alpha, sweep remaining 1926 anachronisms and continuity slips across Acts 1 through 4 (Prohibition notice, Olympia in white, Dr. Moribund, Biff, Crodfoller, Pippin, Ernie's three-beat mustache gag, Lo Fat's Evening Gown reply in 270.MSG, and carbon-paper unlit-lamp hint in 550.MSG)."
           ],
           "why": "The 1926 period setting is central to the game's atmosphere. Following its internal late-year evidence avoids replacing one apparent anachronism with another and preserves a genuine 1926 communications milestone.",
           "evidence": [
@@ -879,7 +882,7 @@
         {
           "id": "p3-01-dead-man-walking-prevention",
           "title": "P3-01: Dead Man Walking Prevention (Retired, D-055)",
-          "summary": "The non-diegetic Act 5 supply audit in Main.sc (D-005) was removed to preserve Sierra's intentional softlocks; unfair traps are handled individually.",
+          "summary": "The non-diegetic Act 5 supply audit in Main.sc (D-005) was removed (D-055); Act 5's coal chute gained diegetic fallbacks in rm720 while the crane room stays an intentional choice.",
           "tags": [
             "softlock",
             "puzzles",
@@ -890,8 +893,9 @@
           "how": {
             "lead": "Removed the guarded audit block from LB2::newRoom in LB2/src/Main.sc:",
             "points": [
-              "Deleted the flag-123 block that called (gEgo get: -1 ...) for items 10, 14, and 16 and reset global150 to 4.",
-              "Kept 0.HEP and method-table offsets unchanged so existing saves remain compatible.",
+              "Deleted the flag-123 block from LB2/src/Main.sc that called (gEgo get: -1 ...) for items 10, 14, and 16 and reset global150 to 4, freeing Flag 123 (now used by rm600's north-door cue lock).",
+              "Added diegetic fallbacks in rm720 (D-056): Steve's Work Boot beside the coal bin and a two-step shake-then-comic-\"SLAP!\" wake-up without smelling salts (with an ending callback in rm775), plus Cheese waste guards in rm720 and rm740.",
+              "Kept the crane room without Wire Cutters or Dagger as an intentional softlock choice with a two-step joke and custom death hint in rm460/deathRoom.",
               "Preserved P3-02 (D-016) snake oil empty-state feedback and single-action laboratory refills."
             ]
           },
@@ -995,7 +999,7 @@
         {
           "id": "p3-04-unfair-deaths-warnings",
           "title": "P3-04: Unfair Deaths & Secret Passage Warning Mechanic",
-          "summary": "Stops Laura safely at the dark eastern-tower stairwell and repeats its existing warning before she can fall.",
+          "summary": "Stops Laura safely at the dark eastern-tower stairwell with bulb-replacement narration, and auto-lights the lantern in rm666 when Laura carries it.",
           "tags": [
             "fair-play",
             "player-death",
@@ -1004,19 +1008,36 @@
           ],
           "what": "Prevents Script 530's unannounced stairwell death by stopping Laura at the north threshold while the bulb is out, moving her back to safety, and displaying the same treacherous-staircase description exposed by the dark passage's Look handler.",
           "how": [
-            "In Script 530's room-boundary handler, redirect boundary signal 8 plus blown-bulb flag 32 from sFallStairs to sWarnDarkStairs.",
-            "Freeze input, move Laura back to y=165, display existing message tuple noun 11 / verb 1 / condition 2, then restore control.",
-            "Preserve item 23, the replacement light bulb, as the intended solution and leave the original lit traversal unchanged; item 15 is not accepted because its timer intentionally disables the lantern below room 730."
+            "In Script 530's room-boundary handler, redirect boundary signal 8 plus blown-bulb flag 32 from sFallStairs to sWarnDarkStairs, moving Laura back to y=165 with the existing staircase warning.",
+            "In rm530 sReplaceLightBulb state 6, narrate replacing the burned-out bulb with the spare bulb via 530.MSG (14, 4, 6, 1, 99).",
+            "In rm666::init, automatically turn on the lantern (cel 1, cursor 88) when (gEgo has: 15) holds so the dark-passage music (56), bat loop (53), and scream (82) only trigger without the lantern; stop sFX/sFX2 in rm666::doit as a fallback.",
+            "In rm450::newRoom and sEgoLeaveSouth state 0, restore meetingTimer to 900 seconds when leaving before the 2-second countdown fires so Tut's 10:15 pm meeting is not consumed in rm454 or rm448."
           ],
           "why": "Sudden untelegraphed insta-deaths violate core adventure game fairness principles, forcing trial-and-error play.",
           "evidence": [
             {
               "label": "Stairwell Source",
-              "target": "LB2/src/ScrewInBulb.sc"
+              "target": "LB2/src/rm530.sc"
             },
             {
               "label": "Compiled Stairwell Patch",
               "target": "LB2/530.SCR"
+            },
+            {
+              "label": "Secret Passage Source",
+              "target": "LB2/src/rm666.sc"
+            },
+            {
+              "label": "Compiled Secret Passage Patch",
+              "target": "LB2/666.SCR"
+            },
+            {
+              "label": "Egyptian Room Source",
+              "target": "LB2/src/rm450.sc"
+            },
+            {
+              "label": "Compiled Egyptian Room Patch",
+              "target": "LB2/450.SCR"
             }
           ],
           "related": [
@@ -1062,7 +1083,7 @@
         {
           "id": "p3-06-npc-wander-stabilization",
           "title": "P3-06: NPC Wander Mechanic Stabilization",
-          "summary": "Pauses museum NPC travel during dialogue, resumes the same route afterward, and extends O'Riley's availability in Acts 3 and 4.",
+          "summary": "Pauses museum NPC travel during dialogue, stabilizes Act 3 patrols (O'Riley in 430/448, Countess starting in 500, Yvette gated against Ernie's office), and fixes Error 4 crashes in rm440 and aORiley.",
           "tags": [
             "npcs",
             "wandering",
@@ -1073,10 +1094,11 @@
           "how": {
             "lead": "Coordinates Script 90's museum actors, travel controller, message callback, and Script 22 clock event:",
             "points": [
-              "Route every museum-actor message through a wrapper that locks the selected actor and stops its active mover.",
-              "Prevent TravelToRoom from advancing while locked; on dismissal, clear the lock and re-enter its current state so the same fixed or random route resumes.",
-              "Skip O'Riley's 10:15 removal while global123 is Act 3 or Act 4, retaining the original removal behavior in other acts.",
-              "Give the lock flag and the locking say method their own selectors (681 inConversation, 682 sayAndHold) instead of reusing vanilla's Rotunda conversation selectors 667 and 668 (D-039)."
+              "Route every museum-actor message through sayAndHold (selector 682) using inConversation (selector 681) so TravelToRoom pauses during dialogue and resumes the same route afterward.",
+              "Restrict O'Riley's Act 3 patrol to rooms 430 and 448 (staying out of 450 and 454) and ignore same-room wander calls so entering his room does not abort his walk or reset his pause timer.",
+              "Start the Countess in room 500 instead of 420 at the start of Act 3 so she does not overlap Watney's walk path (rm370).",
+              "Keep Yvette off the floor before 11:15 pm ($b102) and permanently off the floor once Laura has found her in Ernie's office by listening at rm610 eastDoor (Flag 154) or entering rm640 (Flag 18) (MuseumRgn, rm510).",
+              "Clear rm440Door's caller before disposing Script 441 in sCountessMeeting, and reset gTheIconBar curIcon and cursor to Walk when giving O'Riley the Dagger (MuseumRgn), fixing both vanilla Error 4 crashes."
             ]
           },
           "why": "Having suspects walk away off-screen in the middle of crucial testimony breaks immersion and wastes player time tracking them down again.",
@@ -1141,7 +1163,7 @@
         {
           "id": "p4-02-evidence-red-herrings",
           "title": "P4-02: Evidence Validity, Red Herrings & Inquest Reconciliation",
-          "summary": "Integrates planted red-herring evidence logically into the inquest without penalizing players.",
+          "summary": "Separates the Act 6 inquest into 9 core required items and 4 optional/bonus items (with a Special Commendation for collecting all 13 plus the bloody footprint), and fixes misleading tampering feedback.",
           "tags": [
             "inquest",
             "evidence",
@@ -1150,11 +1172,13 @@
           ],
           "what": "Reconciles three canonical physical-evidence chains at the actual Script 750 inquest: the Ankh medallion, Pippin's appointment notepad, and the bloody high-heel footprint paired with Yvette's shoe. The source audit corrects the outline's mistaken identification of the carbon paper as Yvette's schedule.",
           "how": {
-            "lead": "Records the previously ephemeral footprint in Script 454 and adds a post-question evidence review to Script 750:",
+            "lead": "Updates Script 454, Script 650, Script 750, and 750.MSG so planted or contextual clues reward thorough players without blocking the best ending:",
             "points": [
-              "Opening the footprint inset sets unused, persistent score bit 179 without creating a duplicate inventory object or clue entry.",
-              "After question 16, independently recognize Ankh item 20, appointment-notepad item 21, and footprint bit 179 together with shoe item 30.",
-              "Explain that each clue contributes timeline or framing evidence rather than proving guilt, and award idempotent insight points through unused bits 180, 181, and 182."
+              "Require 9 core items in rm750 localproc_3: Dagger (11 or Flag 155), Watney's File (24 or Flag 183), Red Hair (27), Pocket Watch (7), Wire Cutters (10), Carbon Paper (29 or Flag 170), Bifocals (26), Grapes (31), and Animal Hairs (25).",
+              "Treat Ankh Medallion (20), Pippin's Notepad (21), Yvette's Shoe (30 paired with footprint Flag 179), and Heimlich's Garter (17) as optional bonus clues; keep idempotent insight points through bits 180, 181, and 182.",
+              "In sAfterQuestions state 4, display a SPECIAL COMMENDATION recommending Laura for a Police Commissioner's citation when local3 == 2 and all 4 bonus items plus Flag 179 are present.",
+              "Rewrite 750.MSG (3, 0, 3, 3), (3, 0, 4, 2), and (3, 0, 4, 3) to admonish Laura for missing physical evidence rather than scene tampering.",
+              "In rm650, open Wolf Heimlich's bookshelf section (shelf6b, local2 = 6) on Look, Hand, and Magnifier, and auto-collect Garter item 17 (clue 786, score Flag 153) when inOpenBook or inGarter closes (matching rm560's Watney's File)."
             ]
           },
           "why": "Thorough investigation should help the player distinguish planted evidence from a verdict. Reusing canonical item identities and the existing point-bit mechanism preserves save and inventory behavior while making the coroner respond to what Laura actually discovered.",
@@ -1174,6 +1198,14 @@
             {
               "label": "Compiled Coroner Inquest Patch",
               "target": "LB2/750.SCR"
+            },
+            {
+              "label": "Inquest Messages",
+              "target": "LB2/750.MSG"
+            },
+            {
+              "label": "Heimlich Office Source",
+              "target": "LB2/src/rm650.sc"
             }
           ],
           "related": [
@@ -1283,7 +1315,8 @@
               "Keep the authored F/D/C/B/A boundaries at 0–20, 21–40, 41–60, 61–80, and 81–100 percent.",
               "Skip grade-band selection while global123 is zero so the introduction neither displays nor consumes a grade message.",
               "Keep grade narration on picture 26's neutral gold Art Deco Act frame instead of replacing it with picture 780's skull-and-crossbones presentation.",
-              "Treat the three coroner-review awards as post-grade points, producing a final raw maximum of 54 without claiming they were available at the Act 5 break."
+              "Treat the three coroner-review awards as post-grade points, producing a final raw maximum of 54 without claiming they were available at the Act 5 break.",
+              "In v0.1.0, rm750 adds a non-score SPECIAL COMMENDATION when all 4 optional/bonus items and footprint Flag 179 accompany a winning inquest."
             ]
           },
           "why": "Vanilla divides perfect Act 3–5 scores by totals the player cannot reach, capping a flawless run at 86%, 81%, and 81%. It also advances the first F-message counter during the ungraded introduction because an unset local percentage reads as zero.",

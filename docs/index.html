@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Dagger of Amon Ra: Redux v0.1.0 modernization patch for Laura Bow II (DOS floppy v1.000).">
+  <meta name="theme-color" content="#17120d">
+  <title>The Dagger of Amon Ra: Redux</title>
+  <style>
+    :root {
+      --ink: #17120d;
+      --paper: #f0e4c5;
+      --paper-deep: #d9c794;
+      --gold: #c89a3d;
+      --gold-light: #f0cd74;
+      --teal: #174f4b;
+      --teal-light: #286f68;
+      --wine: #6d2430;
+      --muted: #6c5f46;
+      --shadow: rgba(23, 18, 13, .28);
+      --measure: 74rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(200, 154, 61, .05) 25%, transparent 25%) 0 0 / 28px 28px,
+        linear-gradient(315deg, rgba(200, 154, 61, .04) 25%, transparent 25%) 0 0 / 28px 28px,
+        #17120d;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    .top-rule {
+      height: 8px;
+      background: repeating-linear-gradient(90deg, var(--gold) 0 48px, var(--teal) 48px 96px, var(--wine) 96px 144px);
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      color: var(--paper);
+      text-align: center;
+      padding: 4.5rem 1.25rem 3.75rem;
+      border-bottom: 1px solid rgba(240, 205, 116, .45);
+    }
+
+    header::before,
+    header::after {
+      content: "";
+      position: absolute;
+      width: 15rem;
+      height: 15rem;
+      border: 1px solid rgba(200, 154, 61, .3);
+      transform: rotate(45deg);
+      top: -8rem;
+      pointer-events: none;
+    }
+
+    header::before { left: -7rem; }
+    header::after { right: -7rem; }
+
+    .eyebrow,
+    h1,
+    h2,
+    h3,
+    .button,
+    .nav-links a,
+    .badge,
+    .step-num,
+    .stat-label {
+      font-family: "Trebuchet MS", "Gill Sans", Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat {
+      background: var(--teal);
+      color: var(--paper);
+      border: 1px solid var(--gold);
+      border-bottom: 3px solid var(--gold-light);
+      padding: .95rem 1rem;
+      text-align: center;
+      box-shadow: 0 6px 18px var(--shadow);
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: .25rem;
+      font-size: .72rem;
+      color: var(--paper-deep);
+    }
+
+    .eyebrow {
+      margin: 0 0 .85rem;
+      color: var(--gold-light);
+      font-size: .82rem;
+    }
+
+    h1 {
+      margin: 0 auto;
+      max-width: 16ch;
+      font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: .08em;
+      color: var(--paper);
+    }
+
+    .subtitle {
+      margin: 1.25rem auto 2rem;
+      max-width: 44rem;
+      font-size: 1.08rem;
+      color: var(--paper-deep);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .button {
+      display: inline-block;
+      padding: .85rem 1.5rem;
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 700;
+      border: 2px solid var(--gold-light);
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    .button-primary {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .button-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .button-secondary {
+      background: rgba(23, 79, 75, .85);
+      color: var(--paper);
+      border-color: var(--gold);
+    }
+
+    .button-secondary:hover {
+      background: var(--teal-light);
+      transform: translateY(-1px);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .6rem 1.4rem;
+      font-size: .78rem;
+      color: var(--gold-light);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      border-bottom: 1px solid rgba(240, 205, 116, .4);
+      padding-bottom: 2px;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: var(--gold-light);
+    }
+
+    main {
+      max-width: var(--measure);
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3.5rem;
+    }
+
+    section.panel {
+      background: var(--paper);
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 26px var(--shadow);
+      padding: 2rem 2.2rem;
+      margin-bottom: 2rem;
+    }
+
+    section.panel h2 {
+      margin: 0 0 1rem;
+      padding-bottom: .5rem;
+      border-bottom: 2px solid var(--teal);
+      font-size: 1.25rem;
+      color: var(--teal);
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .pillar {
+      background: rgba(217, 199, 148, .42);
+      border-left: 4px solid var(--wine);
+      padding: 1rem 1.15rem;
+    }
+
+    .pillar h3 {
+      margin: 0 0 .45rem;
+      font-size: .88rem;
+      color: var(--wine);
+    }
+
+    .pillar p {
+      margin: 0;
+      font-size: .95rem;
+    }
+
+    .steps {
+      list-style: none;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 1rem;
+      align-items: start;
+      background: rgba(217, 199, 148, .35);
+      border: 1px solid rgba(200, 154, 61, .55);
+      padding: 1rem 1.15rem;
+    }
+
+    .step-num {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      background: var(--teal);
+      color: var(--gold-light);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .steps strong {
+      color: var(--ink);
+    }
+
+    pre {
+      margin: .65rem 0 0;
+      padding: .75rem 1rem;
+      background: var(--ink);
+      color: var(--gold-light);
+      overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: .86rem;
+      border-left: 3px solid var(--gold);
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: .88em;
+      background: rgba(23, 18, 13, .08);
+      padding: .1em .3em;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+    }
+
+    .fixes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .fix-card {
+      background: #f7efda;
+      border: 1px solid var(--gold);
+      border-top: 4px solid var(--teal);
+      padding: 1.2rem 1.35rem;
+    }
+
+    .fix-card.wine { border-top-color: var(--wine); }
+    .fix-card.gold { border-top-color: var(--gold); }
+
+    .fix-card h3 {
+      margin: 0 0 .7rem;
+      font-size: .92rem;
+      color: var(--ink);
+    }
+
+    .fix-card ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: .94rem;
+    }
+
+    .fix-card li {
+      margin-bottom: .45rem;
+    }
+
+    .callout {
+      margin-top: 1.25rem;
+      padding: .95rem 1.15rem;
+      background: rgba(109, 36, 48, .08);
+      border-left: 4px solid var(--wine);
+      font-size: .94rem;
+    }
+
+    .doc-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .doc-card {
+      display: block;
+      text-decoration: none;
+      background: #f7efda;
+      border: 1px solid var(--gold);
+      padding: 1rem 1.15rem;
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    .doc-card:hover {
+      background: var(--paper-deep);
+      transform: translateY(-1px);
+    }
+
+    .doc-card .badge {
+      display: inline-block;
+      font-size: .7rem;
+      color: var(--teal);
+      margin-bottom: .35rem;
+    }
+
+    .doc-card h3 {
+      margin: 0 0 .3rem;
+      font-size: .92rem;
+      color: var(--ink);
+    }
+
+    .doc-card p {
+      margin: 0;
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: var(--measure);
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      text-align: center;
+      color: var(--paper-deep);
+      font-size: .86rem;
+    }
+
+    footer a {
+      color: var(--gold-light);
+    }
+
+    @media (max-width: 640px) {
+      section.panel { padding: 1.4rem 1.2rem; }
+      .steps li { grid-template-columns: 2rem 1fr; gap: .75rem; }
+      .step-num { width: 2rem; height: 2rem; font-size: .85rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-rule"></div>
+
+  <header>
+    <p class="eyebrow">Sierra SCI 1.1 Modernization Patch &middot; Release v0.1.0</p>
+    <h1>The Dagger of Amon Ra: Redux</h1>
+    <p class="subtitle">
+      A definitive modernization patch for Laura Bow II (1992 DOS floppy v1.000). Redux fixes softlocks, crashes,
+      dialogue anachronisms, interface friction, and Act 6 inquest grading while preserving the original art, puzzles,
+      and mystery.
+    </p>
+    <div class="cta-row">
+      <a class="button button-primary" href="https://github.com/aedmark/amon-ra-redux/releases/tag/v0.1.0">Download v0.1.0 Patch</a>
+      <a class="button button-secondary" href="alpha-playtest.html">Playtesting Guide</a>
+    </div>
+    <nav class="nav-links" aria-label="Primary documentation">
+      <a href="#about">What It Is</a>
+      <a href="#install">How to Apply</a>
+      <a href="#changes">Changes &amp; Fixes</a>
+      <a href="WALKTHROUGH.md">Walkthrough</a>
+      <a href="manual/manual.html">3x Manual</a>
+      <a href="https://github.com/aedmark/amon-ra-redux">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="stats-bar" aria-label="Release at a glance">
+      <div class="stat">
+        <span class="stat-value">v0.1.0</span>
+        <span class="stat-label">Current Release</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">485</span>
+        <span class="stat-label">Loose Patch Files</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">v1.000</span>
+        <span class="stat-label">DOS Floppy Target</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">Acts 1–6</span>
+        <span class="stat-label">Full Modernization Pass</span>
+      </div>
+    </div>
+
+    <section id="about" class="panel">
+      <h2>What Redux Is</h2>
+      <p>
+        <em>The Dagger of Amon Ra: Redux</em> modernizes Sierra On-Line's DOS floppy v1.000 release of
+        <em>Laura Bow II</em> using modular loose patch overrides (<code>.SCR</code>, <code>.HEP</code>,
+        <code>.MSG</code>, and <code>.V56</code> files). No Sierra game files are distributed; you extract the patch
+        over your own legal floppy copy.
+      </p>
+      <div class="pillars">
+        <div class="pillar">
+          <h3>Floppy v1.000 Base</h3>
+          <p>Targets the retail DOS floppy v1.000 build (<code>VERSION</code> starts with <code>1.000</code>). The CD edition is a different build and is not compatible.</p>
+        </div>
+        <div class="pillar">
+          <h3>Native Interpreter</h3>
+          <p>Runs directly on Sierra's original <code>SCIDHUV.EXE</code> interpreter in DOSBox-X without replacing engine binaries or repacking <code>RESOURCE.000</code>.</p>
+        </div>
+        <div class="pillar">
+          <h3>Faithful Preservation</h3>
+          <p>Keeps the floppy edition's Art Deco visuals, core mystery, puzzles, and character arcs intact while repairing bugs and removing unfair friction.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="panel">
+      <h2>How to Apply the Patch</h2>
+      <p>
+        The release package <code>LB2-Redux-v0.1.0.zip</code> contains 485 loose patch files plus
+        <code>WALKTHROUGH.md</code>. Keep an untouched backup of your original game folder.
+      </p>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <strong>Copy your DOS floppy v1.000 install</strong> into a new folder. Confirm that <code>VERSION</code>
+            starts with <code>1.000</code> and that Sierra's retail patch files (such as <code>0.SCR</code> and
+            <code>90.SCR</code>) sit beside <code>RESOURCE.000</code>. Do not layer Redux on top of an older Redux
+            build or other mods.
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <strong>Extract <code>LB2-Redux-v0.1.0.zip</code></strong> into the copied game folder, replacing
+            existing files when prompted. On Linux (case-sensitive filesystems), make sure any existing lowercase files
+            in your copy are uppercased first so Redux's uppercase patches replace them cleanly:
+            <pre><code>for f in *; do mv -n -- "$f" "$(printf '%s' "$f" | tr a-z A-Z)"; done</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <strong>Launch <code>SCIDHUV.EXE</code> in DOSBox-X</strong> with the patched folder mounted as drive
+            <code>C:</code>. DOSBox-X is the reference target; ScummVM reports are welcome if labeled as ScummVM.
+          </div>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <div>
+            <strong>Start a new game.</strong> Old Sierra saves and saves from earlier Redux builds may contain stale
+            script state or altered heap layouts that bypass fixes or fail to restore. Keep rotating saves near the end
+            of each act.
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="changes" class="panel">
+      <h2>Changes &amp; Fixes to Look For</h2>
+      <p>
+        Redux spans the entire game from Act 1 through the Act 6 inquest, consolidating every modernization shipped
+        across <strong>v0.01-alpha through v0.1.0</strong>. For release-by-release notes see
+        <a href="CHANGELOG.md">CHANGELOG.md</a>, and for technical What/How/Why documentation see the
+        <a href="manual/manual.html">3x Manual</a>.
+      </p>
+
+      <div class="fixes-grid">
+        <div class="fix-card">
+          <h3>Interface, Saves &amp; Copy Protection</h3>
+          <ul>
+            <li><strong>Unrestricted Save &amp; Load:</strong> Enables saving and restoring across all screens, including the Act 5 chase sequence.</li>
+            <li><strong>Save-slot fix (<code>Script 990</code>):</strong> Saving a new game no longer overwrites the previous slot. The title screen restore option now reads "Resume Case."</li>
+            <li><strong>Copy-protection quiz removed:</strong> Crodfoller no longer quizzes Laura on Egyptology, and Acts 3 and 5 begin without the hieroglyph screen.</li>
+            <li><strong>Notebook topic tracking:</strong> Answered topics appear in grey (reopening when a victim dies or a new act starts); non-hieroglyph Misc clues sort ahead of hieroglyphs; repeated guestbook reads no longer corrupt the People list or crash with <code>Error 5</code>.</li>
+            <li><strong>Expanded hotspots:</strong> Enlarged click targets on the Ankh medallion, Carrington's bookcase, intercom buttons, skeleton key glint, Snake Oil jar, and the <code>rm510</code> <code>eastDoor</code> seam.</li>
+            <li><strong>Act-break frame:</strong> Grade narration displays on the native gold Art Deco frame rather than the skull-and-crossbones backdrop, and the intro no longer triggers a startup F-grade.</li>
+          </ul>
+        </div>
+
+        <div class="fix-card wine">
+          <h3>Stability, Softlocks &amp; Crash Fixes</h3>
+          <ul>
+            <li><strong><code>Error 4</code> crash fixes:</strong> Clears <code>rm440Door</code>'s caller before disposing Script 441 after the Countess leaves (<code>sCountessMeeting</code>), and resets the active icon and cursor to Walk when giving O'Riley the Dagger (<code>MuseumRgn</code>).</li>
+            <li><strong><code>rm630</code> &amp; <code>rm610</code> fixes:</strong> Repairs the back storeroom <code>Build Line Error</code> (<code>61.v56</code> encoding) and restores climbing vats in the preservation lab with Hand.</li>
+            <li><strong>Act 3, 4 &amp; 5 softlocks:</strong> Taking the Countess's grapes before smelling salts no longer ends Act 4 early (<code>rm520</code>), opening the mummy coffin in Act 2 no longer locks input in Act 5 (<code>rm454</code>), and leaving <code>rm450</code> before 2 seconds restores <code>meetingTimer</code> to 15 minutes so Tut's meeting is not consumed outside the room.</li>
+            <li><strong>Room &amp; class repairs:</strong> Fixes speakeasy and Egyptian room music transitions, front rotunda buffet collisions and doorway lintel priority, Wolf opening closed <code>rm440</code> doors, clock-chime icon-bar lock, Act 5 chase timer cleanup, dirty-cab invalid destination retry and ride-skip, Barney's cage speedrun skip, and <code>rm750</code> object slot alignment.</li>
+          </ul>
+        </div>
+
+        <div class="fix-card gold">
+          <h3>Act 1–4 Gameplay, Puzzles &amp; World Aliveness</h3>
+          <ul>
+            <li><strong>Streamlined Act 1:</strong> Press pass is the sole milestone for the dirty cab and claim ticket; the sleeping man clears on Look, Chat, or Ask (<code>rm280</code>); O'Flaherty hints at his hunger (<code>290.MSG</code>); the clean cabbie greets Laura by name after her first ride; taxi lengths are tuned (<code>rm250</code>); speakeasy barflies have unique replies.</li>
+            <li><strong>Act 2 guestbook podium:</strong> Replaces the invisible all-cast notebook grant with an inspectable, signable benefit register beside Heimlich (unspoiled cast, reachable Heimlich scars Magnifier). Steve's 7:30 rotunda meeting now lines both characters up facing each other.</li>
+            <li><strong>Living Act 3 cast &amp; schedules:</strong> Museum actors pause travel during dialogue and resume afterward; O'Riley stays available past 10:15 pm and patrols <code>430</code> and <code>448</code> (staying out of <code>450</code>/<code>454</code>); Carrington and Olympia follow their authored rounds; the Countess starts in <code>500</code>; Yvette strolls <code>510</code> only after 11:15 pm and stays off-floor once found in Ernie's office (<code>Flag 18</code> or <code>Flag 154</code>).</li>
+            <li><strong>Fair traversal &amp; clear hints:</strong> Safe dark-stairwell threshold warning plus bulb-swap narration (<code>rm530</code>); Olympia's skull opens the passage without forcing entry (<code>rm520</code>); auto-lit secret-passage lantern (<code>rm666</code>); red-X empty Snake Oil cel and one-click lab refill (<code>rm610</code>); auto-collected Watney's File (<code>rm560</code>) and Heimlich's Garter (<code>rm650</code>, shelf opens on Look/Hand/Magnifier); <code>rm600</code> proximity eavesdrop cue; <code>rm430</code> wire-cutters shortcut; <code>rm550</code> unlit-lamp carbon-paper hint.</li>
+          </ul>
+        </div>
+
+        <div class="fix-card wine">
+          <h3>Act 5 Fallbacks &amp; Restored Content</h3>
+          <ul>
+            <li><strong>Diegetic coal-chute fallbacks (<code>rm720</code>):</strong> Places Steve's Work Boot beside the coal bin if missing, adds a two-step Hand shake-then-comic-<code>"SLAP!"</code> wake-up without smelling salts (with an ending callback in <code>rm775</code>), and prevents accidental Cheese waste on Steve or without a warning before the rats (<code>rm740</code>).</li>
+            <li><strong>Intentional crane choice (<code>rm460</code> / <code>deathRoom</code>):</strong> Reaching the crane without Wire Cutters or the Dagger triggers a two-step joke interaction and a custom death hint rather than a silent handout.</li>
+            <li><strong>Restored Rameses Dagger scene (<code>rm715</code>):</strong> Re-enables Rameses Najeer's unused ceremonial-room Dagger reaction with a short interactive window after the cult bows and his rewritten non-lisp confrontation.</li>
+          </ul>
+        </div>
+
+        <div class="fix-card">
+          <h3>Dialogue, Continuity &amp; 1926 Period Polish</h3>
+          <ul>
+            <li><strong>Acts 1–6 dialogue pass:</strong> Replaces phonetic caricature and excessive shouting with distinct, readable period voices across Lo Fat, O'Flaherty, O'Riley, Ziggy (restored stool-pigeon swagger), Yvette, Rameses (no written lisp), Heimlich, the Countess (phrasing over all-caps), Olympia, Tut, and the Coroner.</li>
+            <li><strong>Late-1926 accuracy sweep:</strong> Replaces Pippi Longstocking with Dickens' Pip, distinguishes the experimental 1926 transatlantic radiotelephone from 1927 commercial service, identifies <em>The Sun Also Rises</em> as newly published, and cleans <code>Andrea Doria</code>, <code>Ruhmkorf</code>, Prohibition notice, Olympia's white dress, Dr. Moribund, Biff, Crodfoller, and Old Masters lines.</li>
+            <li><strong>Plot &amp; state continuity:</strong> Fixes premature familiarity for six museum characters, gates Steve's romance on an Act 1 conversation, removes the Dagger from inventory and notebook when given to O'Riley, prevents Ziggy's premature Countess bluff, adds Dr. Smith's ankh/Dagger and Carrington's Dagger reactions, adds Ernie's three-beat missing-mustache gag, and adds Lo Fat's Evening Gown reply.</li>
+          </ul>
+        </div>
+
+        <div class="fix-card gold">
+          <h3>Act 6 Inquest, Scoring &amp; Endings</h3>
+          <ul>
+            <li><strong>Tiered evidence requirements (<code>rm750</code>):</strong> Splits the 13 items into <strong>9 core required items</strong> (Dagger, Watney's File, Red Hair, Pocket Watch, Wire Cutters, Carbon Paper, Bifocals, Grapes, Animal Hairs) and <strong>4 optional/bonus items</strong> (Ankh Medallion, Pippin's Notepad, Yvette's Shoe, Garter), so missing planted clues does not tank the verdict.</li>
+            <li><strong>Evidence review &amp; Special Commendation:</strong> Recognizes the Ankh, Pippin's Notepad, and bloody footprint + Yvette's Shoe as framing/timeline clues (awarding 3 bonus insight points), and grants a <strong>Special Commendation</strong> recommending Laura for a Police Commissioner's citation when all 4 bonus items plus the footprint accompany a winning inquest.</li>
+            <li><strong>Accurate fail-state feedback (<code>750.MSG</code>):</strong> Replaces misleading scene-tampering scoldings with clear admonishments about missing physical proof.</li>
+            <li><strong>Decoupled quiz &amp; fair scoring:</strong> Decouples Dagger recovery from theft-quiz answers at the epilogue, separates required findings (Q1–Q11) from optional bonus inquiries (Q12–Q16), and updates act-grade divisors to attainable Redux totals (<code>5/13/38/48/51</code>, raw max <code>54</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="callout">
+        <strong>Design note:</strong> The retired non-diegetic Act 5 supply audit (<code>Main.sc</code>, D-055) is removed in
+        favor of the diegetic coal-chute fallbacks above; reaching the crane room without Wire Cutters or the Dagger
+        remains an intentional choice with an explicit hint.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Documentation &amp; Downloads</h2>
+      <div class="doc-links">
+        <a class="doc-card" href="https://github.com/aedmark/amon-ra-redux/releases/tag/v0.1.0">
+          <span class="badge">Release</span>
+          <h3>v0.1.0 Patch Zip</h3>
+          <p>Download <code>LB2-Redux-v0.1.0.zip</code> (485 patch files + walkthrough, zero Sierra assets).</p>
+        </a>
+        <a class="doc-card" href="alpha-playtest.html">
+          <span class="badge">Checklist</span>
+          <h3>Playtesting Guide</h3>
+          <p>Interactive checklist, install notes, and bug-report template for testers.</p>
+        </a>
+        <a class="doc-card" href="WALKTHROUGH.md">
+          <span class="badge">Guide</span>
+          <h3>Perfect-Run Walkthrough</h3>
+          <p>Optimized route, all core and bonus evidence items, and Act 6 inquest answers.</p>
+        </a>
+        <a class="doc-card" href="manual/manual.html">
+          <span class="badge">Technical</span>
+          <h3>3x Project Manual</h3>
+          <p>What, How, and Why documentation for every subsystem and modernization item.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <em>The Dagger of Amon Ra: Redux</em> &middot;
+      <a href="https://github.com/aedmark/amon-ra-redux">Source on GitHub</a> &middot;
+      <a href="CHANGELOG.md">Changelog</a>
+    </p>
+    <p>
+      Redux distributes only its own loose patch files and documentation. <em>The Dagger of Amon Ra</em> (1992) and all
+      original game assets remain the property of their respective rights holders.
+    </p>
+  </footer>
+</body>
+</html>

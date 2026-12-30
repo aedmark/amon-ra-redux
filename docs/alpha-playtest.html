@@ -434,11 +434,12 @@
 <body>
   <div class="top-rule" aria-hidden="true"></div>
   <header id="top">
-    <p class="eyebrow">Public field test · Alpha v0.10</p>
+    <p class="eyebrow">Public release &middot; v0.1.0</p>
     <h1>The Dagger of Amon Ra: Redux</h1>
     <p class="subtitle">Help us test a careful modernization of Sierra's classic mystery from the newsroom to the final verdict.</p>
     <div class="hero-actions">
-      <a class="button" href="LB2-Redux-v0.10.zip" download>Download Alpha v0.10</a>
+      <a class="button" href="https://github.com/aedmark/amon-ra-redux/releases/tag/v0.1.0">Download v0.1.0 Patch</a>
+      <a class="button secondary" href="index.html">Homepage</a>
       <a class="button secondary" href="#report">Report a finding</a>
     </div>
   </header>
@@ -462,11 +463,11 @@
       <div class="notice-grid">
         <article class="notice">
           <strong>Your own copy</strong>
-          <p>Redux is a patch: you need your own DOS floppy copy of the game, version 1.000 (the CD edition will not work). Copy your installed game to a new directory, extract v0.10 into it, replace the existing files, and start a new game; saves from earlier alphas are not recommended. Redux's file names are uppercase, as on Sierra's disks; on Linux, uppercase any lowercase names in your copy first (<code>for f in *; do mv -n -- "$f" "$(printf '%s' "$f" | tr a-z A-Z)"; done</code>), so Redux's files replace Sierra's instead of sitting beside them.</p>
+          <p>Redux is a patch: you need your own DOS floppy copy of the game, version 1.000 (the CD edition will not work). Copy your installed game to a new directory, extract <code>LB2-Redux-v0.1.0.zip</code> into it (it also includes <code>WALKTHROUGH.md</code>), replace the existing files, and start a new game; saves from earlier alphas are not recommended. Redux's file names are uppercase, as on Sierra's disks; on Linux, uppercase any lowercase names in your copy first (<code>for f in *; do mv -n -- "$f" "$(printf '%s' "$f" | tr a-z A-Z)"; done</code>), so Redux's files replace Sierra's instead of sitting beside them.</p>
         </article>
         <article class="notice">
-          <strong>New in v0.10</strong>
-          <p>Topics a person has already answered now appear grey when you ask them something, the copy-protection quiz is gone, the cabbie remembers Laura, the speakeasy's two barflies have their own replies, and Ernie, Heimlich, Pippin, Rameses, and Steve no longer stall on their rounds. Saves from Act 3 onward made with earlier alphas may not restore, so please start a new game. Earlier alphas brought Act 3 patrols, Dr. Smith's ankh and Dagger reactions, Olympia's player-chosen passage, the Countess's phrasing, Act 3+ conversations, the final inquest, music, and many Act 1 and 2 details.</p>
+          <strong>New in v0.1.0</strong>
+          <p>Act 6 inquest evidence is now split into 9 core required items and 4 optional/bonus items (Ankh Medallion, Pippin's Notepad, Yvette's Shoe, and Garter) with a Special Commendation for finding all 13 plus the bloody footprint, and clearer insufficient-evidence fail-state wording. Heimlich's Garter bookshelf opens on Look, Hand, and Magnifier and auto-collects on close. Builds on v0.11/v0.12 fixes: <code>Error 4</code> crash fixes in <code>rm440</code> and <code>aORiley</code>, <code>rm510</code> door seam, <code>rm450</code> 2-second timer leak, <code>rm666</code> auto-lit lantern, Act 4/5 softlock fixes, diegetic Act 5 fallbacks, restored Rameses Dagger confrontation, Act 3 patrols, and the 1926 anachronism sweep. Please start a new game.</p>
         </article>
         <article class="notice">
           <strong>Reference setup</strong>
@@ -700,7 +701,7 @@
       <div class="report-layout">
         <div>
           <div class="report-box">
-            <pre id="reportTemplate">Alpha build: v0.10
+            <pre id="reportTemplate">Release build: v0.1.0
 Environment: DOSBox-X version / ScummVM version / other
 Operating system:
 Act and location:
@@ -746,7 +747,7 @@ Anything unusual: old save, alternate route, skipped conversation, custom MIDI, 
 
   <script>
     (() => {
-      const storageKey = "amon-ra-redux-alpha-v010-checks";
+      const storageKey = "amon-ra-redux-v010-release-checks";
       const checks = [...document.querySelectorAll('.checklist input[type="checkbox"]')];
       const progressValue = document.getElementById('progressValue');
       const progressBar = document.getElementById('progressBar');
