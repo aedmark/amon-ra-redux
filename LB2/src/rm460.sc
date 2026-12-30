@@ -479,6 +479,9 @@
 
 	(method (doVerb param1)
 		(switch param1
+			(1
+				(gMessager say: 6 1)
+			)
 			(4
 				(if (and (not (== gPrevRoomNum 660)) (not local0))
 					(gCurRoom setScript: sMoveCrate)
@@ -635,6 +638,17 @@
 		approachX 77
 		approachY 155
 	)
+
+	(method (doVerb param1)
+		(switch param1
+			(1
+				(gMessager say: 6 1)
+			)
+			(else
+				(super doVerb: param1 &rest)
+			)
+		)
+	)
 )
 
 (instance crate2 of Feature
@@ -650,6 +664,17 @@
 		sightAngle 40
 		approachX 83
 		approachY 156
+	)
+
+	(method (doVerb param1)
+		(switch param1
+			(1
+				(gMessager say: 6 1)
+			)
+			(else
+				(super doVerb: param1 &rest)
+			)
+		)
 	)
 )
 
@@ -667,6 +692,17 @@
 		approachX 141
 		approachY 145
 	)
+
+	(method (doVerb param1)
+		(switch param1
+			(1
+				(gMessager say: 6 1)
+			)
+			(else
+				(super doVerb: param1 &rest)
+			)
+		)
+	)
 )
 
 (instance crate4 of Feature
@@ -682,6 +718,17 @@
 		sightAngle 40
 		approachX 174
 		approachY 146
+	)
+
+	(method (doVerb param1)
+		(switch param1
+			(1
+				(gMessager say: 6 1)
+			)
+			(else
+				(super doVerb: param1 &rest)
+			)
+		)
 	)
 )
 
@@ -699,6 +746,17 @@
 		approachX 182
 		approachY 144
 	)
+
+	(method (doVerb param1)
+		(switch param1
+			(1
+				(gMessager say: 6 1)
+			)
+			(else
+				(super doVerb: param1 &rest)
+			)
+		)
+	)
 )
 
 (instance crate6 of Feature
@@ -714,6 +772,17 @@
 		sightAngle 40
 		approachX 223
 		approachY 145
+	)
+
+	(method (doVerb param1)
+		(switch param1
+			(1
+				(gMessager say: 6 1)
+			)
+			(else
+				(super doVerb: param1 &rest)
+			)
+		)
 	)
 )
 

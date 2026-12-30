@@ -145,6 +145,20 @@
 					)
 				)
 			)
+			(8
+				(if (not cel)
+					(gMessager say: noun param1 0)
+				else
+					(gMessager say: noun param1 1)
+				)
+			)
+			(33
+				(if cel
+					(gCurRoom setScript: sReplaceLightBulb)
+				else
+					(gMessager say: noun 4 2)
+				)
+			)
 			(else
 				(super doVerb: param1)
 			)
@@ -288,6 +302,28 @@
 		noun 9
 		sightAngle 40
 		onMeCheck 16
+	)
+
+	(method (doVerb param1)
+		(switch param1
+			(4
+				(if (and (IsFlag 31) (lightBulb cel:) (gEgo has: 23))
+					(gCurRoom setScript: sReplaceLightBulb)
+				else
+					(super doVerb: param1)
+				)
+			)
+			(33
+				(if (and (IsFlag 31) (lightBulb cel:))
+					(gCurRoom setScript: sReplaceLightBulb)
+				else
+					(super doVerb: param1)
+				)
+			)
+			(else
+				(super doVerb: param1)
+			)
+		)
 	)
 )
 

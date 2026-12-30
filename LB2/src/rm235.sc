@@ -231,6 +231,9 @@
 
 	(method (doVerb param1)
 		(switch param1
+			(4
+				(gCurRoom setScript: sLiftMat 0 0)
+			)
 			(13
 				(proc0_8 0)
 				(gCurRoom newRoom: 230)
@@ -257,6 +260,16 @@
 
 	(method (doVerb param1)
 		(switch param1
+			(1
+				(if (gCast contains: keyUnder)
+					(keyUnder doVerb: 1)
+				else
+					(super doVerb: param1 &rest)
+				)
+			)
+			(4
+				(gCurRoom setScript: sLiftMat 0 2)
+			)
 			(13
 				(proc0_8 0)
 				(gCurRoom newRoom: 230)
@@ -283,6 +296,9 @@
 
 	(method (doVerb param1)
 		(switch param1
+			(4
+				(gCurRoom setScript: sLiftMat 0 3)
+			)
 			(13
 				(proc0_8 0)
 				(gCurRoom newRoom: 230)
@@ -309,6 +325,9 @@
 
 	(method (doVerb param1)
 		(switch param1
+			(4
+				(gCurRoom setScript: sLiftMat 0 1)
+			)
 			(13
 				(proc0_8 0)
 				(gCurRoom newRoom: 230)

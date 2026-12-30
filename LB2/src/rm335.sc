@@ -345,7 +345,7 @@
 		name {otherDoor}
 		x 131
 		y 141
-		noun 16
+		noun 3
 		nsTop 115
 		nsLeft 121
 		nsBottom 167
