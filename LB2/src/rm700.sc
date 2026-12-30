@@ -212,6 +212,7 @@
 					view: 700
 					setLoop: 2
 					setCel: 0
+					setScale: 0
 					setPri: 10
 					cycleSpeed: 12
 					setCycle: CT 3 1 self
@@ -231,7 +232,7 @@
 					(gMessager say: 15 0 2)
 					(= local0 1)
 				)
-				(gEgo normalize: 831 loop: 1)
+				(gEgo normalize: 831 loop: 1 setScale: 150)
 				(gGame handsOn:)
 				(self dispose:)
 			)
@@ -751,10 +752,10 @@
 		name {snake}
 		y 127
 		noun 15
-		nsTop 75
-		nsLeft 117
-		nsBottom 86
-		nsRight 127
+		nsTop 68
+		nsLeft 110
+		nsBottom 92
+		nsRight 134
 		sightAngle 40
 		approachX 139
 		approachY 139

@@ -75,7 +75,7 @@
 			(LoadMany rsSOUND 631 632 633 634 85 635 636)
 			(boxFrontLeft init:)
 			(assortedBoxes init:)
-			(meatLocker init:)
+			(meatLocker approachVerbs: 4 init:)
 			(leftShelves init:)
 			(cabinet init:)
 			(crate2 init:)
@@ -1223,6 +1223,16 @@
 		nsBottom 138
 		nsRight 65
 		sightAngle 40
+		approachX 76
+		approachY 146
+	)
+
+	(method (doVerb param1)
+		(if (== param1 4)
+			(fridgeDoor doVerb: 4)
+		else
+			(super doVerb: param1)
+		)
 	)
 )
 

@@ -99,8 +99,8 @@
 		(elevatorDoor init: stopUpd:)
 		(floor init:)
 		(pipe init: approachVerbs: 1 4 8)
-		(cable init: approachVerbs: 1 4 21)
-		(ties init: approachVerbs: 1 4)
+		(cable init: approachVerbs: 1 4 21 22)
+		(ties init: approachVerbs: 1 4 21 22)
 		(crate1 init: approachVerbs: 1 4 8)
 		(crate2 init: approachVerbs: 1 4 8)
 		(crate3 init: approachVerbs: 1 4 8)
@@ -591,6 +591,20 @@
 		sightAngle 40
 		approachX 184
 		approachY 147
+	)
+
+	(method (doVerb param1)
+		(switch param1
+			(21
+				(cable doVerb: param1)
+			)
+			(22
+				(cable doVerb: param1)
+			)
+			(else
+				(super doVerb: param1 &rest)
+			)
+		)
 	)
 )
 
