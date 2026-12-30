@@ -29,7 +29,27 @@
 (procedure (localproc_0)
 	(= local1
 		(Print
-			addText: 5 0 0 1 0 0
+			addText:
+				(switch local0
+					(1 {Q1: Who killed Dr. Pippin Carter?})
+					(2 {Q2: Who killed Ziggy Ziegfeld?})
+					(3 {Q3: Who killed Ernie Leach?})
+					(4 {Q4: Who killed Yvette Delacroix?})
+					(5 {Q5: Who killed the Countess?})
+					(6 {Q6: Who was the trunk skeleton?})
+					(7 {Q7: Who killed Dr. Carrington?})
+					(8 {Q8: Who impersonated Carrington?})
+					(9 {Q9: Who killed Watney Little?})
+					(10 {Q10: Who stole the Dagger?})
+					(11 {Q11: Who manipulated Watney?})
+					(12 {Q12: Woman stealing paintings?})
+					(13 {Q13: Man stealing paintings?})
+					(14 {Q14: Art-theft middleman?})
+					(15 {Q15: High Priest of Amon Ra?})
+					(16 {Q16: Who ran a fencing business?})
+				)
+				0
+				0
 			addButton: 1 4 0 0 1 0 17
 			addButton: 2 4 0 0 2 0 34
 			addButton: 3 4 0 0 3 112 34
@@ -50,7 +70,17 @@
 (procedure (localproc_1)
 	(= local2
 		(Print
-			addText: 5 0 0 2 0 0
+			addText:
+				(switch local0
+					(1 {Q1 Motive: Pippin Carter})
+					(2 {Q2 Motive: Ziggy Ziegfeld})
+					(3 {Q3 Motive: Ernie Leach})
+					(4 {Q4 Motive: Yvette Delacroix})
+					(5 {Q5 Motive: Countess})
+					(else {Q9 Motive: Watney Little})
+				)
+				0
+				0
 			addButton: 1 6 0 0 1 0 17
 			addButton: 2 6 0 0 2 96 17
 			addButton: 3 6 0 0 3 0 34
@@ -451,6 +481,9 @@
 					)
 					((and (localproc_3) local4)
 						(= local3 1)
+					)
+					((localproc_3)
+						(= local3 11)
 					)
 					(local5
 						(= local3 4)

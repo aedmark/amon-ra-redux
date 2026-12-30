@@ -50,7 +50,6 @@
 		(Palette palSET_INTENSITY 0 255 0)
 		(super init:)
 		(sFXRats play:)
-		(gTheIconBar disable: 7)
 		(= local0 1)
 		(steve init:)
 		(rat1 init: setCycle: RTRandCycle)
@@ -153,7 +152,6 @@
 			(3
 				(gMessager say: 8 0 0 0 gCurRoom)
 				(gGame handsOn:)
-				(gTheIconBar disable: 7)
 				(self dispose:)
 			)
 		)
@@ -926,7 +924,6 @@
 				(= local2 1)
 				(SetFlag 46)
 				(gGame handsOn:)
-				(gTheIconBar disable: 7)
 				(self dispose:)
 			)
 		)
@@ -1173,6 +1170,13 @@
 					(gMessager say: 3 1 2)
 				)
 			)
+			(8
+				(if (< (gEgo x:) 202)
+					(super doVerb: param1)
+				else
+					(gMessager say: 3 1 2)
+				)
+			)
 			(27
 				(if local2
 					(super doVerb: param1)
@@ -1204,6 +1208,13 @@
 			(1
 				(if (< (gEgo x:) 202)
 					(gMessager say: 2 1 1)
+				else
+					(gMessager say: 2 1 2)
+				)
+			)
+			(8
+				(if (< (gEgo x:) 202)
+					(super doVerb: param1)
 				else
 					(gMessager say: 2 1 2)
 				)

@@ -10,6 +10,7 @@
 (use Scaler)
 (use Osc)
 (use PolyPath)
+(use Polygon)
 (use Feature)
 (use LoadMany)
 (use Sound)
@@ -127,6 +128,14 @@
 					posn: 138 135
 					setScale: Scaler 140 0 190 -30
 					loop: 2
+				)
+				(gCurRoom
+					addObstacle:
+						((Polygon new:)
+							type: 2
+							init: 128 130 148 130 148 140 128 140
+							yourself:
+						)
 				)
 			)
 		)

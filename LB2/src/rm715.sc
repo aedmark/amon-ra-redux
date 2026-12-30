@@ -39,7 +39,6 @@
 		(LoadMany rsVIEW 711 712 713 715 710 714 716)
 		(super init:)
 		(WrapMusic init: 1 1710 1712 1713)
-		(gTheIconBar disable: 7)
 		(tut addToPic:)
 		(rameses init:)
 		(sunnie1 init: setCycle: Fwd)
@@ -102,7 +101,7 @@
 				(sunnie10 addToPic:)
 				(WrapMusic dispose:)
 				(gGame handsOn:)
-				(gTheIconBar disable: 0 7)
+				(gTheIconBar disable: 0)
 				(= seconds 5)
 			)
 			(6
@@ -116,7 +115,6 @@
 				(= cycles 1)
 			)
 			(8
-				(gTheIconBar disable: 7)
 				(if local0
 					(gGame points: 1 156)
 					(= global136 0)
@@ -132,7 +130,6 @@
 				(= cycles 1)
 			)
 			(10
-				(gTheIconBar disable: 7)
 				(if local0
 					(gGame points: 1 157)
 					(gMessager say: 1 0 3)

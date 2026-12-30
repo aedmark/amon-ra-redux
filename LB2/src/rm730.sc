@@ -59,7 +59,6 @@
 		(if (!= (gGameMusic2 number:) 17)
 			(gGameMusic2 number: 17 loop: -1 flags: 1 play:)
 		)
-		(gTheIconBar disable: 7)
 		(steve init:)
 		(snake1 init:)
 		(snake2 init:)
@@ -87,7 +86,6 @@
 			(piece3 init:)
 			(self picture: 730 drawPic: 730)
 			(gGame handsOff:)
-			(gTheIconBar disable: 7)
 			(sFX number: 732 flags: 1 loop: -1 play:)
 			(gEgo
 				view: 732
@@ -159,7 +157,6 @@
 				(= local0 0)
 				(if (!= (gCurRoom script:) sEnterSouthLight)
 					(gGame handsOn:)
-					(gTheIconBar disable: 7)
 				)
 				(piece1 addToPic:)
 				(piece2 addToPic:)
@@ -287,7 +284,6 @@
 			)
 			(1
 				(gGame handsOn:)
-				(gTheIconBar disable: 7)
 				(= seconds 5)
 			)
 			(2
@@ -601,7 +597,6 @@
 				(sFX stop:)
 				(= local4 1)
 				(gGame handsOn:)
-				(gTheIconBar disable: 7)
 				(self dispose:)
 			)
 		)
