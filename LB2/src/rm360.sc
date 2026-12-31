@@ -386,7 +386,7 @@
 	(properties
 		name {eastExitFeature}
 		nsTop 94
-		nsLeft 315
+		nsLeft 310
 		nsBottom 189
 		nsRight 320
 		cursor 14

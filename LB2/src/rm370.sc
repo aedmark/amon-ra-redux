@@ -404,7 +404,7 @@
 		name {westExitFeature}
 		nsTop 94
 		nsBottom 189
-		nsRight 5
+		nsRight 10
 		cursor 12
 		exitDir 4
 		noun 4

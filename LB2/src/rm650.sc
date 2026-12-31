@@ -86,6 +86,9 @@
 		(secretShelf init:)
 		(if (IsFlag 117)
 			(secretPanel approachVerbs: 4 setCel: (secretPanel lastCel:) init:)
+			(secretButton init: approachVerbs: 4)
+			(gFeatures delete: secretButton)
+			(gFeatures addToFront: secretButton)
 		else
 			(secretPanel init: approachVerbs: 4)
 		)
@@ -711,6 +714,8 @@
 					(ClearFlag 117)
 				else
 					(secretButton init: approachVerbs: 4)
+					(gFeatures delete: secretButton)
+					(gFeatures addToFront: secretButton)
 					(self setCycle: End self)
 					(SetFlag 117)
 				)

@@ -848,7 +848,7 @@
 	(properties
 		name {southExitFeature}
 		nsTop 166
-		nsLeft 314
+		nsLeft 309
 		nsBottom 189
 		nsRight 319
 		cursor 14

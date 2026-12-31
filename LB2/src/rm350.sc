@@ -118,7 +118,7 @@
 					(IsFlag 122)
 					(TimeCheck $7204) ; has 7:30 pm occurred?
 					(not (TimeCheck $0008))
-					(> (gEgo y:) 175)
+					(OneOf gPrevRoomNum east west south)
 					(not (OneOf global128 0 1 4 5 9 13))
 				)
 				(self setScript: sMeetSteve)
@@ -681,7 +681,7 @@
 	(properties
 		name {eastExitFeature}
 		nsTop 94
-		nsLeft 315
+		nsLeft 310
 		nsBottom 189
 		nsRight 320
 		cursor 14
@@ -695,7 +695,7 @@
 		name {westExitFeature}
 		nsTop 94
 		nsBottom 189
-		nsRight 5
+		nsRight 10
 		cursor 12
 		exitDir 4
 		noun 13

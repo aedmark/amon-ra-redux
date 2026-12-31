@@ -47,7 +47,7 @@
 				(script next: sHeimlichShoos2)
 			)
 			(else
-				(daggerGone init:)
+				(daggerGone init: approachVerbs: 4 1 8)
 			)
 		)
 		(westExitFeature init:)
@@ -165,6 +165,9 @@
 		name {daggerGone}
 		x 242
 		y 110
+		noun 34
+		approachX 249
+		approachY 109
 		view 403
 	)
 )
