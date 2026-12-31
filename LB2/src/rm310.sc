@@ -419,11 +419,15 @@
 						(gMessager say: 1 2 8 0 self)
 						(SetFlag 118)
 					)
+					(-1
+						(ClearFlag 118)
+						(= cycles 1)
+					)
 					(else
 						(if (<= 256 temp0 409)
 							(gMessager say: 1 2 7 0 self)
 						else
-							(gMessager say: 1 6 21 0 self)
+							(gMessager say: 1 2 9 0 self)
 						)
 						(ClearFlag 118)
 					)
