@@ -69,7 +69,11 @@
 			)
 		)
 		(super init:)
-		(signButton approachVerbs: 1 4 init:)
+		(if (== gAct 5)
+			(signButton approachVerbs: 1 init:)
+		else
+			(signButton approachVerbs: 1 4 init:)
+		)
 		(painting init:)
 		(dino init:)
 		(rexMouth approachVerbs: 4 1)
@@ -968,10 +972,16 @@
 	(method (doVerb param1)
 		(switch param1
 			(4
-				(if (== (gCurRoom script:) sChaseSequence)
-					(= local0 1)
-				else
-					(gCurRoom setScript: sRexTalks)
+				(cond
+					((== (gCurRoom script:) sChaseSequence)
+						(= local0 1)
+					)
+					((== gAct 5)
+						(gMessager say: 5 4 3)
+					)
+					(else
+						(gCurRoom setScript: sRexTalks)
+					)
 				)
 			)
 			(else

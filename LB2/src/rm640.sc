@@ -622,8 +622,13 @@
 			)
 			(4
 				(if (gEgo has: 19)
-					(gMessager say: 24 1)
+					(gMessager say: 24 1 0 0 self)
 				else
+					(gMessager say: 23 1 0 0 self)
+				)
+			)
+			(5
+				(if (not (gEgo has: 19))
 					(gCurRoom setInset: inSnakeLasso)
 				)
 				(gEgo normalize: 831 loop: 1)

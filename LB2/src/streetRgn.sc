@@ -48,7 +48,12 @@
 				(gCurRoom setScript: sLeaveNow)
 			)
 			((and (not (and (== local0 1) (== local1 1))) (StepOn gEgo 4))
-				(gCurRoom setScript: sRunOver)
+				(if (not (IsFlag 186))
+					(SetFlag 186)
+					(gCurRoom setScript: sHitEdgeScreen 0 1)
+				else
+					(gCurRoom setScript: sRunOver)
+				)
 			)
 			((StepOn gEgo 256)
 				(gCurRoom setScript: sHitEdgeScreen)
@@ -176,15 +181,20 @@
 		(switch (= state param1)
 			(0
 				(gGame handsOff:)
-				(gMessager say: 4 3 0 0 self 91)
+				(gMessager say: (if register 3 else 4) 3 0 0 self 91)
 			)
 			(1
-				(if (> (gEgo heading:) 180)
-					(gEgo setHeading: 90)
+				(if register
+					(gEgo setHeading: 0)
+					(gEgo setMotion: MoveFwd 15 self)
 				else
-					(gEgo setHeading: 270)
+					(if (> (gEgo heading:) 180)
+						(gEgo setHeading: 90)
+					else
+						(gEgo setHeading: 270)
+					)
+					(gEgo setMotion: MoveFwd 10 self)
 				)
-				(gEgo setMotion: MoveFwd 10 self)
 			)
 			(2
 				(gGame handsOn:)
@@ -201,7 +211,7 @@
 		y 100
 		nsTop 88
 		nsBottom 189
-		nsRight 20
+		nsRight 36
 		sightAngle 40
 	)
 
@@ -224,7 +234,7 @@
 		x 287
 		y 100
 		nsTop 88
-		nsLeft 300
+		nsLeft 284
 		nsBottom 189
 		nsRight 320
 		sightAngle 40

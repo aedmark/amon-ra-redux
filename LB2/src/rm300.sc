@@ -531,7 +531,7 @@
 			)
 			(2
 				(if (== register 1)
-					(= local1 1)
+					(SetFlag 187)
 					(= global116 1024)
 					(= global108 (= global109 1))
 					(frontDoor doVerb: 4)
@@ -573,7 +573,7 @@
 	(method (doVerb param1)
 		(switch param1
 			(4
-				(if local1
+				(if (IsFlag 187)
 					(super doVerb: param1 &rest)
 				else
 					(gCurRoom setScript: sEnterBar)

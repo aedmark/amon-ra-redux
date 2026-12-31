@@ -98,9 +98,9 @@
 				(cobra init: approachVerbs: 4 1 8 stopUpd:)
 			)
 		else
-			(mountedSkull init: approachVerbs: 4 1 8 stopUpd:)
 			(cobra init: approachVerbs: 4 1 8 stopUpd:)
 		)
+		(mountedSkull init: approachVerbs: 4 1 8 stopUpd:)
 		(if (not (IsFlag 49))
 			(rosettaCloth init: approachVerbs: 4 1 8 stopUpd:)
 		)

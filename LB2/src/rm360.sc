@@ -341,6 +341,26 @@
 						addToPic:
 					)
 				)
+				(14
+					((ScriptID 93 1) ; Countess
+						setLoop: 8
+						setCel: 1
+						posn: 180 182
+						addToPic:
+					)
+					((ScriptID 93 4) ; Olympia
+						setLoop: 8
+						setCel: 2
+						posn: 160 180
+						addToPic:
+					)
+					((ScriptID 93 9) ; Tut
+						setLoop: 8
+						setCel: 0
+						posn: 145 182
+						addToPic:
+					)
+				)
 			)
 		)
 		(if (and (== gPrevRoomNum 340) (== gCurRoomNum (RotundaRgn convRoom:))) ; testRoom

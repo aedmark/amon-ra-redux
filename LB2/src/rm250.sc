@@ -496,7 +496,21 @@
 				(gGameMusic2 send: 2 224 4000)
 				((ScriptID 1902 13) modeless: 1) ; Rocco
 				((ScriptID 1903 14) modeless: 1) ; Bob
-				(= register (Random 11 17))
+				(repeat
+					(= register (Random 11 20))
+					(breakif
+						(and
+							(!= register global117)
+							(not
+								(and
+									(OneOf register 16 17)
+									(OneOf global117 16 17)
+								)
+							)
+						)
+					)
+				)
+				(= global117 register)
 				(cond
 					((== register 17)
 						(= seconds 4)

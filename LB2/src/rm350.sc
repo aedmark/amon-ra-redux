@@ -376,6 +376,26 @@
 							addToPic:
 						)
 					)
+					(14
+						((ScriptID 93 8) ; Steve
+							setLoop: 8
+							setCel: 4
+							posn: 160 181
+							addToPic:
+						)
+						((ScriptID 93 11) ; Yvette
+							setLoop: 8
+							setCel: 2
+							posn: 175 183
+							addToPic:
+						)
+						((ScriptID 93 7) ; Rameses
+							setLoop: 8
+							setCel: 0
+							posn: 149 182
+							addToPic:
+						)
+					)
 				)
 			)
 		)

@@ -116,6 +116,15 @@
 		(super doit:)
 		(cond
 			((== script sGoTunnel))
+			(
+				(and
+					(== script sUnlockTrunk)
+					(== (sUnlockTrunk state:) 6)
+					(gEgo mover:)
+				)
+				(gEgo setMotion: 0)
+				(self setScript: sCloseTrunk 0 1)
+			)
 			((and (StepOn gEgo 4) (== (crate1 x:) 105))
 				(self setScript: sGoTunnel)
 			)
@@ -366,7 +375,12 @@
 					setCel: 0
 					setPri: 12
 					cycleSpeed: 12
-					setCycle: CT 3 1 self
+				)
+				(if (== (trunk x:) 299)
+					(= state 4)
+					(gEgo setCycle: CT 6 1 self)
+				else
+					(gEgo setCycle: CT 3 1 self)
 				)
 			)
 			(2
@@ -383,7 +397,10 @@
 			)
 			(5
 				(trunk setCel: 1)
-				(trunkLid init: approachVerbs: 1 4 8 cycleSpeed: 12 setCycle: End)
+				(if (not (gCast contains: trunkLid))
+					(trunkLid init: approachVerbs: 1 4 8)
+				)
+				(trunkLid cycleSpeed: 12 setCycle: End)
 				(sFX number: 633 flags: 5 play:)
 				(gEgo setCycle: End self)
 			)
@@ -392,10 +409,10 @@
 				(trunkLid stopUpd:)
 				(SetFlag 13)
 				(gGame handsOn:)
-				(gTheIconBar disable: 0)
-				(= seconds (if (HaveMouse) 6 else 12))
+				(= seconds (if (HaveMouse) 10 else 12))
 			)
 			(7
+				(gEgo setMotion: 0)
 				(gGame handsOff:)
 				(sFX number: 635 flags: 1 play:)
 				(gEgo view: 634 setLoop: 0 setCel: 0 setCycle: End self)
@@ -517,13 +534,26 @@
 		(switch (= state param1)
 			(0
 				(gGame handsOff:)
-				(gEgo
-					view: 633
-					setLoop: 1
-					setCel: 0
-					setPri: 12
-					cycleSpeed: 12
-					setCycle: CT 5 1 self
+				(if register
+					(gEgo
+						setMotion: 0
+						posn: 258 144
+						view: 633
+						setLoop: 1
+						setPri: 12
+						cycleSpeed: 12
+					)
+					(gEgo setCel: (gEgo lastCel:))
+					(= cycles 1)
+				else
+					(gEgo
+						view: 633
+						setLoop: 1
+						setCel: 0
+						setPri: 12
+						cycleSpeed: 12
+						setCycle: CT 5 1 self
+					)
 				)
 			)
 			(1
@@ -541,6 +571,17 @@
 				(ClearFlag 13)
 				(trunkLid stopUpd:)
 				(gEgo normalize: 827 loop: 0 posn: 258 144 xStep: 4)
+				(if register
+					(fridgeDoor approachVerbs: 4)
+					(snakeOil approachVerbs: 4 1 8)
+					(labDoor approachVerbs: 4 18)
+					(gMessager say: 1 4 8 0 self)
+				else
+					(gGame handsOn:)
+					(self dispose:)
+				)
+			)
+			(5
 				(gGame handsOn:)
 				(self dispose:)
 			)
@@ -664,6 +705,26 @@
 			)
 			(4
 				(cond
+					(
+						(and
+							(== (gCurRoom script:) sUnlockTrunk)
+							(== (sUnlockTrunk state:) 6)
+						)
+						(gCurRoom setScript: sCloseTrunk 0 1)
+					)
+					(
+						(and
+							(not (IsFlag 12))
+							(== (trunk x:) 299)
+							(not (trunkLid cel:))
+							(not (gCurRoom script:))
+						)
+						(if (MuseumRgn nobodyAround:)
+							(gCurRoom setScript: sUnlockTrunk)
+						else
+							(return 1)
+						)
+					)
 					((and (IsFlag 12) (not (trunkLid cel:)))
 						(if (MuseumRgn nobodyAround:)
 							(gCurRoom setScript: sOpenTrunk)
@@ -696,7 +757,11 @@
 				)
 			)
 			(19
-				(if (!= (trunk x:) 319)
+				(if
+					(and
+						(== (gCurRoom script:) sUnlockTrunk)
+						(== (sUnlockTrunk state:) 6)
+					)
 					(gCurRoom setScript: sInsertMeat)
 				else
 					(super doVerb: param1)
@@ -735,6 +800,25 @@
 			)
 			(4
 				(cond
+					(
+						(and
+							(== (gCurRoom script:) sUnlockTrunk)
+							(== (sUnlockTrunk state:) 6)
+						)
+						(gCurRoom setScript: sCloseTrunk 0 1)
+					)
+					(
+						(and
+							(not (IsFlag 12))
+							(not (trunkLid cel:))
+							(not (gCurRoom script:))
+						)
+						(if (MuseumRgn nobodyAround:)
+							(gCurRoom setScript: sUnlockTrunk)
+						else
+							(return 1)
+						)
+					)
 					((and (IsFlag 12) (not (trunkLid cel:)))
 						(if (MuseumRgn nobodyAround:)
 							(gCurRoom setScript: sOpenTrunk)
@@ -747,8 +831,19 @@
 					)
 				)
 			)
+			(18
+				(trunk doVerb: 18)
+			)
 			(19
-				(gCurRoom setScript: sInsertMeat)
+				(if
+					(and
+						(== (gCurRoom script:) sUnlockTrunk)
+						(== (sUnlockTrunk state:) 6)
+					)
+					(gCurRoom setScript: sInsertMeat)
+				else
+					(super doVerb: param1)
+				)
 			)
 			(else
 				(super doVerb: param1)

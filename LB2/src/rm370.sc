@@ -317,6 +317,20 @@
 						addToPic:
 					)
 				)
+				(14
+					((ScriptID 93 10) ; Watney
+						setLoop: 8
+						setCel: 3
+						posn: 155 183
+						addToPic:
+					)
+					((ScriptID 93 12) ; Ziggy
+						setLoop: 8
+						setCel: 7
+						posn: 170 180
+						addToPic:
+					)
+				)
 			)
 		)
 		(if (and (== gPrevRoomNum 340) (== gCurRoomNum (RotundaRgn convRoom:))) ; testRoom

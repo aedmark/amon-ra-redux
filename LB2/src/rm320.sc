@@ -153,15 +153,25 @@
 				(gMessager say: 1 0 1 1 self)
 			)
 			(3
-				(Print
-					addText: 12 0 0 0
-					addButton: 1 13 0 0 1 5 25
-					addButton: 1 13 0 0 2 5 50
-					init:
+				(if
+					(==
+						(Print
+							addText: 12 0 0 0
+							addButton: 1 13 0 0 1 5 25
+							addButton: 2 13 0 0 2 5 50
+							init:
+						)
+						2
+					)
+					(gMessager say: 1 0 2 2 self)
+				else
+					(gMessager say: 1 0 2 1 self)
 				)
-				(gMessager say: 1 0 1 2 self)
 			)
 			(4
+				(gMessager say: 1 0 1 2 self)
+			)
+			(5
 				(SetFlag 24)
 				(gGame handsOn:)
 				(self dispose:)
@@ -208,8 +218,21 @@
 	(method (changeState param1)
 		(switch (= state param1)
 			(0
-				(gGame handsOff:)
-				(= cycles 3)
+				(if
+					(!=
+						(Print
+							addText: 16 0 0 1
+							addButton: 1 16 0 1 1 5 20
+							addButton: 2 16 0 2 1 55 20
+							init:
+						)
+						1
+					)
+					(self dispose:)
+				else
+					(gGame handsOff:)
+					(= cycles 3)
+				)
 			)
 			(1
 				(gEgo put: 32 wearingGown: 1 setMotion: PolyPath 208 150 self)
@@ -246,7 +269,7 @@
 				(gEgo setCycle: Walk setMotion: MoveTo 208 150 self)
 			)
 			(7
-				(= local0 1)
+				(|= local0 1)
 				(clothes addToPic:)
 				(gGame handsOn:)
 				(SetFlag 78)
@@ -416,6 +439,14 @@
 
 	(method (doVerb param1 &tmp temp0)
 		(switch param1
+			(4
+				(if (& local0 2)
+					(gMessager say: 3 4 1)
+				else
+					(|= local0 2)
+					(gMessager say: 3 4 0)
+				)
+			)
 			(2
 				((ScriptID 21 0) doit: 269) ; addCluesCode
 				(gMessager say: 3 2)
@@ -489,14 +520,14 @@
 	(method (doVerb param1)
 		(switch param1
 			(1
-				(if local0
+				(if (& local0 1)
 					(gMessager say: 4 1 8)
 				else
 					(gMessager say: 4 1 6)
 				)
 			)
 			(4
-				(if local0
+				(if (& local0 1)
 					(gMessager say: 4 4 8)
 				else
 					(gMessager say: 4 4 6)

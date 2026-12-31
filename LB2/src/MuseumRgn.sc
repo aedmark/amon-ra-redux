@@ -716,23 +716,22 @@
 		)
 	)
 
-	(method (nobodyAround)
-		(if
-			(OneOf
-				gCurRoomNum
-				((ScriptID 90 1) room:) ; aCountess
-				((ScriptID 90 2) room:) ; aOlympia
-				((ScriptID 90 3) room:) ; aORiley
-				((ScriptID 90 4) room:) ; aTut
-				((ScriptID 90 5) room:) ; aWatney
-				((ScriptID 90 6) room:) ; aYvette
-				((ScriptID 90 7) room:) ; aZiggy
+	(method (nobodyAround &tmp temp0 temp1)
+		(for ((= temp0 1)) (<= temp0 7) ((++ temp0))
+			(= temp1 (ScriptID 90 temp0))
+			(if
+				(and
+					(== gCurRoomNum (temp1 room:))
+					(gCast contains: temp1)
+					(temp1 isNotHidden:)
+					(<= 0 (temp1 x:) 319)
+					(<= 0 (temp1 y:) 189)
+				)
+				(gMessager say: 16 46 0 0 0 0)
+				(return 0)
 			)
-			(gMessager say: 16 46 0 0 0 0)
-			(return 0)
-		else
-			(return 1)
 		)
+		(return 1)
 	)
 
 	(method (whichList param1)
