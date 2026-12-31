@@ -12,13 +12,14 @@ Security: [SECURITY.md](SECURITY.md). Changes: [CHANGELOG.md](CHANGELOG.md). Old
 
 ## Current state
 
-_Last updated: 2026-12-31, session 73, on `master`: Phases 1 to 4 complete and release `v0.3.0`._
+_Last updated: 2026-12-31, session 73, on `master`: Phases 1 to 4 complete and release `v0.3.1`._
 
 **Session owner:** none since session 73 (2026-12-31).
 
-**In one paragraph:** Phases 1 to 4 are complete (except P3-01, retired by D-055), and release `v0.3.0` packages
-503 loose patch files (`LB2/LB2-Redux-v0.3.0.zip`, `576,006` bytes, mirrored to `LB2 (legal)/patched files`).
-Session 73 closed `P1-07`, `P1-08`, `P2-09`, `P2-10`, `P2-11`, `P3-07`, `P3-08`, and `P4-07` (`bc6cd16` to `745a404`).
+**In one paragraph:** Phases 1 to 4 are complete (except P3-01, retired by D-055), and release `v0.3.1` packages
+503 loose patch files (`LB2/LB2-Redux-v0.3.1.zip`, `576,227` bytes, mirrored to `LB2 (legal)/patched files`).
+Session 73 closed `P1-07`, `P1-08`, `P2-09`, `P2-10`, `P2-11`, `P3-07`, `P3-08`, and `P4-07` (`bc6cd16` to `745a404`)
+plus Act 2 directional murmur cues (`1829699`, `v0.3.1`).
 Newly allocated state flags in Session 73: `Flag 185` (Carrington first-Talk intro), `Flag 186` (one-time street
 Look-both-ways warning), `Flag 187` (`CHARLESTON` speakeasy unlock persistence), `Flag 188`/`189` (Rosetta Stone
 halves copied confirmations), plus unused `global117` (cabbie banter anti-repeat). Phase 5 (`P5-01`) awaits the clean
@@ -35,7 +36,7 @@ Rows run this session say so; the rest are carried over with their date.
 | `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-12-31, session 73) | passed, 31 entries |
 | `python3 tools/check_layout.py` (2026-12-31, session 73) | **0 mismatches**: 221 scripts, 2,367 objects, 114 classes |
 | `python3 tools/uppercase_names.py --check` (2026-12-31, session 73) | clean |
-| Session 73 fixes (`bc6cd16..b659a1c`) | Compiled one script at a time (zero `.HEP` growth), `.MSG` round-trip verified, base archive MD5s unchanged, headless DOSBox-X smoke `SMOKE_EXIT=124` |
+| Session 73 fixes (`bc6cd16..b659a1c`, `1829699`) | Compiled one script at a time (zero `.HEP` growth), `.MSG` round-trip verified, base archive MD5s unchanged, headless DOSBox-X smoke `SMOKE_EXIT=124` |
 | Maintainer-confirmed in DOSBox-X (carried over, through 2026-10-17) | PLAY-003, PLAY-018, PLAY-025 to PLAY-036, the podium's repeat LOOK and DO |
 
 **Not verified**
@@ -68,7 +69,7 @@ Rows run this session say so; the rest are carried over with their date.
 
 ## Next steps (in order)
 
-1. Maintainer DOSBox-X playtest of `v0.3.0` (Session 73 changes alongside PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024 in `PLAYTEST_CHECKLIST.md`).
+1. Maintainer DOSBox-X playtest of `v0.3.1` (Session 73 changes including Act 2 directional murmur cues alongside PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024 in `PLAYTEST_CHECKLIST.md`).
 2. Check the podium's collision from both sides and a Magnifier repeat.
 3. PLAY-006 belongs to Phase 5; no other finding is open.
 4. Begin `P5-01` (Act 2 Interactive Investigation Milestone) design only after the playthrough gate closes.
@@ -113,6 +114,8 @@ agent) gets a short entry too, written by whoever notices it. Past 10 entries, m
 - `P4-07` (`b659a1c`): reconciled Act 6 bad-ending verdicts (`750.MSG`) and O'Riley epilogue cards (`785.MSG`) with the T-Rex capture, updated Q15 High Priest wrong-answer text, and added O'Riley's `"girlie"` tell in new loose `790.MSG`.
 - `P2-11` (`745a404`): added 67 new inventory-on-world-object and cast comedy reactions across 20 `.MSG` files (zero script edits, zero `.HEP` growth).
 - Built `LB2/LB2-Redux-v0.3.0.zip` (503 loose patch files, `576,006` bytes), mirrored `LB2 (legal)/patched files`, rebuilt `docs/manual/manual.html`, and updated release docs for `v0.3.0`.
+- Act 2 directional murmur cues (`1829699`): added `350.MSG` noun `20` (cases `1` to `4`, narrator `t=99`), repurposed unused `RotundaRgn.sc` `proc93_2`, and called `(if (not script) (proc93_2))` at the end of `init` in `rm350`, `rm360`, and `rm370` (0-byte `.HEP` growth, zero `.HEP` diffs).
+- Built `LB2/LB2-Redux-v0.3.1.zip` (503 loose patch files, `576,227` bytes), mirrored `LB2 (legal)/patched files` (5 updated), rebuilt `docs/manual/manual.html`, and updated release docs for `v0.3.1`.
 - Archived Session 63 verbatim to `docs/archive/SESSION_LOG_2026_11.md`.
 
 **Decisions:** none.
@@ -131,7 +134,7 @@ agent) gets a short entry too, written by whoever notices it. Past 10 entries, m
 
 **Left undone:** `P5-01` (awaits the clean DOSBox-X playthrough gate).
 
-**Next session should start with:** maintainer DOSBox-X playtesting of `v0.3.0` (`PLAYTEST_CHECKLIST.md`).
+**Next session should start with:** maintainer DOSBox-X playtesting of `v0.3.1` (`PLAYTEST_CHECKLIST.md`).
 
 ### Session 72: 2026-12-30: Full 4-Tier Interaction Response Audit and Release v0.2.0
 

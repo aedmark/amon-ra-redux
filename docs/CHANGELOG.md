@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-31
+
+### Added
+- Added Act 2 directional murmur cues when entering a rotunda wing (`rm350`, `rm360`, `rm370`) during the party (`gAct == 2`, `global128 < 14`) while a conversation is active elsewhere, guiding players toward the next eavesdrop without wandering blind (`350.MSG` noun `20`, cases `1` to `4`; repurposed `RotundaRgn.sc` `proc93_2`; 0-byte `.HEP` growth).
+
 ## [0.3.0] - 2026-12-31
 
 ### Added

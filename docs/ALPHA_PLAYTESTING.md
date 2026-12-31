@@ -15,7 +15,7 @@ its `VERSION` file starts with `1.000`, and Sierra's own patch files (`0.SCR`, `
 
 1. Copy your installed game to a new directory and keep the original as an untouched backup. Do not patch a copy that
    already holds another Redux build or other mods.
-2. Extract `LB2-Redux-v0.3.0.zip` into that directory, replacing the existing files when asked. (For the route guide,
+2. Extract `LB2-Redux-v0.3.1.zip` into that directory, replacing the existing files when asked. (For the route guide,
    see `docs/WALKTHROUGH.md` in the repository.)
    - On Windows and macOS, ordinary extraction is fine.
    - On Linux, file names are case-sensitive. Redux's files have uppercase names, as on Sierra's disks, so they
@@ -35,6 +35,15 @@ its `VERSION` file starts with `1.000`, and Sierra's own patch files (`0.SCR`, `
 
 If launching manually in DOSBox-X, mount the patched game directory as drive C and run `SCIDHUV.EXE`. Repository
 users can run `./tools/run_dosbox.sh` from the project root.
+
+## What's new in v0.3.1
+
+- **Act 2 directional murmur cues (`RotundaRgn`, `rm350`, `rm360`, `rm370`, `350.MSG`):** Entering a rotunda wing during
+  the party (`gAct == 2`, `global128 < 14`) while an eavesdrop is active in another wing (or when returning from the
+  north hallway `rm340`) prints a short directional cue so you know which side of the rotunda holds the next conversation.
+  Zero `.HEP` growth.
+
+Saves from earlier alphas may not restore cleanly; please start a new game.
 
 ## What's new in v0.3.0
 
