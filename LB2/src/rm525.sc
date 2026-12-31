@@ -196,7 +196,10 @@
 		(switch param1
 			(8
 				(if (not (gEgo has: 13))
+					(gMessager say: 2 8 2)
 					(gCurRoom setInset: inSmellingSalts)
+				else
+					(gMessager say: 2 8 1)
 				)
 			)
 			(else
@@ -320,6 +323,7 @@
 				(gGame points: 1 166)
 				(gEgo get: 13)
 				((ScriptID 21 0) doit: 782) ; addCluesCode
+				(gMessager say: 14 4 0)
 				(self dispose:)
 			)
 			(else

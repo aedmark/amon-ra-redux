@@ -146,6 +146,11 @@
 			(gCurRoom setScript: local2)
 		)
 		(southExitFeature init:)
+		(if (and (== gPrevRoomNum 456) (not local2) (not (IsFlag 189))) ; magRosetta
+			(SetFlag 189)
+			(Animate (gCast elements:) 0)
+			(gMessager say: 34 8 (if (IsFlag 188) 2 else 1))
+		)
 	)
 
 	(method (doit)

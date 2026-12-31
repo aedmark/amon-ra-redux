@@ -144,6 +144,11 @@
 		(pyramid init:)
 		(pyramid2 init:)
 		(eastExitFeature init:)
+		(if (and (== gPrevRoomNum 456) (not (IsFlag 188))) ; magRosetta
+			(SetFlag 188)
+			(Animate (gCast elements:) 0)
+			(gMessager say: 12 8 (if (IsFlag 189) 2 else 1))
+		)
 	)
 
 	(method (dispose)

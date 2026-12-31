@@ -623,7 +623,7 @@
 		(placesTab init: stopUpd:)
 		(thingsTab init: stopUpd:)
 		(miscTab init: stopUpd:)
-		(localproc_1 1)
+		(localproc_1 (if (== gCurRoomNum 715) 4 else 1))
 		(gMouseDownHandler addToFront: self)
 		(gKeyDownHandler addToFront: self)
 		(gDirectionHandler addToFront: self)
