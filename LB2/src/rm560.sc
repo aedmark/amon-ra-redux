@@ -708,10 +708,10 @@
 	(method (onMe param1)
 		(if
 			(and
-				(<= 113 gMouseX)
-				(<= gMouseX 216)
-				(<= 4 gMouseY)
-				(<= gMouseY 41)
+				(<= 50 (param1 x:))
+				(<= (param1 x:) 272)
+				(<= 1 (param1 y:))
+				(<= (param1 y:) 72)
 			)
 			(if (& (OnControl CONTROL (param1 x:) (param1 y:)) $1000)
 				(= noun 24)

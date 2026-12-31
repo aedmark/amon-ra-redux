@@ -754,7 +754,7 @@
 		nsBottom 157
 		nsRight 217
 		sightAngle 40
-		approachX 227
+		approachX 234
 		approachY 174
 	)
 
@@ -785,8 +785,8 @@
 		nsBottom 152
 		nsRight 116
 		sightAngle 40
-		approachX 90
-		approachY 170
+		approachX 83
+		approachY 171
 	)
 
 	(method (doVerb param1)

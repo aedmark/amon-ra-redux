@@ -455,6 +455,7 @@
 (instance floor of Feature
 	(properties
 		name {floor}
+		noun 34
 		onMeCheck 16386
 	)
 )

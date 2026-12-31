@@ -344,6 +344,12 @@
 
 	(method (doVerb param1)
 		(switch param1
+			(21
+				(wire1 doVerb: param1)
+			)
+			(8
+				(wire1 doVerb: param1)
+			)
 			(13
 				(inZiggyDead doVerb: param1)
 			)
@@ -367,6 +373,12 @@
 
 	(method (doVerb param1)
 		(switch param1
+			(21
+				(wire1 doVerb: param1)
+			)
+			(8
+				(wire1 doVerb: param1)
+			)
 			(13
 				(inZiggyDead doVerb: param1)
 			)

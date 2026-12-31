@@ -533,6 +533,9 @@
 					)
 				)
 			)
+			(7
+				(gCurRoom setScript: sTradeBaseBall)
+			)
 			(2
 				(cond
 					((IsFlag 129)
@@ -606,6 +609,9 @@
 						)
 					)
 				)
+			)
+			(7
+				(gCurRoom setScript: sTradeBaseBall)
 			)
 			(2
 				(if (IsFlag 129)

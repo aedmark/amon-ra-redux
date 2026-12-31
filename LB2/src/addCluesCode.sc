@@ -52,9 +52,14 @@
 		(if (== temp1 -1)
 			(return)
 		)
-		(if (and (== (/ param1 256) 4) (<= param1 1088))
+		(if (== (/ param1 256) 4)
 			(for ((= temp0 0)) (< temp0 temp1) ((++ temp0))
-				(if (> (mod (Memory memPEEK (+ local0 (* 2 temp0))) 4096) 1088)
+				(= temp2 (mod (Memory memPEEK (+ local0 (* 2 temp0))) 4096))
+				(if
+					(or
+						(and (<= param1 1088) (> temp2 1088))
+						(and (> param1 1088) (> temp2 param1))
+					)
 					(break)
 				)
 			)
