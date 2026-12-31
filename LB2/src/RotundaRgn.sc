@@ -24,7 +24,36 @@
 	Ziggy 12
 )
 
-(procedure (proc93_2)) ; UNUSED
+(procedure (proc93_2 &tmp temp0)
+	(if
+		(and
+			(== gAct 2)
+			(< global128 14)
+			(OneOf gPrevRoomNum 340 350 360 370)
+		)
+		(= temp0 (RotundaRgn convRoom:))
+		(cond
+			((== temp0 gCurRoomNum)
+				(if (== gPrevRoomNum 340)
+					(Animate (gCast elements:) 0)
+					(gMessager say: 20 0 4 0 0 350)
+				)
+			)
+			((== temp0 350)
+				(Animate (gCast elements:) 0)
+				(gMessager say: 20 0 1 0 0 350)
+			)
+			((== temp0 360)
+				(Animate (gCast elements:) 0)
+				(gMessager say: 20 0 2 0 0 350)
+			)
+			((== temp0 370)
+				(Animate (gCast elements:) 0)
+				(gMessager say: 20 0 3 0 0 350)
+			)
+		)
+	)
+)
 
 ; Act 2 is the party itself. A line written only for the party sits at the
 ; topic's case + 100 and replaces the general line during Act 2, so a topic

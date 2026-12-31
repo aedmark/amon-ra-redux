@@ -407,6 +407,9 @@
 				)
 			)
 		)
+		(if (not script)
+			(proc93_2)
+		)
 	)
 
 	(method (doit)
