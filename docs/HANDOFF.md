@@ -12,30 +12,30 @@ Security: [SECURITY.md](SECURITY.md). Changes: [CHANGELOG.md](CHANGELOG.md). Old
 
 ## Current state
 
-_Last updated: 2026-12-30, session 72, on `master`: full 4-tier interaction response audit and release `v0.2.0`._
+_Last updated: 2026-12-31, session 73, on `master`: playthrough-audit fixes P1-07 through P4-07 complete; P2-11 next._
 
-**Session owner:** none since session 72 (2026-12-30).
+**Session owner:** none since session 73 (2026-12-31).
 
-**In one paragraph:** Phases 1 to 4 are done (except P3-01, retired by D-055); Phase 5's entry gate is the clean
-DOSBox-X playthrough in `PLAYTEST_CHECKLIST.md`. Release `v0.2.0` follows `v0.1.1` with the complete 4-tier
-game-wide interaction response audit (13 commits, `b6a1995` to `7cd665d`): 430 net new message records across 41
-`.MSG` files (28 modified, 13 newly extracted loose overrides), 13 updated room scripts (`rm235`, `rm240`, `rm335`,
-`rm420`, `rm430`, `rm440`, `rm460`, `rm500`, `rm520`, `rm530`, `rm550`, `rm560`, `rm730`), Hand shortcuts, `rm530`
-bulb/fixture wiring, `rm335` double-door noun fix, and `rm450` `shatteredGlass` Look fix. Findings PLAY-001 to
-PLAY-037 are logged; PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024 await a retest, and
-PLAY-006 is open (Phase 5).
+**In one paragraph:** All playthrough-audit roadmap items (`P1-07`, `P1-08`, `P2-09`, `P2-10`, `P3-07`, `P3-08`,
+`P4-07`) are complete and pushed on `master` after `v0.2.0` (`bc6cd16` to `b659a1c`), leaving `P2-11`
+(Inventory-Item-on-World-Object Comedy & Response Audit) and `P5-01` (Act 2 Interactive Investigation Milestone) open.
+Phases 1 to 4 are otherwise done (except P3-01, retired by D-055). Newly allocated state flags in Session 73:
+`Flag 185` (Carrington first-Talk intro), `Flag 186` (one-time street Look-both-ways warning), `Flag 187`
+(`CHARLESTON` speakeasy unlock persistence), `Flag 188`/`189` (Rosetta Stone halves copied confirmations), plus
+unused `global117` (cabbie banter anti-repeat). Findings PLAY-001 to PLAY-037 are logged; PLAY-037, PLAY-002,
+PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024 await a retest, and PLAY-006 is open (Phase 5).
 
-**Verified** (on `master`, session 72; Linux, Wine 11.21, DOSBox-X, Python 3)
+**Verified** (on `master`, session 73; Linux, Wine 11.21, DOSBox-X, Python 3)
 
 Rows run this session say so; the rest are carried over with their date.
 
 | Check | Result |
 | --- | --- |
-| `python3 tools/check_docs.py` (2026-12-30, session 72) | **0 errors, 0 warnings** (archived Session 62) |
-| `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-12-30, session 72) | passed, 31 entries |
-| `python3 tools/check_layout.py` (2026-12-30, session 72) | **0 mismatches**: 221 scripts, 2,367 objects, 114 classes |
-| `python3 tools/uppercase_names.py --check` (2026-12-30, session 72) | clean |
-| 4-tier interaction audit (`b6a1995..7cd665d`) | Compiled (zero `.HEP` growth), `.MSG` round-trip verified, base archive MD5s unchanged, headless DOSBox-X smoke `SMOKE_EXIT=124` |
+| `python3 tools/check_docs.py` (2026-12-31, session 73) | **0 errors, 0 warnings** (archived Session 63) |
+| `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-12-31, session 73) | passed, 31 entries |
+| `python3 tools/check_layout.py` (2026-12-31, session 73) | **0 mismatches**: 221 scripts, 2,367 objects, 114 classes |
+| `python3 tools/uppercase_names.py --check` (2026-12-31, session 73) | clean |
+| Session 73 fixes (`bc6cd16..b659a1c`) | Compiled one script at a time (zero `.HEP` growth), `.MSG` round-trip verified, base archive MD5s unchanged, headless DOSBox-X smoke `SMOKE_EXIT=124` |
 | Maintainer-confirmed in DOSBox-X (carried over, through 2026-10-17) | PLAY-003, PLAY-018, PLAY-025 to PLAY-036, the podium's repeat LOOK and DO |
 
 **Not verified**
@@ -68,12 +68,9 @@ Rows run this session say so; the rest are carried over with their date.
 
 ## Next steps (in order)
 
-1. Maintainer retest of PLAY-037 (Tut's Act 3 introduction, ankh and Dagger reactions, Carrington's Dagger line),
-   PLAY-002 (Rocco's greeting on a second clean-cab ride), PLAY-004 (the barflies' Talk, Ask, Magnifier), and
-   PLAY-008 (grey answered topics in Act 1 and the museum; reopening after a death, after O'Riley's folder,
-   and at an act break), and PLAY-009 (Crodfoller's introduction and the starts of Acts 3 and 5, no quiz).
-2. Publish v0.10 when ready (`LB2/LB2-Redux-v0.10.zip`, patch-only).
-3. Retest PLAY-012 to PLAY-024 and session 54's rooms during the fresh playthrough (`PLAYTEST_CHECKLIST.md`).
+1. Complete `P2-11` (3-batch Inventory-Item-on-World-Object Comedy & Response Audit: Act 1 streets/docks/police/speakeasy, Museum exhibits and corpses, Pippin `1882.MSG` and Tut `1883.MSG` cast gaps).
+2. Refresh `docs/CHANGELOG.md`, `docs/manual/amon-ra.manual.json` (rebuild `docs/manual/manual.html`), and homepage/docs, then cut release `v0.3.0` when ready.
+3. Maintainer DOSBox-X playtest of Session 73 changes alongside PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024 (`PLAYTEST_CHECKLIST.md`).
 4. Check the podium's collision from both sides and a Magnifier repeat.
 5. PLAY-006 belongs to Phase 5; no other finding is open.
 6. Begin P5-01 design only after the playthrough gate closes.
@@ -101,6 +98,40 @@ agent) gets a short entry too, written by whoever notices it. Past 10 entries, m
 **Left undone:**
 **Next session should start with:**
 ```
+
+### Session 73: 2026-12-31: Playthrough Audit Fixes (P1-07 to P4-07)
+
+**Contributor:** Antigravity and maintainer
+
+**Goal:** Resolve and push all verified findings from the Dia Lacina (`l77NQNs2Ia4`) and halfmoonjoe (`pwuD_adX-PE`, `Q9C-wRPYspM`) playthrough audits across Phases 1 to 4, then begin `P2-11`.
+
+**Done:**
+- `P1-07` (`bc6cd16`): lengthened `rm720` mouse Work Boot timer (`6s -> 10s`), removed dead `rm730` `disable: 7`, fixed lit-lantern snake bite `handsOff` hang, fixed `rm448.sc:681` assignment typo, guarded empty backspace in `inNotebook.sc:567`, fixed `rm370` Act 2 facing, and restored `525.MSG (4, 4, 0, 1)` `"flesh-eating beetles"`.
+- `P1-08` (`dc96fa9`, `3be18b5`): fixed `rm350` water-glass approach points and `sMeetSteve` trigger, widened `rm560` skylight `genericStars` box and side exit strips (`rm350`/`rm360`/`rm370`/`rm420`), added `rm490` `floor` noun `34`, sorted hieroglyph clues A to Z in `addCluesCode.sc`, wired `rm435` `wire2`/`wire3` and `rm260` baseball trade, prioritized `rm650` `secretButton`, and wired `rm400` `daggerGone`.
+- `P2-09` (`2d427e7`, `ec6331c`): fixed 1926 anachronisms, continuity slips, and typos across 30 `.MSG` files (incl. new loose `500.MSG` and `561.MSG`) and 5 scripts (`rm490`, `rm700`, `rm720`, `rm730`, `rm740`).
+- `P2-10` (`1c548b1`, `b1ee337`, `0e8bdb2`): added names to 6 cast Look descriptions, Carrington case `80` intro (`Flag 185`), merged Steve Pippin line and added `1027` Burglary reply, Ziggy `"Who sent ya?"` non-person prompt and `-1` cancel handling, `rm320` bathroom reply wiring and `sleazy` Hand cycle, and `440.MSG (11, 29, 0, 1)` Dinosaur Bone-on-Pippin joke.
+- `P3-07` (`0e8bdb2`): one-time unlooked street-crossing warning (`Flag 186`, new loose `91.MSG`) and wider side strips (`streetRgn.sc`), persistent `CHARLESTON` speakeasy unlock (`Flag 187`, `rm300.sc`), `global128 == 14` Act 2 guest placement (`rm350`/`rm360`/`rm370`), early Act 5 `rm480` T-Rex button lockout, visible-only `MuseumRgn::nobodyAround`, anti-repeat cabbie banter (`global117`, 3 new 1926 Rocco lines in `250.MSG`), unconditional `rm520` `mountedSkull` init, `rm320` party confirmation prompt, `rm640` Snake Lasso discovery line and button text, and `rm630` dermestid beetle clues + 10s timer + slam-lid escape (`630.MSG`).
+- `P3-08` (`35a56bd`): Rosetta Stone copying confirmations (`Flag 188`/`189`, `rm454`/`rm520`), unused `rm525` `feBody` Magnifier lines plus smelling-salts pickup context line, and `inNotebook` auto-opening on `miscTab` in `rm715`.
+- `P4-07` (`b659a1c`): reconciled Act 6 bad-ending verdicts (`750.MSG`) and O'Riley epilogue cards (`785.MSG`) with the T-Rex capture, updated Q15 High Priest wrong-answer text, and added O'Riley's `"girlie"` tell in new loose `790.MSG`.
+- Archived Session 63 verbatim to `docs/archive/SESSION_LOG_2026_11.md`.
+
+**Decisions:** none.
+
+**Verified:**
+- Compiled all modified scripts one at a time via `tools/compile.py` (0-byte `.HEP` growth across all batches).
+- Binary `.MSG` round-trip checks passed for all patched and newly extracted `.MSG` modules.
+- `python3 tools/check_docs.py`: 0 errors, 0 warnings.
+- `python3 tools/manual.py check docs/manual/amon-ra.manual.json`: passed, 31 entries.
+- `python3 tools/check_layout.py`: 221 scripts, 2,367 objects, 114 classes, 0 mismatch(es).
+- `python3 tools/uppercase_names.py --check`: clean.
+- Base archive MD5s (`LB2/RESOURCE.000`, `LB2/RESOURCE.MAP`) match `LB2_vanilla/`.
+- Headless DOSBox-X startup smoke passed (`SMOKE_EXIT=124`).
+
+**Not verified:** Visual in-game DOSBox-X playtesting of Session 73 script and message changes.
+
+**Left undone:** `P2-11` (Inventory-Item-on-World-Object Comedy & Response Audit), release prep for `v0.3.0`, and `P5-01`.
+
+**Next session should start with:** `P2-11` Batch 1 (Act 1 comedy responses).
 
 ### Session 72: 2026-12-30: Full 4-Tier Interaction Response Audit and Release v0.2.0
 
@@ -641,33 +672,5 @@ with `wineserver -k`. No game file changed, so no boot test.
 this repository (created 2026-10-12), so the "two" `hook.dll` copies were one file.
 
 **Left undone:** Whether to repair or retire `hook.dll`'s capture (it has done nothing since `dumps/` was removed).
-
-**Next session should start with:** the maintainer's retests (Next steps 1).
-
-### Session 63: 2026-11-08: Helper Build Command and Incident Response
-
-**Contributor:** Claude Code and maintainer
-
-**Goal:** Answer Q-003 and record the maintainer's confirmation of the incident response.
-
-**Done:**
-- Pushed session 62 (`f4af14b`). The maintainer confirmed `SECURITY.md`'s incident response.
-- Q-003: the helpers are 32-bit MinGW-w64 builds. Evidence: `i686-w64-mingw32` CRT paths and GCC strings in the
-  binaries; imports limited to `KERNEL32`, `USER32`, and the UCRT; `tools/compile.py` has built a missing
-  `compile_any.exe` with `i686-w64-mingw32-gcc` since `8d764df`. Recorded in TESTING's environment recipes,
-  ARCHITECTURE's dependencies and state, and AGENTS.
-- Found that three helpers load `hook.dll` from the old checkout path (`/home/gordonk/PycharmProjects/amon-ra-redux`);
-  recorded under ARCHITECTURE's Claims vs. code. Moved session 53 to the archive.
-
-**Decisions:** none.
-
-**Verified:** All 24 `tools/*.c` built without errors in a scratch folder with GCC 16.2.0 (`-shared` for
-`hook_dll.c`). 15 match the committed-era binaries' DLL imports; the other 9 differ only by extra UCRT import DLLs
-in the older builds. The two `hook.dll` copies have the same MD5. `python3 tools/check_docs.py`: 0 errors,
-0 warnings. The binaries in `tools/` were not replaced.
-
-**Not verified:** A rebuilt helper was not run against SCI Companion.
-
-**Left undone:** Pointing the three helpers at this repository's `hook.dll` (a code change; not requested).
 
 **Next session should start with:** the maintainer's retests (Next steps 1).
