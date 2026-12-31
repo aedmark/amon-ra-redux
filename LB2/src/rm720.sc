@@ -786,7 +786,11 @@
 						(gMessager say: 21 1 2)
 					)
 					(else
-						(super doVerb: param1)
+						(if (IsFlag 122)
+							(super doVerb: param1)
+						else
+							(gMessager say: 21 1 3)
+						)
 					)
 				)
 			)

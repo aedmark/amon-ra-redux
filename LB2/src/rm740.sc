@@ -968,7 +968,7 @@
 	(method (doVerb param1)
 		(switch param1
 			(1
-				(gMessager say: 1 1 27 0 0 1887)
+				(gMessager say: 1 1 (if (IsFlag 122) 27 else 28) 0 0 1887)
 			)
 			(4
 				(gMessager say: 1 4 27 0 0 1887)

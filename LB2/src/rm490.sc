@@ -489,6 +489,13 @@
 
 	(method (doVerb param1)
 		(switch param1
+			(1
+				(if (IsFlag 36)
+					(gMessager say: 6 1 1)
+				else
+					(super doVerb: param1 &rest)
+				)
+			)
 			(13
 				(proc0_8 0)
 				(inHead dispose:)

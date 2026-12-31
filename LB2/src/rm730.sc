@@ -696,7 +696,7 @@
 				(if (== (gCurRoom picture:) 780)
 					(gMessager say: 4 1 1)
 				else
-					(gMessager say: 1 1 27 0 0 1887)
+					(gMessager say: 1 1 (if (IsFlag 122) 27 else 28) 0 0 1887)
 				)
 			)
 			(4
