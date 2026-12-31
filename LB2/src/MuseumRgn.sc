@@ -1920,6 +1920,14 @@
 	)
 
 	(method (doVerb param1 param2 &tmp temp0 temp1 temp2)
+		(if (== param1 2)
+			(if (not (SetFlag 185))
+				(self sayAndHold: noun param1 80 0 0 modNum)
+			else
+				(super doVerb: param1)
+			)
+			(return)
+		)
 		(if (OneOf param1 6 14)
 			(if
 				(==

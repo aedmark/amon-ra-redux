@@ -438,14 +438,7 @@
 						(gMessager say: 10 6 12 0 self)
 					)
 					(258
-						(switch (++ local58)
-							(1
-								(gMessager say: 10 6 13 0 self)
-							)
-							(else
-								(gMessager say: 10 6 14 0 self)
-							)
-						)
+						(gMessager say: 10 6 13 0 self)
 					)
 					(263
 						(gMessager say: 10 6 26 0 self)
@@ -471,6 +464,9 @@
 					)
 					(1026
 						(gMessager say: 10 6 28 0 self)
+					)
+					(1027
+						(gMessager say: 10 6 29 0 self)
 					)
 					(773
 						(gMessager say: 10 6 20 0 self)
