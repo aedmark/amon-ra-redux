@@ -12,7 +12,7 @@ Every fact has one home; update the document that owns a change.
 | `docs/ARCHITECTURE.md` | How does the system fit together and what invariants hold? | Rationale (DECISIONS) or chronology | Engine boundaries, patch loading, or subsystem designs change. |
 | `docs/DECISIONS.md` | Why was a durable architectural choice made? | Routine implementation detail | A durable choice is made or superseded, a tension is held or resolved, or a question is asked or answered. |
 | `docs/TESTING.md` | How is behavior verified and what remains unproved? | Current results (HANDOFF) | Test commands, test cases, or DOSBox-X recipes change. |
-| `docs/index.html` | Self-contained static homepage (what Redux is, how to apply the patch, and fixes in `v0.2.0`). | Release-by-release engineering detail (CHANGELOG / manual) | A release, install flow, or headline fix list changes. |
+| `docs/index.html` | Self-contained static homepage (what Redux is, how to apply the patch, and fixes in `v0.3.0`). | Release-by-release engineering detail (CHANGELOG / manual) | A release, install flow, or headline fix list changes. |
 | `docs/WALKTHROUGH.md` | What is the optimized perfect-run route and Act 6 inquest answer key? | Technical implementation notes (manual) | Evidence requirements, inquest answers, or puzzle routes change. |
 | `docs/ALPHA_PLAYTESTING.md` | How do public testers install, test, and report the current build? | Findings (PLAYTEST_CHECKLIST) | Install steps, checks, or reporting change. |
 | `docs/alpha-playtest.html` | The same, as a self-contained page for Neocities. | Anything not in the tester guide | The download, checklist, or report form changes. |

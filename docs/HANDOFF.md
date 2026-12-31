@@ -12,17 +12,17 @@ Security: [SECURITY.md](SECURITY.md). Changes: [CHANGELOG.md](CHANGELOG.md). Old
 
 ## Current state
 
-_Last updated: 2026-12-31, session 73, on `master`: playthrough-audit fixes P1-07 through P4-07 complete; P2-11 next._
+_Last updated: 2026-12-31, session 73, on `master`: Phases 1 to 4 complete and release `v0.3.0`._
 
 **Session owner:** none since session 73 (2026-12-31).
 
-**In one paragraph:** All playthrough-audit roadmap items (`P1-07`, `P1-08`, `P2-09`, `P2-10`, `P3-07`, `P3-08`,
-`P4-07`) are complete and pushed on `master` after `v0.2.0` (`bc6cd16` to `b659a1c`), leaving `P2-11`
-(Inventory-Item-on-World-Object Comedy & Response Audit) and `P5-01` (Act 2 Interactive Investigation Milestone) open.
-Phases 1 to 4 are otherwise done (except P3-01, retired by D-055). Newly allocated state flags in Session 73:
-`Flag 185` (Carrington first-Talk intro), `Flag 186` (one-time street Look-both-ways warning), `Flag 187`
-(`CHARLESTON` speakeasy unlock persistence), `Flag 188`/`189` (Rosetta Stone halves copied confirmations), plus
-unused `global117` (cabbie banter anti-repeat). Findings PLAY-001 to PLAY-037 are logged; PLAY-037, PLAY-002,
+**In one paragraph:** Phases 1 to 4 are complete (except P3-01, retired by D-055), and release `v0.3.0` packages
+503 loose patch files (`LB2/LB2-Redux-v0.3.0.zip`, `576,006` bytes, mirrored to `LB2 (legal)/patched files`).
+Session 73 closed `P1-07`, `P1-08`, `P2-09`, `P2-10`, `P2-11`, `P3-07`, `P3-08`, and `P4-07` (`bc6cd16` to `745a404`).
+Newly allocated state flags in Session 73: `Flag 185` (Carrington first-Talk intro), `Flag 186` (one-time street
+Look-both-ways warning), `Flag 187` (`CHARLESTON` speakeasy unlock persistence), `Flag 188`/`189` (Rosetta Stone
+halves copied confirmations), plus unused `global117` (cabbie banter anti-repeat). Phase 5 (`P5-01`) awaits the clean
+DOSBox-X playthrough gate in `PLAYTEST_CHECKLIST.md`. Findings PLAY-001 to PLAY-037 are logged; PLAY-037, PLAY-002,
 PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024 await a retest, and PLAY-006 is open (Phase 5).
 
 **Verified** (on `master`, session 73; Linux, Wine 11.21, DOSBox-X, Python 3)
@@ -68,12 +68,10 @@ Rows run this session say so; the rest are carried over with their date.
 
 ## Next steps (in order)
 
-1. Complete `P2-11` (3-batch Inventory-Item-on-World-Object Comedy & Response Audit: Act 1 streets/docks/police/speakeasy, Museum exhibits and corpses, Pippin `1882.MSG` and Tut `1883.MSG` cast gaps).
-2. Refresh `docs/CHANGELOG.md`, `docs/manual/amon-ra.manual.json` (rebuild `docs/manual/manual.html`), and homepage/docs, then cut release `v0.3.0` when ready.
-3. Maintainer DOSBox-X playtest of Session 73 changes alongside PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024 (`PLAYTEST_CHECKLIST.md`).
-4. Check the podium's collision from both sides and a Magnifier repeat.
-5. PLAY-006 belongs to Phase 5; no other finding is open.
-6. Begin P5-01 design only after the playthrough gate closes.
+1. Maintainer DOSBox-X playtest of `v0.3.0` (Session 73 changes alongside PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024 in `PLAYTEST_CHECKLIST.md`).
+2. Check the podium's collision from both sides and a Magnifier repeat.
+3. PLAY-006 belongs to Phase 5; no other finding is open.
+4. Begin `P5-01` (Act 2 Interactive Investigation Milestone) design only after the playthrough gate closes.
 
 ## Open questions for maintainers
 
@@ -113,6 +111,8 @@ agent) gets a short entry too, written by whoever notices it. Past 10 entries, m
 - `P3-07` (`0e8bdb2`): one-time unlooked street-crossing warning (`Flag 186`, new loose `91.MSG`) and wider side strips (`streetRgn.sc`), persistent `CHARLESTON` speakeasy unlock (`Flag 187`, `rm300.sc`), `global128 == 14` Act 2 guest placement (`rm350`/`rm360`/`rm370`), early Act 5 `rm480` T-Rex button lockout, visible-only `MuseumRgn::nobodyAround`, anti-repeat cabbie banter (`global117`, 3 new 1926 Rocco lines in `250.MSG`), unconditional `rm520` `mountedSkull` init, `rm320` party confirmation prompt, `rm640` Snake Lasso discovery line and button text, and `rm630` dermestid beetle clues + 10s timer + slam-lid escape (`630.MSG`).
 - `P3-08` (`35a56bd`): Rosetta Stone copying confirmations (`Flag 188`/`189`, `rm454`/`rm520`), unused `rm525` `feBody` Magnifier lines plus smelling-salts pickup context line, and `inNotebook` auto-opening on `miscTab` in `rm715`.
 - `P4-07` (`b659a1c`): reconciled Act 6 bad-ending verdicts (`750.MSG`) and O'Riley epilogue cards (`785.MSG`) with the T-Rex capture, updated Q15 High Priest wrong-answer text, and added O'Riley's `"girlie"` tell in new loose `790.MSG`.
+- `P2-11` (`745a404`): added 67 new inventory-on-world-object and cast comedy reactions across 20 `.MSG` files (zero script edits, zero `.HEP` growth).
+- Built `LB2/LB2-Redux-v0.3.0.zip` (503 loose patch files, `576,006` bytes), mirrored `LB2 (legal)/patched files`, rebuilt `docs/manual/manual.html`, and updated release docs for `v0.3.0`.
 - Archived Session 63 verbatim to `docs/archive/SESSION_LOG_2026_11.md`.
 
 **Decisions:** none.
@@ -129,9 +129,9 @@ agent) gets a short entry too, written by whoever notices it. Past 10 entries, m
 
 **Not verified:** Visual in-game DOSBox-X playtesting of Session 73 script and message changes.
 
-**Left undone:** `P2-11` (Inventory-Item-on-World-Object Comedy & Response Audit), release prep for `v0.3.0`, and `P5-01`.
+**Left undone:** `P5-01` (awaits the clean DOSBox-X playthrough gate).
 
-**Next session should start with:** `P2-11` Batch 1 (Act 1 comedy responses).
+**Next session should start with:** maintainer DOSBox-X playtesting of `v0.3.0` (`PLAYTEST_CHECKLIST.md`).
 
 ### Session 72: 2026-12-30: Full 4-Tier Interaction Response Audit and Release v0.2.0
 

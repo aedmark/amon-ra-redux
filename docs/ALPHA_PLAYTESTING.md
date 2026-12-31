@@ -15,8 +15,8 @@ its `VERSION` file starts with `1.000`, and Sierra's own patch files (`0.SCR`, `
 
 1. Copy your installed game to a new directory and keep the original as an untouched backup. Do not patch a copy that
    already holds another Redux build or other mods.
-2. Extract `LB2-Redux-v0.2.0.zip` into that directory, replacing the existing files when asked. (The zip also
-   includes `WALKTHROUGH.md`.)
+2. Extract `LB2-Redux-v0.3.0.zip` into that directory, replacing the existing files when asked. (For the route guide,
+   see `docs/WALKTHROUGH.md` in the repository.)
    - On Windows and macOS, ordinary extraction is fine.
    - On Linux, file names are case-sensitive. Redux's files have uppercase names, as on Sierra's disks, so they
      replace a copy installed from those disks. If any of your copy's file names are lowercase, uppercase them first,
@@ -35,6 +35,26 @@ its `VERSION` file starts with `1.000`, and Sierra's own patch files (`0.SCR`, `
 
 If launching manually in DOSBox-X, mount the patched game directory as drive C and run `SCIDHUV.EXE`. Repository
 users can run `./tools/run_dosbox.sh` from the project root.
+
+## What's new in v0.3.0
+
+- **Phases 1 to 4 complete (`P1-07`, `P1-08`, `P2-09`, `P2-10`, `P2-11`, `P3-07`, `P3-08`, `P4-07`):** Resolves all
+  verified playthrough-audit findings from two full runs plus the inventory-on-world-object comedy audit (**503** loose
+  patch files).
+- **Act 5 & hotspot fixes (`P1-07`, `P1-08`):** 10s `rm720` Work Boot mouse timer, `rm730` lit-lantern snake bite hang
+  fix, `rm448` typo, `inNotebook` empty-backspace guard, `rm350` water-glass approach points and `sMeetSteve`, `rm560`
+  skylight hitbox, `rm400` `daggerGone`, `rm490` `floor`, A-to-Z hieroglyphs, `rm435` wires, `rm260` baseball trade,
+  `rm650` `secretButton`, and 10 px side exit strips.
+- **Traversal & puzzle QoL (`P3-07`, `P3-08`):** One-time street Look-both-ways warning (`91.MSG`), persistent
+  `CHARLESTON` unlock (`rm300`), Act 2 guests staying after the 14th eavesdrop, early Act 5 `rm480` T-Rex button
+  lockout, visible-only `nobodyAround`, anti-repeat cabbie banter with 3 new 1926 lines, `rm520` `mountedSkull` fix,
+  `rm320` party confirmation, `rm630` beetle clues + 10s timer + slam-lid escape, Rosetta Stone copying confirmations,
+  `rm525` smelling-salts Magnifier/pickup lines, and `inNotebook` auto-opening on hieroglyphs in `rm715`.
+- **Dialogue, continuity, comedy & endings (`P2-09`, `P2-10`, `P2-11`, `P4-07`):** 1926 anachronism/typo pass across
+  30 `.MSG` files, named cast Looks and Carrington intro, 67 new inventory-on-world-object and cast comedy lines across
+  20 `.MSG` files, and reconciled Act 6 bad-ending verdicts, O'Riley epilogue cards, and `790.MSG` `"girlie"` tell.
+
+Saves from earlier alphas may not restore cleanly; please start a new game.
 
 ## What's new in v0.2.0
 
@@ -333,7 +353,7 @@ existing report first, but add your save or reproduction details when they provi
 Please use this template:
 
 ```text
-Release build: v0.2.0
+Release build: v0.3.0
 Environment: DOSBox-X version / ScummVM version / other
 Operating system:
 Act and location:

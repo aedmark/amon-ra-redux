@@ -6,6 +6,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-31
+
+### Added
+- Completed `P2-11` (Inventory-Item-on-World-Object Comedy & Response Audit): added **67 new tailored reactions across 20 `.MSG` files** (zero script edits, zero `.HEP` growth) spanning Act 1 (`210`, `240`, `280`, `310`, `320.MSG`), museum exhibits, props, and Smelling Salts on all 6 corpses (`400`, `420`, `440`, `454`, `480`, `490`, `500`, `510`, `520`, `525`, `630`, `640`, `720.MSG`), Pippin's Water Glass (`1882.MSG`), and 14 Tut Smith reactions (`1883.MSG`).
+- Completed `P2-10` character ID, introduction, and Ask-state updates: named all 6 nameless cast Look descriptions (`1883`, `1884`, `1886`, `1890`, `1891`, `1892.MSG`); added Carrington's case `80` self-introduction (`Flag 185`, `RotundaRgn.sc`, `MuseumRgn.sc`, `1886.MSG`); merged Steve's second Pippin line and added his `1027` Burglary reply (`240.MSG`, `rm240.sc`); added Ziggy's `"Who sent ya?"` non-person prompt and cancel handling (`rm310.sc`, `310.MSG`); wired `rm320` bathroom replies (`320.MSG`) and `sleazy` Hand cycle; and added the `rm440` Dinosaur Bone-on-Pippin response (`440.MSG`).
+- Added one-time game-wide unlooked street-crossing warning (`Flag 186`, `streetRgn.sc`, new loose `91.MSG`) with widened Look-both-ways side strips (`P3-07`).
+- Added 3 new 1926 Rocco cabbie banter lines (`250.MSG`), `"Ready to go to the party?"` confirmation prompt in `rm320` (`320.MSG`), Snake Lasso discovery line in `rm640` (`640.MSG`), and dermestid beetle clues plus safe slam-lid escape in `rm630` (`630.MSG`, `P3-07`).
+- Added first-time Rosetta Stone notebook copying confirmations (`Flag 188`/`189`, `rm454`/`rm520`, `454`/`520.MSG`) and a period smelling-salts pickup line (`525.MSG`, `P3-08`).
+
+### Changed
+- Persisted `CHARLESTON` speakeasy unlock across alley visits (`Flag 187`, `rm300.sc`); added `global128 == 14` Act 2 guest placement with Pippin and O'Riley absent (`rm350`, `rm360`, `rm370`); locked out `rm480` T-Rex `signButton` during early Act 5 while preserving `sChaseSequence`; prevented immediate repeat cabbie banter (`global117`, `rm250.sc`); lengthened `rm630` beetle trunk mouse timer to 10s; and updated `rm640` secret wall button wording (`P3-07`).
+- Updated `inNotebook::init` (`inNotebook.sc`) to open directly on `miscTab` (hieroglyphs) during `rm715` (`P3-08`).
+- Reconciled Act 6 bad-ending Coroner verdicts (`750.MSG`) and O'Riley epilogue cards (`785.MSG`) with trapping O'Riley inside the T-Rex, updated Q15 High Priest wrong-answer text (`750.MSG`), and added O'Riley's `"girlie"` callback in newly extracted `790.MSG` (`P4-07`).
+
+### Fixed
+- Completed `P1-07`: lengthened `rm720` Work Boot mouse timer (`6s -> 10s`), removed dead `rm730` `disable: 7`, fixed lit-lantern snake bite `handsOff` hang (`rm730`), fixed `rm448` assignment typo, guarded empty backspace in `inNotebook.sc`, fixed `rm370` Act 2 facing, and restored `525.MSG` `"flesh-eating beetles"`.
+- Completed `P1-08`: fixed `rm350` water-glass approach points and `sMeetSteve`, widened `rm560` skylight `genericStars` and side exit strips (`rm350`/`rm360`/`rm370`/`rm420`), added `rm490` `floor` noun `34` and `rm400` `daggerGone`, sorted hieroglyph clues A to Z (`addCluesCode.sc`), forwarded `rm435` `wire2`/`wire3` and wired `rm260` baseball trade, and prioritized `rm650` `secretButton`.
+- Completed `P2-09`: fixed 1926 anachronisms, factual/continuity slips, and typos across 30 `.MSG` files (including newly extracted `500.MSG` and `561.MSG`) and 5 scripts (`rm490`, `rm700`, `rm720`, `rm730`, `rm740`).
+- Tightened `MuseumRgn::nobodyAround` to require visible on-screen actors and moved `rm520` `mountedSkull` init outside the pre-4:15 a.m. branch (`P3-07`), and wired both unused `rm525` `feBody` Magnifier lines (`P3-08`).
+
 ## [0.2.0] - 2026-12-30
 
 ### Added
