@@ -121,7 +121,10 @@
 				(gEgo setCycle: End self)
 			)
 			(3
-				(gEgo get: 35 normalize: 831 loop: 3)
+				(gEgo get: -1 35 normalize: 831 loop: 3)
+				(gMessager say: 11 4 1 0 self)
+			)
+			(4
 				(gGame handsOn:)
 				(self dispose:)
 			)
