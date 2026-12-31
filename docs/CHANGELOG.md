@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
+### Added
+- Completed the game-wide 4-tier interaction response audit across 41 `.MSG` files (28 modified, 13 newly extracted loose overrides: `280`, `300`, `320`, `330`, `350`, `360`, `370`, `430`, `440`, `450`, `525`, `650`, and `700.MSG`), adding **430 net new message records** so Look, Hand, Magnifier, Talk, and Ask interactions return tailored responses instead of silent or generic defaults:
+  - **Tier 1 (critical rooms and interactions):** Missing Look, Hand, and Magnifier responses across `rm235`, `rm335`, `rm455`, `rm460`, `rm530`, and `rm715`.
+  - **Tier 2 (actors and chase):** Missing actor responses across `rm230`, `rm240`, `rm290`, `rm420`, `rm430`, `rm460`, `rm480`, `rm520`, `rm720`, and `rm730`.
+  - **Tier 3A–3C (living-person Magnifier, Props, Views, Insets, Doors):** Spoken in-character Magnifier reactions from living characters (`210`, `230`, `250`, `280`, `310`, `320.MSG`), missing Prop/View/Inset lines across 12 rooms, and 14 Door Magnifier plus remaining Prop/View/Inset lines across 16 message files.
+  - **Tier 4A–4F (Features across Acts 1–5):** Missing Feature Hand and Magnifier lines across Act 1 (`rm210`–`rm320`), Act 2 (`rm330`–`rm370`), Main Floor (`rm400`–`rm460`), Offices (`rm510`–`rm565`), Basement (`rm600`–`rm650`), and Act 5 (`rm700`–`rm740`).
+
+### Changed
+- Added Hand (`verb 4`) shortcuts and forwarding across `rm235` (desk blotter corners lift on Hand and Look forwards to `keyUnder`), `rm440` (`otherHalf` forwards Hand to `rm440Door`), `rm500` (`bifocals` and `redHair` forward Hand to Magnifier), `rm520` (`deadCountess` forwards Hand to Look; `cobraCage` forwards Hand to `cobra`), `rm550` (`hairs`, `dressShred`, `shoe` forward Hand to Look), and `rm560` (`deadWatney`, `intercom`, `phone` forward Hand to Look).
+- Wired `rm530` stairwell `lightBulb` Magnifier (`verb 8`) and bulb replacement (`verb 33`) plus `lightFixture` Hand/bulb shortcuts when the spare bulb is in inventory.
+- Corrected `rm335` `otherDoor` noun (`16` to `3`) so both sides of the double door share the right description.
+- Tightened continuity and tone in 3 earlier lines: replaced the anachronistic "Art Deco" reference with geometric wording in `350.MSG` and removed repeated "Best leave" phrasing in `400.MSG` and `520.MSG`.
+
+### Fixed
+- Replaced the mis-copied `rm450` `shatteredGlass` Look response in `450.MSG` (newly extracted loose override) and routed `rm240`, `rm420`, `rm430`, `rm460`, and `rm730` actor verbs to tailored responses.
+
 ## [0.1.1] - 2026-12-30
 
 ### Added

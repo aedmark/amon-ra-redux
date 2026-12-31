@@ -2,6 +2,45 @@
 
 Archived verbatim from `docs/HANDOFF.md` when its live session log exceeded ten entries.
 
+### Session 62: 2026-11-08: Manifold Tier 3 (Docs Structure)
+
+**Contributor:** Claude Code and maintainer
+
+**Goal:** Bring HANDOFF, ARCHITECTURE, TESTING, SECURITY, CONTRIBUTING, and the documentation map up to the
+Manifold template's structure (Tier 3).
+
+**Done:**
+- Pushed session 61 (`5ab3399`).
+- `ARCHITECTURE.md`: a one-paragraph shape; Code map; Interfaces and data flow; every invariant names what enforces
+  it (most are by hand), plus a new uppercase-names invariant; Boundaries; Dependencies with observed versions; State
+  and caches; Failure modes; Claims vs. code (the 34 drifted patches, stale `.sco` files, `docs/dialogue/`, D-041's
+  untested hazard). The diagram's "Decompile & Edit" label now reads "Edit source & messages", since the source came
+  from Sluicebox's tools.
+- `TESTING.md`: the suite table gains Proves and Does not prove columns and three rows (routine comparison, windowed
+  boot, save checkpoints); fast and full sets; Before any run; Adding a check; Change-to-check matrix; Manual checks;
+  Environment recipes; three pitfalls.
+- `HANDOFF.md`: a stamped Verified table (commit, environment, which rows were carried over), branch and commit in
+  Last updated, and the session-log template.
+- `SECURITY.md`: an assets table with owners, secure development rules, security verification, and an incident
+  response the maintainer has not yet confirmed. `CONTRIBUTING.md`: assumption check, Verify, Submit and review,
+  Compatibility and migrations. `docs/README.md`: a Does not own column and an update-triggers table.
+  `archive/README.md`: the retention line. Moved session 52 to the archive.
+
+**Decisions:** none.
+
+**Verified:** `python3 tools/check_docs.py`: 0 errors, 0 warnings in 18 files. The manual check passed.
+`python3 tools/check_layout.py`: 0 mismatches. Code-map files and entry points checked against `LB2/src/`.
+
+**Not verified:** No game files changed; no boot test needed. The headless-smoke pitfall (a black-screen stall would
+pass) is inferred, not observed.
+
+**Corrections:** The first code-map draft named a nonexistent `n090.sc`; Script 90 is `MuseumRgn.sc`.
+
+**Left undone:** Q-003 (helper build command). The incident response in `SECURITY.md` needs the maintainer's
+confirmation.
+
+**Next session should start with:** the maintainer's retests (Next steps 1).
+
 ### Session 61: 2026-11-08: Manifold Tier 2 (AGENTS.md)
 
 **Contributor:** Claude Code and maintainer

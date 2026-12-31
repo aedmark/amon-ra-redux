@@ -15,7 +15,7 @@ its `VERSION` file starts with `1.000`, and Sierra's own patch files (`0.SCR`, `
 
 1. Copy your installed game to a new directory and keep the original as an untouched backup. Do not patch a copy that
    already holds another Redux build or other mods.
-2. Extract `LB2-Redux-v0.1.1.zip` into that directory, replacing the existing files when asked. (The zip also
+2. Extract `LB2-Redux-v0.2.0.zip` into that directory, replacing the existing files when asked. (The zip also
    includes `WALKTHROUGH.md`.)
    - On Windows and macOS, ordinary extraction is fine.
    - On Linux, file names are case-sensitive. Redux's files have uppercase names, as on Sierra's disks, so they
@@ -35,6 +35,27 @@ its `VERSION` file starts with `1.000`, and Sierra's own patch files (`0.SCR`, `
 
 If launching manually in DOSBox-X, mount the patched game directory as drive C and run `SCIDHUV.EXE`. Repository
 users can run `./tools/run_dosbox.sh` from the project root.
+
+## What's new in v0.2.0
+
+- **Game-wide 4-tier interaction response audit:** Added **430 net new message records** across 41 `.MSG` files (28
+  modified, 13 newly extracted loose overrides: `280`, `300`, `320`, `330`, `350`, `360`, `370`, `430`, `440`, `450`,
+  `525`, `650`, and `700.MSG`), filling missing Look, Hand, Magnifier, Talk, and Ask replies across Acts 1 to 5,
+  including spoken in-character Magnifier reactions from living characters.
+- **Hand shortcuts and room wiring (13 room scripts):** Added Hand shortcuts on desk blotter corners (`rm235`, plus
+  Look to `keyUnder`), `otherHalf` (`rm440`), `bifocals`/`redHair` (`rm500`), `deadCountess` and `cobraCage`
+  (`rm520`), `hairs`/`dressShred`/`shoe` (`rm550`), and `deadWatney`/`intercom`/`phone` (`rm560`); wired `rm530`
+  `lightBulb`/`lightFixture` Hand, Magnifier, and spare-bulb verbs; fixed `rm335` `otherDoor` noun (`16` to `3`); and
+  routed `rm240`, `rm420`, `rm430`, `rm460`, and `rm730` actor verbs to tailored responses.
+- **Polish and message fix:** Replaced the mis-copied `rm450` `shatteredGlass` Look response (`450.MSG`), replaced the
+  anachronistic "Art Deco" line in `350.MSG` with geometric wording, and removed repeated "Best leave" phrasing in
+  `400.MSG` and `520.MSG`.
+- **Includes `v0.1.1`, `v0.1.0`, `v0.12-alpha`, and `v0.11-alpha`:** Act 5 save/restore lockout removals, killer
+  Look/Talk lines, tiered Act 6 inquest (`Q1`–`Q16` headers, 9 core vs. 4 bonus items, Special Commendation), Heimlich's
+  Garter QoL, `Error 4` crash fixes, softlocks, auto-lit lantern (`rm666`), coal-chute fallbacks (`rm720`), restored
+  Rameses Dagger scene (`rm715`), Act 3 patrols, and the 1926 anachronism sweep.
+
+Saves from earlier alphas may not restore cleanly; please start a new game.
 
 ## What's new in v0.1.1
 
@@ -312,7 +333,7 @@ existing report first, but add your save or reproduction details when they provi
 Please use this template:
 
 ```text
-Release build: v0.1.1
+Release build: v0.2.0
 Environment: DOSBox-X version / ScummVM version / other
 Operating system:
 Act and location:

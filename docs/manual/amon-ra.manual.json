@@ -250,7 +250,8 @@
               "Intercom buttons: In Room 400/420, expand button feature rectangular bounds and assign distinct click regions for each button row.",
               "Poetry book: In Room 230 (Office/Library), enlarge the desk book polygon so clicks on the book spine and edges register reliably.",
               "Rodin Room eastDoor seam (rm510 / 510.HEP): Adjusted eastDoor approach coordinates from (309, 163) to (305, 170) so using the glass on Yvette's door does not wedge Laura in the 3px polygon seam.",
-              "Heimlich's Garter bookshelf (rm650): Enabled Look, Hand, and Magnifier on shelf6b (local2 = 6) and auto-collected the Garter on closing inOpenBook or inGarter."
+              "Heimlich's Garter bookshelf (rm650): Enabled Look, Hand, and Magnifier on shelf6b (local2 = 6) and auto-collected the Garter on closing inOpenBook or inGarter.",
+              "Hand shortcuts and door wiring (v0.2.0): Forwarded Hand (verb 4) on desk blotter corners (rm235, plus Look to keyUnder), otherHalf (rm440), bifocals/redHair (rm500), deadCountess and cobraCage (rm520), hairs/dressShred/shoe (rm550), and deadWatney/intercom/phone (rm560); wired rm530 lightBulb/lightFixture Hand, Magnifier, and bulb verbs; and aligned rm335 otherDoor noun (16 to 3)."
             ]
           },
           "why": "Pixel hunting on a 320x200 canvas is tedious and unrewarding. Clues and interactable objects should reward deductive reasoning rather than random cursor clicking across every pixel.",
@@ -555,7 +556,8 @@
           "how": [
             "Reuse Sierra's existing museum acquaintance flags: Pippin 110, Dr. Smith 111, Countess 112, Yvette 113, O'Riley 114, and Rameses 115.",
             "In actor scripts 35, 36, and 90, route Talk to condition 80 while the corresponding flag is unset; otherwise preserve the existing handler.",
-            "Supply loose overrides 1882.MSG, 1883.MSG, and 1888.MSG so Laura opens neutrally and Pippin, Dr. Smith, and O'Riley identify themselves without changing message tuple metadata."
+            "Supply loose overrides 1882.MSG, 1883.MSG, and 1888.MSG so Laura opens neutrally and Pippin, Dr. Smith, and O'Riley identify themselves without changing message tuple metadata.",
+            "In v0.2.0, complete the 4-tier interaction response audit adding 430 net message records across 41 .MSG files (28 modified, 13 newly extracted: 280, 300, 320, 330, 350, 360, 370, 430, 440, 450, 525, 650, and 700.MSG) for Look, Hand, Magnifier (including living-person spoken reactions), Talk, and Ask interactions, plus fixing rm450 shatteredGlass Look and scrubbing three earlier lines (350.MSG, 400.MSG, 520.MSG)."
           ],
           "why": "Laura demonstrating psychic foreknowledge of suspect identities before meeting them breaks narrative continuity and player agency.",
           "evidence": [

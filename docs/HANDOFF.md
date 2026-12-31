@@ -12,31 +12,30 @@ Security: [SECURITY.md](SECURITY.md). Changes: [CHANGELOG.md](CHANGELOG.md). Old
 
 ## Current state
 
-_Last updated: 2026-12-30, session 71, on `master`: video audit Buckets A to C, static homepage, and release `v0.1.1`._
+_Last updated: 2026-12-30, session 72, on `master`: full 4-tier interaction response audit and release `v0.2.0`._
 
-**Session owner:** none since session 71 (2026-12-30).
+**Session owner:** none since session 72 (2026-12-30).
 
 **In one paragraph:** Phases 1 to 4 are done (except P3-01, retired by D-055); Phase 5's entry gate is the clean
-DOSBox-X playthrough in `PLAYTEST_CHECKLIST.md`. Release `v0.1.1` follows `v0.1.0` with fixes from the Session 5 and
-Session 6 Let's Play video audit (Buckets A to C): Act 5 save/restore lockout removals (`rm715`, `rm730`, `rm740`),
-`rm740` doorway Magnifier, `rm750` `Q1`–`Q16`/motive headers and `local3 = 11` verdict branch, `rm650` Heimlich
-collision polygon, `rm460` crane approach/forwarding, `rm700` snake/scale fix, `rm630` locker forwarding, `720.MSG`
-coal-covered Steve lines, Act 5 killer Look/Talk lines (`rm420`, `rm430`, `rm460`, `420.MSG`), Ernie/Dagger/Yvette
-message fixes (`420.MSG`, `785.MSG`, `1550.MSG`), and optional `rm510` barge-in, alongside the static homepage
-(`docs/index.html`). Findings PLAY-001 to PLAY-037 are logged; PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009, and
-PLAY-012 to PLAY-024 await a retest, and PLAY-006 is open (Phase 5).
+DOSBox-X playthrough in `PLAYTEST_CHECKLIST.md`. Release `v0.2.0` follows `v0.1.1` with the complete 4-tier
+game-wide interaction response audit (13 commits, `b6a1995` to `7cd665d`): 430 net new message records across 41
+`.MSG` files (28 modified, 13 newly extracted loose overrides), 13 updated room scripts (`rm235`, `rm240`, `rm335`,
+`rm420`, `rm430`, `rm440`, `rm460`, `rm500`, `rm520`, `rm530`, `rm550`, `rm560`, `rm730`), Hand shortcuts, `rm530`
+bulb/fixture wiring, `rm335` double-door noun fix, and `rm450` `shatteredGlass` Look fix. Findings PLAY-001 to
+PLAY-037 are logged; PLAY-037, PLAY-002, PLAY-004, PLAY-008, PLAY-009, and PLAY-012 to PLAY-024 await a retest, and
+PLAY-006 is open (Phase 5).
 
-**Verified** (on `master`, session 71; Linux, Wine 11.21, DOSBox-X, Python 3)
+**Verified** (on `master`, session 72; Linux, Wine 11.21, DOSBox-X, Python 3)
 
 Rows run this session say so; the rest are carried over with their date.
 
 | Check | Result |
 | --- | --- |
-| `python3 tools/check_docs.py` (2026-12-30, session 71) | **0 errors, 0 warnings** (archived Session 61) |
-| `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-12-30, session 71) | passed, 31 entries |
-| `python3 tools/check_layout.py` (2026-12-30, session 71) | **0 mismatches**: 221 scripts, 2,367 objects, 114 classes |
-| `python3 tools/uppercase_names.py --check` (2026-12-30, session 71) | clean |
-| Video audit Buckets A to C (`b6680bc`, `5dc324d`, `3ffe3a9`) | Compiled and round-trip verified; base archive MD5s unchanged; headless DOSBox-X smoke `SMOKE_EXIT=124` |
+| `python3 tools/check_docs.py` (2026-12-30, session 72) | **0 errors, 0 warnings** (archived Session 62) |
+| `python3 tools/manual.py check docs/manual/amon-ra.manual.json` (2026-12-30, session 72) | passed, 31 entries |
+| `python3 tools/check_layout.py` (2026-12-30, session 72) | **0 mismatches**: 221 scripts, 2,367 objects, 114 classes |
+| `python3 tools/uppercase_names.py --check` (2026-12-30, session 72) | clean |
+| 4-tier interaction audit (`b6a1995..7cd665d`) | Compiled (zero `.HEP` growth), `.MSG` round-trip verified, base archive MD5s unchanged, headless DOSBox-X smoke `SMOKE_EXIT=124` |
 | Maintainer-confirmed in DOSBox-X (carried over, through 2026-10-17) | PLAY-003, PLAY-018, PLAY-025 to PLAY-036, the podium's repeat LOOK and DO |
 
 **Not verified**
@@ -102,6 +101,41 @@ agent) gets a short entry too, written by whoever notices it. Past 10 entries, m
 **Left undone:**
 **Next session should start with:**
 ```
+
+### Session 72: 2026-12-30: Full 4-Tier Interaction Response Audit and Release v0.2.0
+
+**Contributor:** Antigravity and maintainer
+
+**Goal:** Run the full 4-tier game-wide interaction response audit across all rooms, archive Session 62, refresh documentation and manual, and prepare release `v0.2.0`.
+
+**Done:**
+- Published `v0.1.1` (`5762e3b`, tag `v0.1.1`).
+- Completed the 4-tier interaction response audit (`b6a1995` to `7cd665d`, 13 commits): **430 net added `.MSG` records** across 41 `.MSG` files (28 modified adding 310 records, 13 newly extracted loose overrides adding 120 records: `280`, `300`, `320`, `330`, `350`, `360`, `370`, `430`, `440`, `450`, `525`, `650`, and `700.MSG`), plus 13 updated room scripts (`rm235`, `rm240`, `rm335`, `rm420`, `rm430`, `rm440`, `rm460`, `rm500`, `rm520`, `rm530`, `rm550`, `rm560`, `rm730`).
+  - Tier 1 (`b6a1995`): `rm235`, `rm335`, `rm455`, `rm460`, `rm530`, `rm715`.
+  - Tier 2 (`7903045`): actor responses across `rm230`, `rm240`, `rm290`, `rm420`, `rm430`, `rm460`, `rm480`, `rm520`, `rm720`, `rm730`.
+  - Tier 3A (`a47257b`): living-person Magnifier reactions and `rm520` `cobraCage` Hand routing to `cobra`.
+  - Tier 3B (`bf719ae`): Hand shortcuts (`rm440`, `rm500`, `rm520`, `rm550`, `rm560`) and Prop/View/Inset lines incl. `rm450` `shatteredGlass` Look fix.
+  - Tier 3C (`b2e18f1`): 14 Door Magnifier and remaining Prop/View/Inset lines across 16 `.MSG` files.
+  - Tier 4A–4F (`75eeee2`, `edb8efd`, `37b6f2d`, `80c970f`, `0bedc19`, `572331d`, `8cc2237`, `7cd665d`): Act 1–5 Feature Hand/Magnifier lines plus 3 continuity/tone scrubs (`350.MSG`, `400.MSG`, `520.MSG`).
+- Updated `docs/CHANGELOG.md`, `docs/HANDOFF.md` (moved Session 62 to `docs/archive/SESSION_LOG_2026_10.md`), `docs/manual/amon-ra.manual.json` (rebuilt `docs/manual/manual.html`), `README.md`, `docs/README.md`, `docs/ALPHA_PLAYTESTING.md`, `docs/alpha-playtest.html`, and `docs/index.html` for `v0.2.0` (499 loose patch files).
+- Built `LB2/LB2-Redux-v0.2.0.zip` (499 patch files + `WALKTHROUGH.md`) and mirrored `LB2 (legal)/patched files`.
+
+**Decisions:** none.
+
+**Verified:**
+- `python3 tools/check_docs.py`: 0 errors, 0 warnings.
+- `python3 tools/manual.py check docs/manual/amon-ra.manual.json`: passed, 31 entries.
+- `python3 tools/check_layout.py`: 221 scripts, 2,367 objects, 114 classes, 0 mismatch(es).
+- `python3 tools/uppercase_names.py --check`: clean.
+- `.MSG` record diff (`5762e3b..HEAD` vs `LB2/MESSAGE.MAP`/`RESOURCE.MSG`): 41 files, 310 + 120 = 430 net added records.
+- `md5sum LB2/RESOURCE.000 LB2/RESOURCE.MAP`: unchanged (`2d591d9416607beeac48303c6f4fe212`, `330d4a87da2ea2520a316c9f25ab538e`).
+- Headless DOSBox-X smoke test on throwaway copy (per audit commit): `SMOKE_EXIT=124`.
+
+**Not verified:** Interactive in-game playback of the 430 added `v0.2.0` responses and Hand shortcuts across Acts 1–5.
+
+**Left undone:** Commit, push, tag `v0.2.0`, and publish the GitHub release (awaiting maintainer confirmation).
+
+**Next session should start with:** Publishing `v0.2.0` and retesting the interaction audit changes alongside the Phase 5 checklist.
 
 ### Session 71: 2026-12-30: Video Audit Buckets A to C, Static Homepage, and Release v0.1.1
 
@@ -635,44 +669,5 @@ in the older builds. The two `hook.dll` copies have the same MD5. `python3 tools
 **Not verified:** A rebuilt helper was not run against SCI Companion.
 
 **Left undone:** Pointing the three helpers at this repository's `hook.dll` (a code change; not requested).
-
-**Next session should start with:** the maintainer's retests (Next steps 1).
-
-### Session 62: 2026-11-08: Manifold Tier 3 (Docs Structure)
-
-**Contributor:** Claude Code and maintainer
-
-**Goal:** Bring HANDOFF, ARCHITECTURE, TESTING, SECURITY, CONTRIBUTING, and the documentation map up to the
-Manifold template's structure (Tier 3).
-
-**Done:**
-- Pushed session 61 (`5ab3399`).
-- `ARCHITECTURE.md`: a one-paragraph shape; Code map; Interfaces and data flow; every invariant names what enforces
-  it (most are by hand), plus a new uppercase-names invariant; Boundaries; Dependencies with observed versions; State
-  and caches; Failure modes; Claims vs. code (the 34 drifted patches, stale `.sco` files, `docs/dialogue/`, D-041's
-  untested hazard). The diagram's "Decompile & Edit" label now reads "Edit source & messages", since the source came
-  from Sluicebox's tools.
-- `TESTING.md`: the suite table gains Proves and Does not prove columns and three rows (routine comparison, windowed
-  boot, save checkpoints); fast and full sets; Before any run; Adding a check; Change-to-check matrix; Manual checks;
-  Environment recipes; three pitfalls.
-- `HANDOFF.md`: a stamped Verified table (commit, environment, which rows were carried over), branch and commit in
-  Last updated, and the session-log template.
-- `SECURITY.md`: an assets table with owners, secure development rules, security verification, and an incident
-  response the maintainer has not yet confirmed. `CONTRIBUTING.md`: assumption check, Verify, Submit and review,
-  Compatibility and migrations. `docs/README.md`: a Does not own column and an update-triggers table.
-  `archive/README.md`: the retention line. Moved session 52 to the archive.
-
-**Decisions:** none.
-
-**Verified:** `python3 tools/check_docs.py`: 0 errors, 0 warnings in 18 files. The manual check passed.
-`python3 tools/check_layout.py`: 0 mismatches. Code-map files and entry points checked against `LB2/src/`.
-
-**Not verified:** No game files changed; no boot test needed. The headless-smoke pitfall (a black-screen stall would
-pass) is inferred, not observed.
-
-**Corrections:** The first code-map draft named a nonexistent `n090.sc`; Script 90 is `MuseumRgn.sc`.
-
-**Left undone:** Q-003 (helper build command). The incident response in `SECURITY.md` needs the maintainer's
-confirmation.
 
 **Next session should start with:** the maintainer's retests (Next steps 1).
