@@ -611,6 +611,9 @@
 					(gMessager say: 58 0 7)
 				)
 			)
+			(4
+				(self doVerb: 1)
+			)
 			(8
 				(self doVerb: 1)
 			)

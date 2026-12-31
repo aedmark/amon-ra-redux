@@ -245,6 +245,9 @@
 				(Face gEgo deadWatney)
 				(gCurRoom newRoom: 565)
 			)
+			(4
+				(self doVerb: 1)
+			)
 			(8
 				(gGame handsOff:)
 				(Face gEgo deadWatney)
@@ -322,6 +325,9 @@
 			(1
 				(gCurRoom setInset: (ScriptID 562 0)) ; theIntercom
 			)
+			(4
+				(self doVerb: 1)
+			)
 			(8
 				(gCurRoom setInset: (ScriptID 562 0)) ; theIntercom
 			)
@@ -351,6 +357,9 @@
 		(switch param1
 			(1
 				(gCurRoom setInset: inPhone)
+			)
+			(4
+				(self doVerb: 1)
 			)
 			(8
 				(gCurRoom setInset: inPhone)

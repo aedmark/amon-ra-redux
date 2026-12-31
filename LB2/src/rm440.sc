@@ -613,6 +613,17 @@
 		cel 7
 		signal 16385
 	)
+
+	(method (doVerb param1)
+		(switch param1
+			(4
+				(rm440Door doVerb: 4)
+			)
+			(else
+				(super doVerb: param1 &rest)
+			)
+		)
+	)
 )
 
 (instance rm440Door of Door

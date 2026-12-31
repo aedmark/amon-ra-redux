@@ -572,6 +572,9 @@
 			(1
 				(gCurRoom setInset: inHairs)
 			)
+			(4
+				(self doVerb: 1)
+			)
 			(8
 				(gCurRoom setInset: inHairs)
 			)
@@ -605,6 +608,9 @@
 			(1
 				(gCurRoom setInset: inDressShred)
 			)
+			(4
+				(self doVerb: 1)
+			)
 			(8
 				(gCurRoom setInset: inDressShred)
 			)
@@ -636,6 +642,9 @@
 		(switch param1
 			(1
 				(gCurRoom setInset: inShoe)
+			)
+			(4
+				(self doVerb: 1)
 			)
 			(8
 				(gCurRoom setInset: inShoe)

@@ -732,6 +732,9 @@
 
 	(method (doVerb param1)
 		(switch param1
+			(4
+				(self doVerb: 8)
+			)
 			(8
 				(if (not (gEgo has: 26))
 					(inDeadYvette setInset: inBifocals)
@@ -815,6 +818,9 @@
 
 	(method (doVerb param1)
 		(switch param1
+			(4
+				(self doVerb: 8)
+			)
 			(8
 				(if (not (gEgo has: 27))
 					(inDeadYvette setInset: inRedHair)
