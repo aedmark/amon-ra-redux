@@ -328,7 +328,7 @@
 				(gGame handsOn:)
 				(User canControl: 0)
 				(User canInput: 1)
-				(gTheIconBar disable: 0 3 4 5 7)
+				(gTheIconBar disable: 0 3 4 5)
 				(steve setLoop: 2 posn: 66 148 setCycle: Blink 150)
 				(gEgo
 					view: 733
@@ -446,13 +446,26 @@
 	(method (changeState param1)
 		(switch (= state param1)
 			(0
-				(steve
-					view: 734
-					setLoop: 1
-					setCel: 0
-					cycleSpeed: 12
-					ignoreActors: 1
-					setCycle: End self
+				(if register
+					(gGame handsOff:)
+					(gGameMusic2 stop:)
+					(gGameMusic1 number: 3 flags: 1 loop: 1 play:)
+					(gEgo
+						view: 734
+						setLoop: 0
+						setCel: 0
+						cycleSpeed: 12
+						setCycle: End self
+					)
+				else
+					(steve
+						view: 734
+						setLoop: 1
+						setCel: 0
+						cycleSpeed: 12
+						ignoreActors: 1
+						setCycle: End self
+					)
 				)
 			)
 			(1
@@ -739,6 +752,7 @@
 		(cond
 			(script)
 			((== (gCurRoom script:) sRepelSnakes))
+			((== (gCurRoom script:) sSteveDies))
 			((and local3 (< (gEgo distanceTo: snake1) 65))
 				(gCurRoom setScript: sRepelSnakes)
 			)
@@ -748,16 +762,7 @@
 					(== (gEgo view:) 732)
 					(== (self view:) 731)
 				)
-				(gGame handsOff:)
-				(gGameMusic2 stop:)
-				(gGameMusic1 number: 3 flags: 1 loop: 1 play:)
-				(gEgo
-					view: 734
-					setLoop: 0
-					setCel: 0
-					cycleSpeed: 12
-					setCycle: End
-				)
+				(gCurRoom setScript: sSteveDies 0 1)
 			)
 			(
 				(and
@@ -765,7 +770,7 @@
 					(== (steve view:) 733)
 					(== (self view:) 731)
 				)
-				(gCurRoom setScript: sSteveDies)
+				(gCurRoom setScript: sSteveDies 0 0)
 			)
 		)
 	)

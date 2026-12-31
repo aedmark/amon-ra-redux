@@ -478,7 +478,7 @@
 			(7
 				(gGame handsOn:)
 				(gTheIconBar disable: 0)
-				(= seconds (if (HaveMouse) 6 else 12))
+				(= seconds (if (HaveMouse) 10 else 12))
 			)
 			(8
 				(gCurRoom setScript: sStepOnNail)
@@ -1355,7 +1355,7 @@
 			(10
 				(gGame handsOn:)
 				(gTheIconBar disable: 0)
-				(= seconds (if (HaveMouse) 6 else 12))
+				(= seconds (if (HaveMouse) 10 else 12))
 			)
 			(11
 				(gCurRoom setScript: sStepOnNail)

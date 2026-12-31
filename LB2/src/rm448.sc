@@ -678,7 +678,7 @@
 				)
 			)
 			(8
-				(if (= local0 0)
+				(if (== local0 0)
 					(gMessager say: 4 8 0 0)
 				else
 					(gMessager say: 4 8 2 0)

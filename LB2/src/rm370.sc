@@ -206,13 +206,13 @@
 				(8
 					((ScriptID 93 5) ; O_Riley
 						setLoop: 8
-						setCel: 2
+						setCel: 0
 						posn: 155 182
 						addToPic:
 					)
 					((ScriptID 93 12) ; Ziggy
 						setLoop: 8
-						setCel: 0
+						setCel: 1
 						posn: 165 185
 						addToPic:
 					)

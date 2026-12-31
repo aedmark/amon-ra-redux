@@ -564,19 +564,21 @@
 	(method (doVerb param1)
 		(switch param1
 			(4
-				(StrAt @global136 (- (StrLen @global136) 1) 0)
-				(Display {} dsRESTOREPIXELS local7)
-				(= local7
-					(Display
-						@global136
-						dsCOORD
-						(- 160 (* 7 (StrLen @global136)))
-						170
-						dsFONT
-						global119
-						dsCOLOR
-						global157
-						dsSAVEPIXELS
+				(if (StrLen @global136)
+					(StrAt @global136 (- (StrLen @global136) 1) 0)
+					(Display {} dsRESTOREPIXELS local7)
+					(= local7
+						(Display
+							@global136
+							dsCOORD
+							(- 160 (* 7 (StrLen @global136)))
+							170
+							dsFONT
+							global119
+							dsCOLOR
+							global157
+							dsSAVEPIXELS
+						)
 					)
 				)
 			)
